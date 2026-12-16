@@ -250,7 +250,7 @@ def check_mixed(a, b, energy):
     c = differences(a, b)
     n = len(a)
     repeated = sum(v for v in c.values() if v > 1)
-    check(repeated <= n + 3*n*len(a-b) + energy)
+    check(repeated <= n + 2*n*len(a-b) + energy)
 
 
 def check_small_tables():

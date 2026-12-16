@@ -93,7 +93,10 @@ counts. A bit bound requires efficient encoding and arithmetic.
 \begin{theorem}[Uniform recovery and the cyclic exponent]\label{thm:15}
 If $M\le n^{5/2}/256$, the table has a unique realization up to
 equivalence and one can recover a representative deterministically in
-polynomial time. For each integer $s\ge2$ there are inequivalent
+polynomial time. For $n\ge3$, some three-anchor pool containing a
+translate of the realization satisfies \eqref{eq:pass}. One simultaneous
+round of the screening rule in Section~2 recovers that translate.
+For each integer $s\ge2$ there are inequivalent
 homometric sets of size $n=2s^2+s$ in a cyclic group of order polynomial
 in $n$ with
 \[
@@ -153,7 +156,7 @@ where $\|\cdot\|_{\T}$ denotes distance to the nearest integer.
 \begin{theorem}[Coherence on the whole Bohr set]\label{thm:B8}
 Let $X,Y\subset\Z$ be distinct homometric sets in any alignment with
 \begin{equation}\label{eq:smallbohr}
- M\le n^3,\qquad 32(n+3n\tau+E)\le n^2 .
+ M\le n^3,\qquad 32(n+2n\tau+E)\le n^2 .
 \end{equation}
 Then $|X(h)|^2\ge n^2/2$ for every $h\in B(W)$ and
 $\mu(B(W))\le56/n^3$. Every box
@@ -995,16 +998,8 @@ The last inequality follows from $\pi<4$ and
 $16\cdot32\cdot49\cdot8<2^{18}$.
 
 In the Fourier coefficient at $y-x$, a pair $(x,y)\in X\times Y$
-contributes $e(yh)-e(-xh)$. At most $L=n+3n\tau+E$ pairs have a
-nonunique mixed difference. Indeed, at most $2n\tau$ pairs have an
-endpoint outside $X\cap Y$. Among the remaining pairs at most $n$
-have difference zero and at most $E$ have nonzero difference repeated
-in $X$. A common pair with difference unique in $X$ but repeated in
-the mixed table has a second representation $(x',y')$ with
-$y'\in Y\setminus X$. Distinct such common pairs have distinct
-differences, so they use distinct second representations. This costs
-at most $n\tau$ more pairs. In fact the stronger bound
-$n+E+2n\tau$ follows by writing $r$ for the mixed multiplicity of
+contributes $e(yh)-e(-xh)$. At most $L=n+2n\tau+E$ pairs have a
+nonunique mixed difference. To see this, let $r$ be the mixed multiplicity of
 $d\ne0$, $c=C(d)$ and $k$ for the number of mixed pairs at $d$ with
 $y\in Y\setminus X$. Since $r\le c+k$, one has
 $r1_{r>1}\le c(c-1)+2k$ by considering $c=0,1$ and $c\ge2$.
@@ -1855,7 +1850,7 @@ Result & Declaration and scope\\
 \ref{thm:15} & \raggedright \texttt{uniqueness\_15A}, \texttt{small\_congruent}, \texttt{good\_anchors}, \texttt{one\_pass\_bound}, \texttt{good\_candidate}, \texttt{screen\_eq}, \texttt{verify\_iff}, \texttt{trials\_card}, \texttt{recover\_complete}, \texttt{recover\_sound}, \texttt{recovery\_15A}. Uniqueness, recovery correctness and the trial bound $|\calS|+|\calS|^2$. Bit complexity and cyclic sharpness remain outside the proof.\tabularnewline
 \ref{thm:16B}, \ref{lem:rect}, \ref{prop:rank} & \raggedright --- for row loss, nullity and enumeration.\tabularnewline
 \ref{thm:16A}, \ref{lem:encode} & \raggedright \texttt{Encoding.dimension\_iff}, \texttt{three\_anchor\_alignment}, \texttt{local\_distance}, \texttt{Encoding.code\_kernel}, \texttt{Encoding.code\_sum\_zero}, \texttt{Encoding.code\_transfer}, \texttt{Encoding.code\_table}, \texttt{Encoding.decode\_code}, \texttt{Encoding.decode\_axis}. Dimension transfer, lifting and initial combinatorial bounds. The logarithmic gain and bit costs are unverified.\tabularnewline
-\ref{thm:B8}, \ref{lem:B7} & \raggedright \texttt{mixed\_repeated\_bound}, \texttt{B8\_count}. Repeated mixed differences only. Phase variation, coherence and geometry remain analytic arguments.\tabularnewline
+\ref{thm:B8}, \ref{lem:B7} & \raggedright \texttt{mixed\_repeated\_bound}, \texttt{B8\_count}. The former gives $n+2n\tau+E$, the latter the weaker $n+3n\tau+E$. Phase variation, coherence and geometry remain analytic arguments.\tabularnewline
 \ref{lem:counts} & \raggedright \texttt{E\_table}, \texttt{M\_table}, \texttt{nE\_le\_M}, \texttt{tripleEnergy\_table}, \texttt{permutation\_count}, \texttt{tripleEnergy\_partition}, \texttt{E\_congr}, \texttt{M\_congr}, \texttt{Distance.diff\_excess\_sq}, \texttt{Distance.sum\_excess\_sq}. Table identities, injection and excess estimates. The interpretation of $E$ by pairs of distinct multisets is proved in the text.\tabularnewline
 \ref{lem:anchors} & \raggedright \texttt{ghost\_bound}, \texttt{three\_anchor\_bound}, \texttt{excess\_sum}, \texttt{excess\_sum\_M}, \texttt{good\_anchors}. The $M$ bound and existence of anchors for $n\ge3$.\tabularnewline
 \ref{lem:align} & \raggedright \texttt{local\_distance}, \texttt{compare\_edges}, \texttt{third\_or\_ghost}, \texttt{alignment\_raw}, \texttt{alignment\_two}, \texttt{minimum\_rep}, \texttt{three\_anchor\_alignment}. Truncated subtraction and alignment with $M$. The $H_0$ refinement is unverified.\tabularnewline
