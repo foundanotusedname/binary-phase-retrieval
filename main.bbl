@@ -1,0 +1,53 @@
+\begin{thebibliography}{1}
+
+\bibitem{BG07}
+A.~Bekir and S.~W. Golomb.
+\newblock There are no further counterexamples to {S. Piccard}'s theorem.
+\newblock {\em IEEE Transactions on Information Theory}, 53(8):2864--2867,
+  2007.
+
+\bibitem{GR23}
+Subhroshekhar Ghosh and Philippe Rigollet.
+\newblock Sparse multi-reference alignment: phase retrieval, uniform
+  uncertainty principles and the beltway problem.
+\newblock {\em Foundations of Computational Mathematics}, 23(5):1851--1898,
+  2023.
+\newblock Published online 1 August 2022.
+
+\bibitem{JH12}
+Kishore Jaganathan and Babak Hassibi.
+\newblock Reconstruction of integers from pairwise distances.
+\newblock \href{https://arxiv.org/abs/1212.2386v1}{arXiv:1212.2386v1}, 2012.
+\newblock 14 pp.
+
+\bibitem{JOH17}
+Kishore Jaganathan, Samet Oymak, and Babak Hassibi.
+\newblock Sparse phase retrieval: uniqueness guarantees and recovery
+  algorithms.
+\newblock {\em IEEE Transactions on Signal Processing}, 65(9):2402--2410, 2017.
+
+\bibitem{Konyagin81}
+S.~V. Konyagin.
+\newblock On the {Littlewood} problem.
+\newblock {\em Izv. Akad. Nauk SSSR Ser. Mat.}, 45(2):243--265, 1981.
+\newblock In Russian.
+
+\bibitem{MPS81}
+O.~Carruth McGehee, Louis Pigno, and Brent Smith.
+\newblock {Hardy}'s inequality and the {$L^1$}-norm of exponential sums.
+\newblock {\em Annals of Mathematics}, 113(3):613--618, 1981.
+
+\bibitem{RCLV13}
+Juri Ranieri, Amina Chebira, Yue~M. Lu, and Martin Vetterli.
+\newblock Phase retrieval for sparse signals: uniqueness conditions.
+\newblock \href{https://arxiv.org/abs/1308.3058v2}{arXiv:1308.3058v2}, 2013.
+\newblock 12 pp.
+
+\bibitem{Smyth71}
+C.~J. Smyth.
+\newblock On the product of the conjugates outside the unit circle of an
+  algebraic integer.
+\newblock {\em Bulletin of the London Mathematical Society}, 3(2):169--175,
+  1971.
+
+\end{thebibliography}

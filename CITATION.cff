@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite the preprint when using these results."
+title: "Three-term sum collisions in binary phase retrieval and homometric lattice sets"
+authors:
+  - name: "foundanotusedname"
+    website: "https://github.com/foundanotusedname"
+preferred-citation:
+  type: unpublished
+  title: "Three-term sum collisions in binary phase retrieval and homometric lattice sets"
+  authors:
+    - name: "foundanotusedname"
+  year: 2026
+  url: "https://github.com/foundanotusedname/binary-phase-retrieval"

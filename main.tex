@@ -1,0 +1,1879 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setlength{\textwidth}{6.15in}
+\setlength{\oddsidemargin}{0.175in}
+\setlength{\evensidemargin}{0.175in}
+\setlength{\textheight}{8.65in}
+\setlength{\topmargin}{-0.50in}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\calS}{\mathcal S}
+\title{Three-term sum collisions in binary phase retrieval\\and homometric lattice sets}
+\author{\href{https://github.com/foundanotusedname}{foundanotusedname}}
+\hypersetup{pdfauthor={foundanotusedname},pdftitle={Three-term sum collisions in binary phase retrieval and homometric lattice sets}}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For an $n$-point subset of an abelian group, let $M$ count ordered
+pairs of triples with equal sums and different multisets of entries.
+This statistic is determined by the autocorrelation. We prove uniqueness
+up to translation and inversion for $M\le n^{5/2}/256$ and give a
+deterministic recovery algorithm. A family of cyclic examples shows
+that the exponent $5/2$ is sharp. On every integer lattice the uniqueness
+threshold improves to $10^{-4}n^{5/2}\sqrt{\log n}$. At any fixed
+multiple of this scale all solutions can be listed in polynomial bit
+time in the standard coordinate model.
+For inequivalent homometric sets on the line with $M=o(n^3)$, we
+bound the variation of a phase quotient along rational orbits and
+deduce pointwise coherence on a Bohr set determined by the symmetric
+difference. In particular every fixed-rank progression covering this
+difference after optimal alignment has volume $\Omega(n^3)$.
+We give cubic examples with limiting ratio $1346544/103823$ and
+derive further restrictions on the multiplicities and polynomial
+factors of any examples below the cubic scale.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+How many additive coincidences are needed to make a finite binary
+signal ambiguous? Let $X$ be a nonempty finite subset of an additive
+abelian group. Its full directed difference table is
+\[
+ C_X(d)=\#\{x\in X:x+d\in X\}.
+\]
+On a lattice or a finite abelian group this is exactly the information
+in the Fourier intensities of $1_X$, by Fourier inversion. Two sets
+are \emph{homometric} if their tables coincide. We call them equivalent
+if $Y=a+X$ or $Y=a-X$ for some $a$. All uniqueness assertions below
+are modulo this equivalence.
+
+Write $C=C_X$, $n=C(0)$ and $\calS=\supp C$, including zero. Define
+\begin{align}
+ D_2(n)&=2n^2-n,\qquad D_3(n)=6n^3-9n^2+4n,\nonumber\\
+ E&=\sum_{d\ne0}C(d)(C(d)-1),\qquad
+ M=\sum_{u,v}C(u)C(v)C(u-v)-D_3(n). \label{eq:counts}
+\end{align}
+Here $E$ detects repeated nonzero differences. The statistic $M$ counts
+collisions between three-term sums, allowing repeated entries and
+excluding permutations. It can vary among sets of the same size even when every
+nonzero difference occurs at most once. Both quantities are observable
+from the same two-point data, with no measurements of triple correlations.
+
+\subsection{Thresholds and reconstruction}
+
+For a class of groups let $\alpha$ be the supremum of the exponents
+$\xi$ for which some constant $c>0$ guarantees uniqueness and
+deterministic polynomial-time recovery whenever $M\le c n^\xi$.
+For $\alpha_{\rm cyc}$ the guarantee is uniform over finite cyclic
+groups of all orders. We write $\alpha_{\Z^d}$ for a fixed positive
+dimension $d$. All logarithms are natural.
+
+The input is a realizable table given by its nonzero entries, including
+the value at zero. For bit complexity we use binary coordinates and
+counts on products of copies of $\Z$ and finite cyclic groups with
+specified moduli. The combinatorial arguments hold on any abelian
+group. For an abstract group, polynomial time counts group operations
+and equality tests together with ordinary computation on indices and
+counts. A bit bound requires efficient encoding and arithmetic.
+
+\begin{theorem}[Uniform recovery and the cyclic exponent]\label{thm:15}
+If $M\le n^{5/2}/256$, the table has a unique realization up to
+equivalence and one can recover a representative deterministically in
+polynomial time. For each integer $s\ge2$ there are inequivalent
+homometric sets of size $n=2s^2+s$ in a cyclic group of order polynomial
+in $n$ with
+\[
+ M=127s^5-108s^4-96s^3+81s^2-4s .
+\]
+Both odd and even orders occur infinitely often. Thus
+$\alpha_{\rm cyc}=5/2$.
+\end{theorem}
+
+\begin{theorem}[Enumeration]\label{thm:16B}
+In the coordinate model, for every fixed $A_0>0$, all translation
+classes of realizations can be listed deterministically in polynomial
+bit time whenever $M\le A_0 n^{5/2}\sqrt{\log n}$. One may also
+identify classes related by inversion.
+\end{theorem}
+
+\begin{theorem}[Lattice threshold]\label{thm:16A}
+In every $\Z^d$, $d\ge1$, inequivalent homometric sets satisfy
+\[
+ M>n^{5/2}\max\{1/256,\,10^{-4}\sqrt{\log n}\}.
+\]
+At or below the displayed threshold recovery takes deterministic
+polynomial bit time. For each fixed $c>0$ and exponent $\xi$, the
+guarantee defining $\alpha$ holds on $\Z^d$ if and only if it holds
+on $\Z$. In particular
+\[
+ 5/2\le\alpha_{\Z}=\alpha_{\Z^d}\le3 .
+\]
+\end{theorem}
+
+The upper bound comes from the line construction in
+Theorem~\ref{thm:upper}. It has diameter $O(n^9)$ and
+$M/n^3\to1346544/103823$. The limiting ratio is smaller than the
+sharp lower bound $44/3$ for reversing one of two direct summands.
+The existence of inequivalent lattice pairs with $n\to\infty$ and
+$M=o(n^3)$ remains open here. Neither the logarithmic improvement nor
+the examples settle the endpoint guarantee at exponent three.
+
+\subsection{What a subcubic example would require}
+
+For a given alignment of two homometric sets $X,Y$, put
+\[
+ \tau=|X\setminus Y|,\qquad U=1_X-1_Y,\qquad
+ W=X\triangle Y=\supp U,\qquad m=|W|=2\tau.
+\]
+An \emph{optimal alignment} minimizes $\tau$ over translations and
+inversion of $Y$. A maximum overlap exists since it suffices to match
+one pair of points. On the line write $e(t)=\exp(2\pi it)$,
+$X(t)=\sum_{x\in X}e(xt)$ and $\T=\mathbb R/\Z$, with normalized
+Haar measure $\mu$. For any $w_0\in W$ define
+\begin{equation}\label{eq:bohr}
+ B(W)=\{h\in\T:\max_{w\in W}\|(w-w_0)h\|_{\T}\le\varepsilon\},
+ \qquad \varepsilon=2^{-18},
+\end{equation}
+where $\|\cdot\|_{\T}$ denotes distance to the nearest integer.
+
+\begin{theorem}[Coherence on the whole Bohr set]\label{thm:B8}
+Let $X,Y\subset\Z$ be distinct homometric sets in any alignment with
+\begin{equation}\label{eq:smallbohr}
+ M\le n^3,\qquad 32(n+3n\tau+E)\le n^2 .
+\end{equation}
+Then $|X(h)|^2\ge n^2/2$ for every $h\in B(W)$ and
+$\mu(B(W))\le56/n^3$. Every box
+$b+\{\sum_{j=1}^r i_ja_j:0\le i_j<L_j,\ i_j\in\Z\}$ containing $W$,
+with integer steps, positive integer lengths and $r\ge1$, satisfies
+\begin{equation}\label{eq:box}
+ \prod_{j=1}^r L_j\ge\frac{n^3}{56(1+r/\varepsilon)^r}.
+\end{equation}
+If the pair is inequivalent and optimally aligned, these conclusions
+hold eventually along any sequence with $n\to\infty$ and $M=o(n^3)$.
+Every maximal dissociated subset of $W-w_0$ then has size at least
+$(3-o(1))\log n/\log\log n$.
+\end{theorem}
+
+The volume counts parameter choices, even for a box with repeated
+representations. The proof uses a phase quotient determined by $U$.
+Along a rational orbit the exponents of $U$ can be replaced by short
+residues. The total variation of a product of Blaschke factors then
+controls the change of phase without a lower bound for $|U|$.
+
+Closer to the lower threshold the same support must have high additive
+energy and expand under symmetric shifts. Theorem~\ref{thm:16F} makes
+this tension quantitative for every large block with small sumset.
+A one-sided spectral factor also forces a common lower bound on the
+mass in many multiplicity windows. These conclusions concern the
+pair of realizations. Only the reconstruction tests use data available
+from $C$ alone.
+
+\subsection{Relation to earlier work}
+
+For a set of integers, the positive half of its difference table records
+the multiset of distances in the turnpike problem.
+When these distances are distinct, Bekir and Golomb~\cite{BG07}
+classify the nontrivial ambiguities on the line by a family of six-point
+pairs. Ranieri, Chebira, Lu and Vetterli~\cite{RCLV13} relate this
+classification to sparse phase retrieval and use one-dimensional
+projections in higher dimensions. In the binary case their
+collision-free hypothesis on the line is $E=0$. Our hypothesis concerns
+$M$ and can allow repeated distances. Conversely, even the set
+$\{0,1,3\}$ has distinct positive distances and the nontrivial relation
+$0+0+3=1+1+1$.
+
+Intersections of translates of the distance set already occur in the
+algorithm of Jaganathan and Hassibi~\cite{JH12}. For a uniformly random
+subset of $\{0,\ldots,N-1\}$ of size $O(N^{1/2-\varepsilon})$, with
+$\varepsilon>0$ fixed, they give a polynomial-time recovery guarantee
+with high probability. Jaganathan, Oymak and Hassibi~\cite{JOH17}
+combine combinatorial support recovery with a convex procedure for
+recovering the signal values. Our use of intersections rests on
+a bound for the number of false candidates averaged over anchors in a
+\emph{fixed} realization. The bound is computable from the multiplicities
+in the data.
+
+For cyclic signals, Ghosh and Rigollet~\cite{GR23} connect sparse
+multi-reference alignment to the beltway problem and derive local
+uniqueness results for phase retrieval from the power spectrum.
+Here we ask for global uniqueness among all binary realizations
+of the same exact table, uniformly in the period.
+
+Two classical results enter at different stages. The logarithmic
+lower bound on the lattice uses a form of Littlewood's inequality,
+proved independently by McGehee, Pigno and Smith~\cite{MPS81} and
+Konyagin~\cite{Konyagin81}. We give the argument with an explicit
+constant. In the analysis of sparse polynomial factors we invoke
+Smyth's lower bound~\cite{Smyth71} for the Mahler measure of a
+nonreciprocal algebraic integer.
+
+\subsection{Plan of proof}
+Section~\ref{sec:anchor} compares two realizations by matching directed
+edges and proves the recovery assertion of Theorem~\ref{thm:15}.
+Section~\ref{sec:cyc} supplies the sharp cyclic examples.
+Section~\ref{sec:enum} controls the nullity of a linear system for
+the unforced points. Section~\ref{sec:log} passes to integer frequencies
+and proves the logarithmic gain. We then give the cubic constructions
+in Section~\ref{sec:upper} and prove Theorem~\ref{thm:B8} in
+Section~\ref{sec:bohr}. Sections~\ref{sec:structure} and
+\ref{sec:windows} analyze the difference of two realizations.
+Section~\ref{sec:factors} studies signed factorizations, including
+those with an arbitrary reciprocal factor.
+
+\section{From collisions to alignment}\label{sec:anchor}
+
+For finite sets $A,B$ let $r_{A+B}(j)$ count ordered pairs in
+$A\times B$ summing to $j$. We abbreviate $r_{A+A}$ to $r_A$.
+A subscript of this form always counts representations. For a real
+number $v$ put $v_+=\max(v,0)$.
+
+\begin{lemma}[Observable counts]\label{lem:counts}
+The quantities $E,M$ in \eqref{eq:counts} count ordered pairs of
+ordered tuples of lengths two and three, respectively, with equal sums
+and distinct multisets. For every realization $X$,
+\begin{equation}\label{eq:excess}
+ nE\le M,\qquad
+ \sum_{d\ne0}(C(d)-1)_+^2\le E,\qquad
+ \sum_j(r_X(j)-2)_+^2\le E .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Moving a summand across each side gives
+$\sum_j r_X(j)^2=\sum_d C(d)^2=D_2(n)+E$.
+For triples the three coordinate differences sum to zero, giving
+$\sum_{u,v}C(u)C(v)C(u-v)$ by symmetry. The contributions with
+equal multisets are $n+4\binom n2$ and
+$n+9n(n-1)+36\binom n3$, respectively. These are $D_2(n)$ and
+$D_3(n)$. Appending the same point in the last position on both sides
+of a pair collision gives an injection proving $nE\le M$.
+The first squared excess bound holds term by term. For the second,
+$\sum_j r_X(j)(r_X(j)-2)=E-n$ and only single representations
+give negative terms. Each requires equal summands, so there are at
+most $n$ of them, even if doubling is not injective.
+\end{proof}
+
+\subsection{Three anchors}
+Suppose $n\ge3$ and write $N=n(n-1)$. For distinct $a,b,c\in X$ put
+\[
+ P_{ab}=(a+\calS)\cap(b+\calS),\quad
+ P_{abc}=P_{ab}\cap(c+\calS),\quad
+ G_{ab}=P_{ab}\setminus\big(X\cup(a+b-X)\big).
+\]
+The set $P_{abc}$ contains $X$. The exceptional set $G_{ab}$ measures
+the loss incurred when a pair of anchors leaves the orientation
+undetermined. Define two quantities from the input by
+\[
+ H_0=E+\sum_{q\ne0}C(q)\big(|\calS\cap(q+\calS)|-2n+2\big),
+ \qquad H=\min(M,H_0).
+\]
+
+\begin{lemma}[Anchor excess]\label{lem:anchors}
+With sums over ordered, pairwise distinct anchors of $X$,
+\begin{equation}\label{eq:pool}
+ \sum_{a,b}|G_{ab}|\le H,\qquad
+ \sum_{a,b,c}(|P_{abc}|-n)\le(n-2)(2H+E).
+\end{equation}
+In particular some pool has excess at most
+$K_{\rm pool}=\lfloor(2H+E)/N\rfloor$.
+\end{lemma}
+
+\begin{proof}
+Both orientations in the definition of $G_{ab}$ lie in $P_{ab}$
+and their intersection has size $r_X(a+b)$. Summing that size gives
+$\sum_j r_X(j)^2-\sum_{a\in X}r_X(2a)\le 2N+E$.
+Grouping the pool sizes by $q=b-a$ gives the bound $H_0$.
+For $x\in G_{ab}$ choose witnesses
+$x=a+u-v=b+w-t$ with $u,v,w,t\in X$. Then
+\[
+ a+u+t=b+w+v.
+\]
+If this were a permutation, $a$ would equal $b,w$ or $v$.
+These alternatives imply, respectively, $a=b$, $a+b-x=t\in X$
+or $x=u\in X$. All are excluded. The ordered collision determines
+$(a,b,x)$, proving the bound $M$.
+
+If $x\in P_{abc}\setminus X$ avoids both $G_{ab}$ and $G_{ac}$,
+then $a+c-x$ and $a+b-x$ belong to $X$. The first is a distinct
+starting point for the difference $b-c$ for each such $x$, and it
+cannot equal $c$. Hence
+\[
+ |P_{abc}|-n\le |G_{ab}|+|G_{ac}|+C(b-c)-1.
+\]
+Sum this inequality. The last term contributes $(n-2)E$.
+Averaging over $N(n-2)$ triples proves the last assertion.
+\end{proof}
+
+\begin{lemma}[Local distance and global alignment]\label{lem:align}
+For distinct homometric representatives, $(n-4\tau)_+^2\le4\tau E$, or equivalently
+\begin{equation}\label{eq:local}
+ n\le4\tau+2\sqrt{\tau E}.
+\end{equation}
+If the sets are inequivalent and optimally aligned and $n\ge3$, then
+\begin{equation}\label{eq:align}
+ \tau[N(n-2)-H]\le(n-2)(2H+E).
+\end{equation}
+In particular one may replace $H$ by $M$ and take the positive part of the bracket, since the right side is nonnegative.
+\end{lemma}
+
+\begin{proof}
+Take $b\in X\setminus Y$ and $a\in X\cap Y$. The difference $a-b$
+occurs in $X$ more often than in $X\cap Y$. In $Y$ some realizing
+edge must therefore have an endpoint $y\in Y\setminus X$. For fixed
+$b,y$ the other endpoint and $a$ form a pair of sum $b+y$ or
+difference $\pm(y-b)$ with fixed orientation. Thus at most
+$r_Y(b+y)+C(y-b)$ choices of $a$ are covered. For fixed $b$ the
+sums and the nonzero differences are each distinct as $y$ varies.
+By \eqref{eq:excess} and Cauchy--Schwarz,
+$n-\tau\le3\tau+2\sqrt{\tau E}$, as desired.
+
+For the second bound fix a nonzero $q$ in $\calS$. Take all ordered
+edges $(a,b)$ in $X$ and $(u,v)$ in $Y$ of displacement $q$.
+For each pair of edges give their comparison weight $1/C(q)$.
+The weights sum to one over either edge when the other is fixed.
+Translate $Y$ by $a-u$ to obtain $Y'$ containing $a,b$.
+If $c\in X\setminus\{a,b\}$ belongs to $Y'$ or $a+b-Y'$, then
+$P_{abc}$ contains two realizations with union of size at least
+$n+\tau$. Otherwise $c-a+u$ belongs to the exceptional set
+$G_{uv}$ computed in $Y$, since its differences from $u,v$ are
+$c-a,c-b$. For fixed edges different failures give different points
+there. Summing with the prescribed weights, the total weight of
+failures is at most $H$. The total weight over all $q$ and triples
+is $N(n-2)$, and the weighted pool excess is exactly the second sum
+in \eqref{eq:pool}. This proves \eqref{eq:align}.
+\end{proof}
+
+For future use write $\lambda=M/n^{5/2}$. When $M\le N(n-2)/2$,
+\eqref{eq:align} and $nE\le M$ give
+\begin{equation}\label{eq:smalltau}
+ \tau\le 2(2M+E)/N\le 8\lambda\sqrt n .
+\end{equation}
+If also $\tau\le n/8$, \eqref{eq:local} implies $\tau E\ge n^2/16$.
+Consequently an inequivalent pair in this range has $\lambda>0$ and
+\begin{equation}\label{eq:windowm}
+ \frac{\sqrt n}{8\lambda}\le m\le16\lambda\sqrt n .
+\end{equation}
+
+\begin{proof}[Proof of the recovery part of Theorem~\ref{thm:15}]
+For $n=1,2$ the size and, when present, a nonzero difference suffice.
+For $n\ge3$ the hypothesis is the integer test $256^2 M^2\le n^5$.
+Since $N(n-2)\ge 2n^3/9$, the assumptions for \eqref{eq:smalltau}
+and then \eqref{eq:windowm} hold for any hypothetical inequivalent
+pair. But $128\lambda^2<1$, a contradiction. 
+
+For a direct recovery procedure, form all pools
+$V=\calS\cap(q+\calS)\cap(r+\calS)$ for distinct nonzero $q,r\in\calS$.
+Keep those with $s=|V|-n\ge0$ and
+\begin{equation}\label{eq:pass}
+ 4sE<(n-s^2-4s)_+^2 .
+\end{equation}
+By Lemma~\ref{lem:anchors} a translate of $X$ lies in such a pool.
+Indeed, subtract the first anchor of a triple with $Ns\le2M+E$.
+Then $n^2s\le6M$, so $s\le6\sqrt n/256$, $16s^2\le n$ and
+$4sE\le24n^2/256^2$. As $s$ is integral, $s^2+4s\le5s^2\le5n/16$,
+proving \eqref{eq:pass}.
+
+For each retained pool keep exactly the points $b$ having fewer than
+$n$ other neighbours $a\in V$ with $C_V(a-b)>C(a-b)$.
+To prove the rule, suppose $X\subseteq V$ after translation and put
+$T=V\setminus X$. Every point of $T$ has all $n$ true points as
+such neighbours. A true point $b$ has at most $s$ false neighbours.
+For a true neighbour $a$ counted by the rule some extra edge of
+difference $a-b$ meets $T$. If both endpoints are in $T$, the
+number of possible $a$ is at most $s^2$. Otherwise, fixing the false
+endpoint $y$ gives at most $C(y-b)+r_X(y+b)$ possible $a$ by the
+argument of Lemma~\ref{lem:align}. Summing over $y\in T$ and using
+\eqref{eq:excess} gives at most $3s+2\sqrt{sE}$ more. Thus the count
+for $b$ is at most $s^2+4s+2\sqrt{sE}<n$. The rule recovers $X$.
+Recompute the table for each output and stop at the first match.
+The $|\calS|^2$ possible pools have size at most $|\calS|$ each.
+Even linear searches use only polynomially many operations, and every
+coordinate is obtained by a bounded number of additions and subtractions
+of input coordinates. This proves the claimed complexity.
+\end{proof}
+
+\section{A switch in cyclic groups}\label{sec:cyc}
+
+\begin{proof}[Construction and proof of the remaining part of Theorem~\ref{thm:15}]
+Let $s\ge2$, $k=s^2$, $Q=7(k+1)^3$ and
+\[
+ w_j=1+Qj+Q^2j^2+Q^3j^3\quad(1\le j\le k+1),\qquad
+ z_i=w_{i+1}\quad(0\le i<k),\quad b=w_{k+1}.
+\]
+Put $p=8sb+1$. The group $\Z/p\Z\times\Z/s\Z$ is cyclic of
+polynomial order $ps$ and has the parity of $s$. A signed sum of at
+most six of these labels that vanishes modulo $p$ vanishes over the
+integers. Each signed digit has absolute value less than $Q$. The
+constant digit forces equal numbers of terms on both sides, hence at
+most three on each side. The next three digits determine the first
+three power sums. Newton's identities recover the multiset of indices.
+Thus only literal cancellation is possible.
+
+Write $F_v=\{v\}\times\Z/s\Z$ and put
+\[
+ D=\{(z_i,0),(-z_i,i\bmod s):0\le i<k\},\qquad
+ X=D\cup F_b,\quad Y=D\cup F_{-b}.
+\]
+The projection multiplicity $f$ of $D$ on the first factor is even
+in its argument. At $(u,v)$ the two cross terms in $C_X$ are
+$f(b-u)$ and $f(b+u)$ because the second coordinate in the fibre
+is forced. Switching $b$ to $-b$ exchanges these two terms.
+The internal tables are unchanged. The unique fibre of size $s$
+forces a translation to have first coordinate $-2b$, incompatible
+with the image of $z_0$. After inversion the first translation
+coordinate must be zero, and the second would have to equal every
+$i\bmod s$. This excludes equivalence.
+
+To count, assign each unordered multiset weight $w$ equal to its number
+of orderings. At a fixed sum the excess is $(\sum w)^2-\sum w^2$.
+For pairs, the cancelling labels $\pm z_i$ give $s$ choices of index
+for each residue of the second sum, all of weight two. The fibre
+contributes $s^3-D_2(s)$, giving $E=5s^3-6s^2+s$.
+For triples, the only first-coordinate patterns allowing collisions
+are as follows.
+\[
+\begin{array}{ll}
+\toprule
+\text{Pattern} & \text{Contribution to }M\\
+\midrule
+ 2b\text{ and a label from }D & 2k\cdot9s(s-1)^2\\
+ 3b & s^5-D_3(s)\\
+ \text{cancellation leaving a label from }D & 2k\cdot36(s-1)^2(s+1)\\
+ \text{cancellation leaving }b & 36sk(k-1)\\
+\bottomrule
+\end{array}
+\]
+In the first row the outside point can occupy any of three positions
+on each side. In the second, every residue has $s^2$ representations.
+In the third, fix the remaining point. Exactly one cancelling pair
+uses its index and has weight three instead of six. The contribution is
+\[
+ (6s-3)^2+(s-1)(6s)^2-36(k-1)-9=36(s-1)^2(s+1).
+\]
+In the last row the residue and cancelling pair determine the fibre
+point. All $k$ choices have weight six. Without cancellation and
+with at most one fibre point the sum determines the multiset.
+Adding gives the asserted polynomial and
+$M/n^{5/2}\to127/2^{5/2}$. Any larger exponent would include these
+examples for every positive constant once $s$ is large enough.
+\end{proof}
+
+\section{Listing realizations by a rank bound}\label{sec:enum}
+
+We prove Theorem~\ref{thm:16B}. The cost of guessing all missing
+points could be exponential even in the range of Theorem~\ref{thm:15}.
+Instead we discard equations involving products of unknowns. Although
+there can be many discarded rows, only a small number of them can
+affect any given column.
+
+Assume $n\ge3$ and write $k=K_{\rm pool}$. Enumerate the sets
+$V=\calS\cap(q+\calS)\cap(r+\calS)$ over distinct nonzero $q,r\in\calS$,
+keeping $n\le |V|\le n+k$. By Lemma~\ref{lem:anchors}, translating
+one anchor to zero puts a representative of every class into some
+retained pool. Put
+\begin{equation}\label{eq:ranklimit}
+ w_{\max}=k+\left\lfloor\frac{2nk+k^2+E}{n-1}\right\rfloor.
+\end{equation}
+For a pool $V$ let $L$ consist of the endpoints of all
+edges of nonzero difference $d$ with $C_V(d)=C(d)$.
+Put $I=V\setminus L$, $w=|I|$.
+
+\begin{lemma}[Linearization and row loss]\label{lem:rect}
+If $V$ contains a realization $X$, then $L\subseteq X$, $w\le w_{\max}$,
+and for $d\notin D=I-I$,
+\begin{equation}\label{eq:linear}
+ C(d)-C_L(d)=\sum_{x\in I}p_x(d)z_x,\quad
+ p_x(d)=1_L(x+d)+1_L(x-d),\quad z_x=1_X(x).
+\end{equation}
+For every $x\in I$, the number $t_x=|L\cap(x+D)|$ satisfies
+$t_x^4\le w^4(E+2w^3)$.
+\end{lemma}
+
+\begin{proof}
+Deleting an endpoint in $L$ would leave too few edges.
+Write $s=|V|-n$. All $(w-s)(n-1)$ directed edges from $X\setminus L$
+to other points in $X$ have a difference with excess in $V$.
+For differences of target multiplicity one their number is bounded
+by the total excess $|V|^2-n^2\le2nk+k^2$. For higher multiplicities
+it is at most $E$. This proves \eqref{eq:ranklimit} as an upper bound.
+Outside $D$ no edge joins two unknown points. Counting both orientations
+gives \eqref{eq:linear}, including both terms when $d=-d$.
+
+For fixed $x$ select exactly one representation $y=x+u-v$,
+$u,v\in I$, for each of the $t_x$ points $y$. Regard $(u,v)$ as an
+edge in a bipartite graph on two copies of $I$, labelled by $y$.
+The labels are all distinct. If $b_{ij}$ is the number of common
+neighbours of rows $i,j$, then
+\[
+ \sum_{i,j}b_{ij}=\sum_v\deg(v)^2\ge t_x^2/w,\qquad
+ \sum_{i,j} b_{ij}^2\ge t_x^4/w^4 .
+\]
+At most $2w^3$ ordered rectangles have a repeated row or column.
+The four labels $a,b,c,e$ of every other rectangle, read row by row,
+give $a-b=c-e\ne0$ and $a\ne c$. The labels recover the edges.
+Thus these rectangles inject into the $E$ ordered pairs of distinct
+edges of equal nonzero difference in $X$.
+\end{proof}
+
+\begin{proposition}[Nullity bound]\label{prop:rank}
+For a pool containing a realization, the rational nullity of the
+matrix in \eqref{eq:linear} is at most
+\[
+ B_0=\min\left(w_{\max},\left\lfloor
+        \frac{80w_{\max}^2+32w_{\max} E}{n^2}\right\rfloor\right)
+\]
+provided $8w_{\max}\le n$ and $256w_{\max}^4(E+2w_{\max}^3)<n^4$.
+If either test fails, $B_0=w_{\max}$ is valid.
+\end{proposition}
+
+\begin{proof}
+Take $w>0$ and suppose both tests pass. Then $t_x<n/4$ and
+$|L|\ge7n/8$. Let $G$ be the column Gram matrix.
+Integrality gives $G_{xx}\ge\sum_{d\notin D}p_x(d)=2(|L|-t_x)>n$.
+For $x\ne y$ restore all rows and expand the four terms to obtain
+$0\le G_{xy}\le2C(x-y)+2r_X(x+y)$ since $L\subseteq X$.
+Each sum or difference occurs at most $w$ times in $I^2$.
+Using \eqref{eq:excess} and $(a+b)^2\le2a^2+2b^2$ gives
+\[
+ \sum_{x\ne y} G_{xy}^2
+ \le 8(2w^2+2wE+8w^2+2wE)=80w^2+32wE .
+\]
+On each unit vector in the real kernel of $G$ its off-diagonal
+part acts as the negative of the diagonal part, giving norm at
+least $n$. Sum the squared norms over an orthonormal basis of the
+kernel and bound by the squared Frobenius norm above. The original
+matrix has the same kernel, and its rank is unchanged over $\mathbb Q$.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:16B}]
+Treat $n\le2$ directly. Reject pools with $w>w_{\max}$, and check $L$
+directly if $w=0$. Otherwise solve \eqref{eq:linear} together with
+$\sum_x z_x=n-|L|$ by rational elimination. Rows need only be taken
+from $\calS$, $L-L$, $I-L$ and $L-I$, omitting $D$. Reject any
+inconsistent system or one with more than $B_0$ free columns.
+For each binary assignment to the free columns, back substitute,
+test binarity and recompute the full table, including the discarded
+differences. These tests lose no realization by the preceding bounds.
+For deduplication take the lexicographically first sorted list over
+translations placing some point at zero, also trying inversion if
+desired.
+
+Let $L_{\rm in}$ be the input bit length. Since $n\le|\calS|$, the
+number of pools, their sizes and all matrix dimensions are polynomial
+in $L_{\rm in}$. The entries are at most two in absolute value and the
+right sides are bounded by $n+|\calS|$. Fraction-free elimination,
+or elimination using ratios of minors, takes polynomial bit time
+by Hadamard's inequality. This bound also applies after fixing the
+free coordinates. Differences and translations involve boundedly
+many additions of input coordinates. Sorting the outputs and all
+other steps thus cost $2^{B_0}\operatorname{poly}(L_{\rm in})$ in total.
+
+Finally $E\le\lambda n^{3/2}$ and $k,w_{\max}=O(\lambda\sqrt n)$ when
+$\lambda\le A_0\sqrt{\log n}$. The second test's left side divided
+by $n^4$ is $O((\lambda^5+\lambda^7)/\sqrt n)=o(1)$, and the first
+test also holds eventually. Hence $B_0=O(\log n)$, with bounded
+smaller values of $n$ absorbed in the constant. No logarithm need be
+evaluated by the algorithm.
+\end{proof}
+
+\section{The logarithmic gain on lattices}\label{sec:log}
+
+\begin{lemma}[Encoding the data]\label{lem:encode}
+For $d\ge1$ a realizable table on $\Z^d$ can be encoded in polynomial
+bit time by a table on $\Z$ with the same $n,E,M$. The encoding
+preserves and reflects equivalence, and every solution of the encoded
+table can be lifted after translation.
+\end{lemma}
+
+\begin{proof}
+Take $B\ge1$ to be the maximum of one and the absolute coordinates in
+$\calS$. Put $Q=6B+1$ and $\pi(x)=\sum_{i=1}^d x_i Q^{i-1}$.
+For any signed sum of at most six members of $\calS$, vanishing of
+its image implies vanishing of the sum. Indeed each coordinate has
+absolute value below $Q$, so successive reduction modulo $Q$ and
+division by $Q$ recover zero in each position.
+
+Translate each realization to contain zero. It then lies in $\calS$.
+The map is injective there, and replacing each table key by its image
+preserves differences and both collision counts. A solution of the
+encoded table containing zero lies in $\pi(\calS)$. Lift the points
+by a dictionary. Each difference is also an encoded key, so the
+three-term identity lifts and gives precisely the required table.
+If two encoded solutions agree up to translation and a sign, compare
+each matched pair to one fixed matched pair. The four-term identity
+lifts, proving equivalence upstairs. The bit length of a key is
+$O(d\log(B+1))$. Conversely, embedding line data on the first axis
+forces every realization containing zero to lie on that axis.
+\end{proof}
+
+\subsection{A signed kernel vector}
+On a lattice we identify a set with its indicator and its Laurent
+polynomial $X(z)=\sum_{x\in X}z^x$, using multi-index notation.
+Write $F^*(z)=F(z^{-1})$ for real coefficients. On a torus we also
+write $F(t)$ for evaluation at $z=e(t)$, coordinatewise. Use $L^p$
+for normalized Haar norms and $\ell^p$ for coefficient norms.
+Then $C=XX^*=YY^*$ as polynomials and $[z^0]C^3=M+D_3(n)$.
+Set $R=XY$, with coefficients $R_j$ counting mixed sums.
+Write $U=X-Y=\sum_j u_j z^j$. Since $X^*U+YU^*=0$,
+\begin{equation}\label{eq:kernel}
+ CU+RU^*=0.
+\end{equation}
+
+\begin{lemma}[Truncation]\label{lem:clip}
+For homometric lattice sets put $h_0=0$,
+$h_j=(C(j)-1)_+$ for $j\ne0$, $g_j=(R_j-2)_+$, and
+\[
+ V=-\frac{hU+gU^*}{n}=\sum_j v_j z^j,\qquad
+ \eta=\frac{3m}{n},\qquad
+ \sigma=\frac{\sqrt E+\sqrt{E+nm}}n .
+\]
+Then $\|h\|_{\ell^2}^2\le E$, $\|g\|_{\ell^2}^2\le E+nm$ and
+\begin{equation}\label{eq:clip}
+ |v_j-u_j|\le\eta\quad\text{for all }j,\qquad
+ \|V\|_{L^1}\le\sqrt m\,\sigma,\qquad \|V\|_{L^2}\le m\sigma .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The first estimate follows from \eqref{eq:excess}. Since $RR^*=C^2$,
+$\sum_j R_j(R_j-2)=E-n$. A single representation with both entries
+in $X\cap Y$ must be diagonal, since the entries can be exchanged.
+At most $2n\tau=nm$ pairs have an entry outside the intersection.
+Consequently
+$\sum_j g_j^2\le\sum_j R_j(R_j-2)_+\le E+nm$.
+By \eqref{eq:kernel},
+$n(V-U)=(C-n-h)U+(R-g)U^*$.
+The two remainders have coefficients between zero and one, and
+zero and two, respectively. This proves the coefficient estimate.
+Apply Cauchy--Schwarz and Parseval using $\|U\|_{L^2}=\sqrt m$ for
+the first norm and $\|U\|_{L^\infty}\le m$ for the second.
+\end{proof}
+
+On the line let $P=\sum_{j\in W}z^j$ and $Q_V=\sum_j v_j^2z^j$.
+The latter is the circle convolution of $V$ with itself and hence
+$\|Q_V\|_{L^1}\le\|V\|_{L^1}^2$. On $W$ we have
+$|v_j^2-u_j^2|\le(2+\eta)\eta$, whereas outside $W$ we have
+$v_j^4\le\eta^2v_j^2$. Parseval therefore gives
+\begin{equation}\label{eq:square}
+ \|P\|_{L^1}\le\|Q_V\|_{L^1}+\|P-Q_V\|_{L^2}
+ \le m\sigma^2+(2+\eta)\eta\sqrt m+\eta m\sigma .
+\end{equation}
+Squaring the coefficients is what eliminates any dependence on the
+number of small coefficients outside $W$.
+
+\subsection{An explicit Littlewood bound}
+
+\begin{lemma}\label{lem:littlewood}
+For any $m\ge1$ distinct integer frequencies in a set $W$,
+\[
+ \left\|\sum_{w\in W}e(wt)\right\|_{L^1(\T)}
+ \ge\frac{\log(m+1)}{8\log64}.
+\]
+\end{lemma}
+
+\begin{proof}
+Call the sum $P$. In increasing order take as many consecutive full
+blocks of sizes $N_j=64^j$, $0\le j<J$, as possible, leaving the last
+incomplete block unused. For their character averages $f_j$,
+\[
+ \|f_j\|_\infty\le1,\quad \|f_j\|_2=N_j^{-1/2},\quad
+ \langle f_j,P\rangle=1,\qquad \langle f,g\rangle=\int f\overline g .
+\]
+For $\epsilon>0$ choose nonnegative real trigonometric polynomials
+$k_j$ uniformly approximating $|f_j|$ within $\epsilon$.
+For instance convolve with
+$N^{-1}|\sum_{i=0}^{N-1}e(it)|^2$, whose integral is one and whose
+mass outside each neighbourhood of zero tends to zero by the geometric
+sum formula. Uniform continuity gives the approximation.
+Retain the constant term of $k_j$, double its negative frequencies
+and discard its positive frequencies to obtain $H_j$. Then
+$\Re H_j=k_j$ and
+$\|H_j\|_2\le\sqrt2(N_j^{-1/2}+\epsilon)$. Set
+\[
+ D_j=\sum_{j<l<J}H_l,\qquad G=\sum_{j<J}f_j\exp(-D_j).
+\]
+Since $x\le2(1-e^{-x})$ for $0\le x\le1$,
+\[
+ |G|\le2e^{J\epsilon}\sum_{j<J}(1-e^{-|f_j|})
+            \exp\Big(-\sum_{j<l<J}|f_l|\Big)\le2e^{J\epsilon}
+\]
+by telescoping. The uniformly convergent exponential series shows
+that $\exp(-D_j)-1$ has only nonpositive frequencies. Thus
+$f_j(\exp(-D_j)-1)$ pairs only with frequencies of $P$ up to the
+end of block $j$, fewer than $64N_j/63$ in all.
+Since $\Re D_j\ge0$, integrating on a segment gives
+$|\exp(-D_j)-1|\le |D_j|$. It follows that
+\[
+ |\langle f_j(\exp(-D_j)-1),P\rangle|
+ \le\sqrt{64N_j/63}\,\sqrt2\sum_{j<l<J}(N_l^{-1/2}+\epsilon).
+\]
+As $\epsilon\downarrow0$ the right side is at most
+$\sqrt{128/63}/7<1/4$ in the limit. Summing over the finite set of
+blocks and using $\Re\langle G,P\rangle\le\|G\|_\infty\|P\|_1$
+gives $2\|P\|_1\ge3J/4$. Finally $J\ge1$ and $m+1\le64^{J+1}$
+give the stated constant.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:16A}]
+By Lemma~\ref{lem:encode} it suffices to prove the logarithmic bound
+on the line. Assume an inequivalent pair exists with
+$\lambda\le10^{-4}\sqrt{\log n}$ and choose an optimal alignment.
+Then $n\ge3$. Using $\log n\le\sqrt n$ and $N(n-2)\ge2n^3/9$ gives
+$M\le N(n-2)/2$ and then $\tau\le n/8$ by \eqref{eq:smalltau}.
+Thus \eqref{eq:windowm} implies $m\ge n^{1/4}$ and
+\[
+ \eta\le48\lambda/\sqrt n<1,\qquad
+ \sigma\le(1+\sqrt{17})\sqrt\lambda\,n^{-1/4}
+       \le6\sqrt\lambda\,n^{-1/4}.
+\]
+Combine Lemma~\ref{lem:littlewood} with \eqref{eq:square} to get
+\[
+ \frac{\log n}{32\log64}\le
+ 576\lambda^2+576\lambda^{3/2}n^{-1/4}
+              +4608\lambda^{5/2}n^{-1/4}.
+\]
+As $1\le\log n\le n$, division by $\log n$ bounds the right side
+by $576\cdot10^{-8}+576\cdot10^{-6}+4608\cdot10^{-10}<0.001$,
+less than $1/(32\log64)$. This contradiction proves the strict
+inequality. Theorems~\ref{thm:15} and~\ref{thm:16B} give the remaining
+lower bound and recovery, treating $n\le2$ separately.
+Lemma~\ref{lem:encode} transfers every fixed constant and exponent in
+both directions. The upper bound follows from Theorem~\ref{thm:upper}.
+\end{proof}
+
+\section{Cubic examples on the integer line}\label{sec:upper}
+
+A direct sum $A\oplus B$ is a sumset in which every element has
+a unique representation. Equivalently,
+$(A-A)\cap(B-B)=\{0\}$ for nonempty $A,B$. Thus $A\oplus(-B)$
+is also a direct sum. Reversing one summand preserves the difference
+table. Allowing a common factor with negative coefficients gives a
+smaller asymptotic collision count.
+
+\begin{theorem}[Cubic upper bound and the cost of a direct sum]\label{thm:upper}
+For any sequence of inequivalent pairs $X=A\oplus B$,
+$Y=A\oplus(-B)$ on the integer line with $n=|X|\to\infty$,
+\[
+ \liminf \frac{M}{n^3}\ge\frac{44}{3}.
+\]
+If both summand sizes tend to infinity, the lower bound is $30$.
+Both bounds are attained as limits.
+
+For each integer $k\ge1$ there exist inequivalent homometric pairs
+of diameter $O(n^9)$ with the following parameters, one family per row.
+\[
+\begin{array}{ccl}
+ n & E & M\\
+ \midrule
+ 50k & 2592k^2-260k & 1621476k^3-252954k^2+11208k\\
+ 47k & 2268k^2-248k & 1346544k^3-226890k^2+10848k
+\end{array}
+\]
+The respective limits of $M/n^3$ are $405369/31250$ and
+$1346544/103823$. In particular $\alpha_{\mathbb Z}\le3$.
+\end{theorem}
+
+\begin{proof}
+We use sets of labels in which a sum of three elements determines
+their multiset, with repetitions allowed. Such a $B_3$ set has
+the same uniqueness property for two summands, by appending a
+common third element. For $r$ labels take
+\[
+ \{u_1<\dots<u_r\}=\{i+Qi^2+Q^2i^3:0\le i<r\},
+ \qquad Q=3r^3+1.
+\]
+No carry occurs in adding three labels. Their three digits give the
+first three power sums of the indices. Newton's identities recover
+the elementary symmetric functions and hence the multiset of
+indices. The maximum label is $O(r^9)$. Alternatively one can take
+zero together with the first $r-1$ nonnegative powers of four if
+no diameter bound is needed. In either construction the labels
+start at zero. A $B_3$ set of size at least three is never centrally
+symmetric, since the two endpoints and a reflected pair in the
+interior would have the same sum.
+
+\smallskip
+\noindent\emph{Direct sums.}
+Let $r=|A|$ and $s=|B|$. If either summand is centrally symmetric,
+then $X$ and $Y$ are equivalent. Thus $r,s\ge3$.
+Since $C_X=C_A C_B=C_Y$ and the factors have nonnegative
+coefficients, the product of constant terms alone gives
+\[
+ M+D_3(rs)=[z^0]C_A^3 C_B^3\ge D_3(r)D_3(s).
+\]
+The function $\psi(t)=D_3(t)/t^3=6-9/t+4/t^2$ increases strictly
+for $t\ge1$. As the larger size tends to infinity, we obtain
+$\liminf M/n^3\ge6\psi(3)-6=44/3$.
+If both sizes grow, this becomes $6^2-6=30$.
+
+Take $A=\{0,1,4\}$ and $B$ a $B_3$ set of $s\ge3$ labels
+multiplied by $13$. The three low summands total at most $12$,
+so the two coordinates of a triple sum are determined separately.
+Both sets are $B_3$, whence $M=D_3(3)D_3(s)-D_3(3s)$.
+To see inequivalence, replace $Y$ by the equivalent representative
+$(4-A)\oplus B$. Both minima are zero and the first blocks differ.
+The gaps between blocks exceed the diameter of a block, so a global
+reflection would force the label set to be centrally symmetric.
+This proves sharpness. For the second limit take both sets from the
+label construction, multiplying the higher set by three times the
+diameter of the lower one plus one. The same separation argument
+gives equality in the constant-term estimate and inequivalence.
+
+\smallskip
+\noindent\emph{Three block types.}
+Set
+\[
+ G_1=\{0,4,5\},\qquad G_2=\{0,4,6,12,13\},\qquad
+ G_3=\{0,3,5,6\},
+\]
+and $G'_i=\max G_i-G_i$. Write $P_i,P'_i$ for their polynomials.
+The common factor $f=1-z+z^3$ has reversal
+$\widetilde f=z^3 f^*=1-z^2+z^3$. Direct multiplication gives
+$P_i=fQ_i$ and $P'_i=\widetilde f Q_i$, where
+\[
+ \begin{aligned}
+ Q_1&=1+z+z^2,\\
+ Q_2&=1+z+z^2-z^5+z^8+z^9+z^{10},\\
+ Q_3&=1+z+z^2+z^3.
+ \end{aligned}
+\]
+In particular $P_iP_j^*=P'_i(P'_j)^*$ for every ordered pair of
+types, even though the three reflections have different centers.
+
+Fix positive integer weights $w_1,w_2,w_3$ and take
+$r=k(w_1+w_2+w_3)$ labels as above. Assign the first $kw_1$ labels
+type one, the next $kw_2$ type two and the rest type three.
+Writing $i(a)$ for the type of label $u_a$, let
+\[
+ X=\bigcup_{a=1}^r (40u_a+G_{i(a)}),\qquad
+ Y=\bigcup_{a=1}^r (40u_a+G'_{i(a)}).
+\]
+Summing the identities for ordered block pairs with weights
+$z^{40(u_a-u_b)}$ gives $C_X=C_Y$. Both sets start at zero and
+only $Y$ contains one. Consecutive blocks are separated by gaps
+of at least $27$, and each block has diameter at most $13$.
+Any reflection must reverse the order of the blocks, which is
+impossible since the first and last blocks have sizes three and
+four. The diameter estimate follows from $r\le n$.
+
+\smallskip
+\noindent\emph{Counting collisions.}
+Write $c_i=C_{G_i}$, $L_a=c_{i(a)}$, $H_w=\sum_i w_i c_i$ and
+$L=\sum_a L_a=kH_w$. The largest possible sum of three low
+coordinates is $39$. Equality of two triple sums therefore forces
+the multisets of their labels to coincide. For any such multiset
+$\{a,b,c\}$, the count is the square of its number of orderings
+times $[z^0]L_a L_b L_c$, since each ordering has the same
+distribution of low sums. For three distinct labels, exactly two
+equal labels and three equal labels the squared multiplicities
+are $36,9,1$. Expanding and collecting these three cases, and
+likewise the two cases for pairs, gives
+\begin{align}
+ E+D_2(n)&=[z^0]\left(2L^2-\sum_a L_a^2\right),\label{eq:upper2}\\
+ M+D_3(n)&=[z^0]\left(6L^3-9L\sum_a L_a^2+4\sum_a L_a^3\right).
+ \label{eq:upper3}
+\end{align}
+For example $6L^3$ gives multiplicities $36,18,6$. The second
+term changes the last two to $9,-3$, and the final term restores
+the last to one.
+
+For reproducibility, abbreviate $[z^0]F$ by $\langle F\rangle$.
+The low blocks give
+\[
+ (\langle c_i^2\rangle)_i=(15,49,32),\qquad
+ (\langle c_i^3\rangle)_i=(93,695,346).
+\]
+The remaining constant terms are
+\[
+ \begin{array}{c r r r c}
+ w &\langle H_w\rangle&\langle H_w^2\rangle&
+ \langle H_w^3\rangle&(\langle c_i^2H_w\rangle)_i\\
+ \midrule
+ (12,2,1)&50&3796&395246&(1468,4948,3094)\\
+ (11,2,1)&47&3343&328247&(1375,4687,2920)
+ \end{array}
+\]
+Substitution in \eqref{eq:upper2} and \eqref{eq:upper3} with
+$n=k\langle H_w\rangle$ gives the two rows of the theorem. The
+second family violates every proposed uniqueness guarantee
+$M\le c n^\alpha$ with fixed $c>0$ and $\alpha>3$ for large $k$.
+\end{proof}
+
+For fixed weights the limit is
+$6\langle H_w^3\rangle/\langle H_w\rangle^3-6$.
+Among the $455$ positive integer triples of total at most $15$,
+direct comparison of these rational numbers gives the minimum
+at $(11,2,1)$. There is also a uniform obstruction to obtaining
+subcubic growth by varying the proportions. Each block contributes
+one difference of length one and at most five points, so
+$[z^1]H_w\ge\langle H_w\rangle/5$. Keeping the all-zero term
+and the six permutations of $(0,1,-1)$ in the constant term of
+$H_w^3$ gives a lower bound of $36/25$ for the limiting ratio.
+For varying populations take $k=1$ and let the weights themselves
+count the blocks. The lower-order terms in \eqref{eq:upper3}
+are $O(r^2)$ uniformly, since the three block types are fixed.
+The same bound therefore holds for the limit inferior.
+
+\section{Rational orbits and coherence}\label{sec:bohr}
+
+We prove Theorem~\ref{thm:B8}. Translate both sets by $-w_0$.
+This preserves the magnitudes and the deficit, and we now have
+$0\in W$. The identity $U\overline X=-Y\overline U$ gives
+$Y=\phi\overline X$ almost everywhere, where
+$\phi=-U/\overline U$. Give $\phi$ arbitrary unimodular values at
+the finitely many zeros of $U$.
+
+\begin{lemma}[Variation along rational orbits]\label{lem:B7}
+For every $h\in\T$,
+\begin{equation}\label{eq:phase}
+ \int_{\T}|\phi(t+h)-\phi(t)|^2\,dt
+       \le8\pi\max_{w\in W}\|wh\|_{\T}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First take $h=a/q$, $q\ge1$, without a coprimality condition.
+Choose shortest residues $r_w$ of $wa$ modulo $q$, let
+$D=\max_w|r_w|$ and put
+\[
+ P_t(z)=\sum_{w\in W}u_w e(wt)z^{r_w+D},\quad
+ P_t^\#(z)=z^{2D}\overline{P_t(1/\overline z)} .
+\]
+At $z_k=e(k/q)$ we have $U(t+kh)=z_k^{-D}P_t(z_k)$.
+For almost every $t$ all these samples are nonzero, and
+$\phi(t+kh)=-P_t(z_k)/P_t^\#(z_k)$.
+The degree $d$ of $P_t$ may be smaller than $2D$ because different
+frequencies can have the same residue. Keeping the reversal length
+$2D$, the quotient on the circle factors up to a unimodular constant as
+\[
+ z^{d-2D}\prod_{\alpha:P_t(\alpha)=0}
+            \frac{z-\alpha}{1-\overline\alpha z},
+\]
+where roots are counted with multiplicity. A unit-circle root gives a
+constant after cancellation. Each other factor maps the circle
+bijectively to itself and traces length $2\pi$, in either orientation.
+The monomial traces length $2\pi(2D-d)$. Since all factors have
+modulus one, the variation of their product is at most the sum of
+their variations, at most $4\pi D$.
+
+In the cyclic order $z_0,\ldots,z_q=z_0$, each chord has length
+at most two, so the sum of squared chord lengths of the images is
+at most $8\pi D$. Integrating over $t$ gives $q$ times the integral
+in \eqref{eq:phase} on the left, and $D/q=\max_w\|wh\|_{\T}$.
+Continuity of translations in $L^2$ and finiteness of $W$ extend
+the estimate to every $h$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B8}]
+Write $X_h(t)=X(t+h)$ and similarly for other functions. For each
+fixed $h\in B(W)$ put
+\[
+ D_h=\int |Y_h\overline X-Y\overline{X_h}|^2
+    =\int|\phi_h-\phi|^2|X_h|^2|X|^2 .
+\]
+By H\"older's inequality, $|\phi_h-\phi|\le2$, \eqref{eq:phase}
+and $\int|X|^6=D_3(n)+M\le7n^3$,
+\begin{equation}\label{eq:holder}
+ D_h^3\le\int|\phi_h-\phi|^6\left(\int |X|^6\right)^2
+ \le16\cdot8\pi\varepsilon\cdot49n^6<n^6/8.
+\end{equation}
+The last inequality follows from $\pi<4$ and
+$16\cdot32\cdot49\cdot8<2^{18}$.
+
+In the Fourier coefficient at $y-x$, a pair $(x,y)\in X\times Y$
+contributes $e(yh)-e(-xh)$. At most $L=n+3n\tau+E$ pairs have a
+nonunique mixed difference. Indeed, at most $2n\tau$ pairs have an
+endpoint outside $X\cap Y$. Among the remaining pairs at most $n$
+have difference zero and at most $E$ have nonzero difference repeated
+in $X$. A common pair with difference unique in $X$ but repeated in
+the mixed table has a second representation $(x',y')$ with
+$y'\in Y\setminus X$. Distinct such common pairs have distinct
+differences, so they use distinct second representations. This costs
+at most $n\tau$ more pairs. In fact the stronger bound
+$n+E+2n\tau$ follows by writing $r$ for the mixed multiplicity of
+$d\ne0$, $c=C(d)$ and $k$ for the number of mixed pairs at $d$ with
+$y\in Y\setminus X$. Since $r\le c+k$, one has
+$r1_{r>1}\le c(c-1)+2k$ by considering $c=0,1$ and $c\ge2$.
+Sum over $d\ne0$ and add at most $n$ zero differences.
+
+In Parseval's identity discard entire coefficients with nonunique
+difference. Each discarded individual summand has squared modulus at
+most four, whence
+\[
+ \begin{aligned}
+ D_h&\ge\sum_{x\in X,y\in Y}|e(yh)-e(-xh)|^2-4L\\
+    &=2n^2-2\Re(X(h)Y(h))-4L
+      \ge2n^2-2|X(h)|^2-4L .
+ \end{aligned}
+\]
+Since $D_h<n^2/2$ and $32L\le n^2$, we obtain the asserted bound
+at every $h$ in the Bohr set. Integration gives
+$\mu(B(W))n^6/8\le7n^3$.
+
+For the box assertion partition $\T$ into
+$N_j=\lceil rL_j/\varepsilon\rceil$ equal half-open arcs for coordinate
+$j$. Label $h$ by the arcs containing $a_jh$ for all $j$.
+Two independent uniform points receive identical labels with
+probability at least $1/\prod_j N_j$ by Cauchy--Schwarz.
+In that event their difference belongs to $B(W)$, since the
+coefficients of $w-w_0$ have absolute values at most $L_j-1$ in
+a representation obtained by subtraction. The difference is uniform.
+Now $N_j\le L_j(1+r/\varepsilon)$ gives \eqref{eq:box}.
+
+For an optimally aligned inequivalent pair with $M=o(n^3)$ we have
+$\tau=o(n)$ and $E=o(n^2)$ by \eqref{eq:smalltau} and \eqref{eq:excess}.
+Thus \eqref{eq:smallbohr} holds eventually. A set is dissociated if
+there is no nonzero relation with coefficients in $\{-1,0,1\}$.
+By maximality, a dissociated subset of $W-w_0$ of size $r$ spans
+$W-w_0$ with these same coefficients. Apply \eqref{eq:box} with all
+lengths three to get
+\[
+ 3\log n\le\log56+r\log\big(3(1+r/\varepsilon)\big).
+\]
+If $r\le 3\log n$ the logarithm on the right is at most
+$\log\log n+O(1)$. Larger $r$ already gives the conclusion.
+\end{proof}
+
+The same argument permits cancellation of reciprocal factors.
+If $Y=c\,e(kt)(F/\overline F)\overline X$ almost everywhere for a
+nonzero Laurent polynomial $F$, $|c|=1$ and $k\in\Z$, shift the
+support of $F$ to include zero and absorb the resulting character
+into $e(kt)$. Apply Lemma~\ref{lem:B7} to the quotient of $F$
+and use $Y_h\overline X-e(kh)Y\overline{X_h}$ in $D_h$.
+The real part acquires only a unimodular factor. Under
+\eqref{eq:smallbohr} for the original pair this proves coherence
+and the measure bound for the corresponding Bohr set of $\supp F$.
+
+\section{Energy, expansion and mixing in the symmetric difference}
+\label{sec:structure}
+
+Let $X,Y\subset\mathbb Z^d$ be inequivalent homometric sets in an
+alignment of maximum overlap. Recall that $U=X-Y$ as a Laurent
+polynomial, $u_j$ is its coefficient at $j$, $W=X\triangle Y$,
+$m=|W|=2\tau$, and $R=XY$.
+Two features of the equation $CU+RU^*=0$ pull in different directions.
+A single vector in the kernel of this real-linear map forces many coincidences among differences
+of elements of $W$. Multiplying that vector by symmetric polynomials
+produces a family of independent vectors. A bound for the dimension of
+the kernel then forces expansion.
+
+\begin{theorem}[Energy and expansion]\label{thm:16D}
+Put $F_D=4E+2nm$. Then
+\begin{equation}\label{eq:enW}
+ (n-3m)_+^2 m^2\le F_D\sum_j C_W(j)^2 .
+\end{equation}
+For every finite $H=-H\subset\mathbb Z^d$, setting $\ell=|W+H|$ gives
+\begin{equation}\label{eq:shiftW}
+ n^2\lceil |H|/2\rceil\le 18\ell^2+2F_D\ell .
+\end{equation}
+If $B=B^*$ is a nonzero real Laurent polynomial, then $UB\ne0$ and
+$\ell'=|\operatorname{supp}(UB)|$ satisfies
+\begin{equation}\label{eq:filterW}
+ n^2\le18(\ell')^2+2F_D\ell'.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Write $h_j=(C(j)-1)_+$ for $j\ne0$, $h_0=0$, and $g_j=(R_j-2)_+$.
+We have $\|h\|_{\ell^2}^2\le E$ and $\|g\|_{\ell^2}^2\le E+nm$.
+On a finite index set $I$ of size $\ell$, compress the map
+$v\mapsto Cv+Rv^*$ to obtain the real matrix
+\[
+ Q_{ji}=C(j-i)+R_{j+i}
+       =n\,1_{j=i}+B_{ji}+D_{ji},\qquad
+ D_{ji}=h_{j-i}+g_{j+i},\quad 0\le B_{ji}\le3 .
+\]
+For $I=W$, the identity $Qu=0$ and $|u_j|=1$ on $W$ give
+\[
+ nm\le3m^2+\sum_j h_j C_W(j)+\sum_j g_j r_{W+W}(j),
+\]
+where $r_{W+W}$ counts ordered representations. Its squared norm equals
+that of $C_W$ by rearranging a sum equality. Cauchy--Schwarz and
+$\sqrt E+\sqrt{E+nm}\le\sqrt{F_D}$ prove \eqref{eq:enW}.
+
+For general $I$, each difference or sum occurs at most $\ell$ times, so
+$\|D\|_{\rm F}^2\le F_D\ell$, where the subscript denotes the
+Frobenius norm. On an orthonormal basis of $\ker Q$ the map $Q-nI_{\ell}$
+acts by $-n$. Thus
+\[
+ n^2\dim\ker Q\le\|Q-nI_{\ell}\|_{\rm F}^2
+                  \le18\ell^2+2F_D\ell.
+\]
+Multiplication by $B=B^*$ preserves the kernel equation, and the Laurent
+polynomial ring is an integral domain. Taking $I=\operatorname{supp}(UB)$
+gives \eqref{eq:filterW}. For $I=W+H$ take the vectors
+$U(z)(z^a+z^{-a})$ for the lexicographically nonnegative $a\in H$.
+Their least exponents are $\min W-a$, all distinct, including the case
+$a=0$ in which the leading coefficient doubles. This proves
+\eqref{eq:shiftW}, whether or not $0\in H$.
+\end{proof}
+
+If $M=n^{5/2+o(1)}$ along a sequence with $n\to\infty$, the alignment
+bounds give $m=n^{1/2+o(1)}$ and $F_D\le n^{3/2+o(1)}$.
+It follows that $\sum_j C_W(j)^2\ge m^{3-o(1)}$. Yet for every
+$H=-H$ with $1\le |H|\le2m$ one has
+$|W+H|\ge |H|m^{1-o(1)}$ uniformly, by inserting $\ell\le2m^2$
+in \eqref{eq:shiftW}. In particular $|W+W|+|W-W|\ge m^{2-o(1)}$.
+The filter bound also gives $|\operatorname{supp}(UB)|\ge m^{1-o(1)}$
+uniformly in $B=B^*\ne0$. For an arbitrary nonzero real polynomial
+$D$ with $s$ terms and $b=|\operatorname{supp}(UD)|$, apply
+\eqref{eq:filterW} to $B=D^*D$ to get $n^2\le18s^2b^2+2F_Dsb$.
+
+\subsection{The interaction of a block with its complement}
+
+High energy alone permits several pieces with almost disjoint sets of
+nonzero differences. To test this possibility, write $W=A\sqcup B$,
+$p=|A|>0$, $D=A+A$, $\ell=|D|$, and put
+\[
+ J_{\rm mix}=\sum_j C_A(j)C_B(j)=\sum_j r_{A+B}(j)^2 .
+\]
+Here the second equality counts $a-a'=b'-b$ in two ways.
+
+\begin{theorem}[Mixing across a cut]\label{thm:16F}
+For each fixed $0<\delta\le1$, put $\gamma=\delta/100$.
+For all sufficiently large $n$, if
+\[
+ M\le n^{5/2+\delta/1000},\qquad
+ p\ge m^{1-\gamma},\qquad \ell\le m^{1+\gamma},
+\]
+then $J_{\rm mix}>m^{3-\delta}$.
+\end{theorem}
+
+\begin{proof}
+Write $H=-h/n$, $G=-g/n$ and
+\[
+ (\mathcal L v)(j)=\sum_i [H(j-i)+G(j+i)]v(i),\qquad V=\mathcal L u.
+\]
+In this proof all vector norms are coefficient norms. The decomposition
+used above yields
+\[
+ \|V-u\|_\infty\le\eta=3m/n,\qquad
+ \sigma=\|H\|_2+\|G\|_2\le(\sqrt E+\sqrt{E+nm})/n .
+\]
+Set $\rho=\delta/1000$. Since $M=o(n^3)$, the alignment estimate yields
+$m=O(n^{1/2+\rho})=o(n)$, and $n\le 4\tau+2\sqrt{\tau E}$ gives
+$mE\ge n^2/8$ eventually. As $E\le M/n$, also
+$m=\Omega(n^{1/2-\rho})$. Thus $\sigma\sqrt m=O(n^\rho)$ and
+$m\eta=O(n^{2\rho})$. Since $\gamma(1/2-\rho)>2\rho$, we have
+\begin{equation}\label{eq:mix-small}
+ K_0=\sigma\sqrt m\le m^\gamma,\qquad \eta\le m^{-1+\gamma}
+\end{equation}
+for large $n$.
+
+\smallskip
+\noindent\emph{Local error after restriction.}
+Let $f=\mathcal L(u1_A)$ and $z=\mathcal L(u1_B)$, so $V=f+z$ and
+$\|f\|_\infty\le K_0$. For every $s$ and either sign,
+\[
+ \sum_{a\in A}|z(s\pm a)|^2\le \sigma^2\sqrt{mJ_{\rm mix}} .
+\]
+Indeed, for the contribution of $H$, the matrix acting on $H$ has rows
+$((u1_B)(s\pm a-y))_y$. Two such rows have inner product bounded in
+absolute value by $C_B(a-a')$. The squared Frobenius norm of the row
+Gram matrix is at most $\sum_j C_A(j)C_B(j)^2\le mJ_{\rm mix}$.
+Its Frobenius norm bounds the squared operator norm of the original
+matrix. Reflecting the row arguments proves the same estimate for $G$,
+and the triangle inequality finishes the claim.
+
+Assume $J_{\rm mix}\le m^{3-\delta}$. On every $s\pm A$ the root mean
+square of $f-u$ is at most
+\[
+ e_0=\eta+\sigma(mJ_{\rm mix})^{1/4}/\sqrt p
+               =O(m^{-\delta/4+2\gamma}).
+\]
+Since $|u|=1$ on $A$, some $|f(j)|$ is at least $1/2$. Choose the
+lexicographically least such $j$, denoted $w$, using finite support.
+For $j<w$, integrality of $u(j)$ implies $|f(j)|\le |f(j)-u(j)|$.
+
+\smallskip
+\noindent\emph{A matrix with large trace.}
+Let $T_{ab}=f(w+a-b)$ for $a,b\in A$ and let
+$P=T\odot T^{\mathsf T}$, with $\odot$ denoting entrywise product. Then
+\begin{equation}\label{eq:mix-tr}
+ \frac{\operatorname{tr}P}{p}=f(w)^2\ge\frac14,\qquad
+ \frac{\|P\|_{\rm F}}p\le\frac{K_0^2}{\sqrt p}+\sqrt2 K_0 e_0 .
+\end{equation}
+In fact, off the diagonal one of $w+a-b,w+b-a$ precedes $w$.
+Bound the corresponding factor by the local error and the other by
+$K_0$. Summing the squared errors for fixed $b$ over $w-b+A$, then
+interchanging $a,b$ for the other order, gives the claimed bound.
+
+\smallskip
+\noindent\emph{A second application of the convolution.}
+Define
+\[
+ T'_{ab}=\sum_{d\in D} H(w+a-d)V(d-b)
+          +\sum_{d\in D}G(w-b+d)V(d-a).
+\]
+Replacing $V$ by $u1_A$ recovers $T$ exactly by setting $d=i+b$ and
+$d=i+a$, respectively. Write $b_* = |(B+b)\cap D|$. Then
+\[
+ \sum_{b\in A} b_*=\sum_{d\in D} r_{A+B}(d)\le\sqrt{\ell J_{\rm mix}} .
+\]
+The error vector $(V(d-b)-(u1_A)(d-b))_{d\in D}$ has norm at most
+$\sqrt\ell\,\eta+\sqrt{b_*}$. Its root mean square norm over $b$ is
+therefore at most $\sqrt\ell\,\eta+(\ell J_{\rm mix})^{1/4}/\sqrt p$.
+Applying Cauchy--Schwarz to each summand in $T'$ with this vector bound
+gives, both on the full matrix and separately on the diagonal,
+\[
+ \frac{\|T'-T\|_{\rm F}}p\le q_0,\qquad
+ \frac1p\sum_{a\in A}|T'_{aa}-T_{aa}|\le q_0,\qquad
+ q_0=\sigma\left(\sqrt\ell\,\eta+
+              \frac{(\ell J_{\rm mix})^{1/4}}{\sqrt p}\right).
+\]
+By \eqref{eq:mix-small}, $q_0=O(m^{-\delta/4+2\gamma})$.
+Similarly $|T'_{ab}|\le K_1=\sigma(\sqrt m+\sqrt\ell\,\eta)=O(m^\gamma)$.
+For $P'=T'\odot(T')^{\mathsf T}$, expanding the difference of products
+and using \eqref{eq:mix-tr} yields
+\begin{align*}
+ \operatorname{tr}P'/p &\ge 1/4-(K_0+K_1)q_0=1/4-o(1),\\
+ \|P'\|_{\rm F}/p &\le K_0^2/\sqrt p+\sqrt2 K_0e_0+(K_0+K_1)q_0
+                  =O(m^{-\delta/4+3\gamma}).
+\end{align*}
+
+\smallskip
+\noindent\emph{An incompatible upper bound for the trace.}
+We factor $P'=\sum_{i=1}^4 B_i R_i D_i$ so that
+\[
+ \sum_{i=1}^4\max_a\|(B_i)_{a,\cdot}\|_2\,\|R_i\|_{\rm F}\,
+                  \max_b\|(D_i)_{\cdot,b}\|_2
+ \le \Gamma=2\sigma^4m\ell .
+\]
+For the first summand of $T'$, write $V(d-b)$ as the inner product of
+the concatenated vectors
+\[
+ (H(d-y),G(d-y))_y,\qquad (u(y-b),u(b-y))_y .
+\]
+Only finitely many indices are needed. The first vectors form the rows
+of a middle matrix with Frobenius norm at most $\sqrt\ell\,\sigma$,
+and the second form input columns of norm $\sqrt{2m}$. The left factor
+has row norms at most $\|H\|_2$. Transpose the second summand of $T'$
+to obtain the same factorization with left row bound $\|G\|_2$.
+Transposition preserves the product of the three bounds. Their sum
+over the two terms is at most $\sqrt{2m\ell}\,\sigma^2$. For the
+entrywise product with the transpose, take tensor products of the
+rows, middle matrices and columns in each of the four terms. All
+three norms multiply, giving the required bound.
+
+For an integer $r\ge1$, retain the largest $r$ singular values of each
+$R_i$ (or all if fewer). The remainder $Y_i$ satisfies
+$\|Y_i\|_{\rm op}\le\|R_i\|_{\rm F}/\sqrt r$. Let $\Pi$ project
+orthogonally onto the sum of the column spaces of the four truncated
+products. Its rank is at most $4r$, so
+$|\operatorname{tr}(\Pi P')|\le2\sqrt r\,\|P'\|_{\rm F}$. The remaining
+trace uses only the $Y_i$, with
+\[
+ |\operatorname{tr}((I-\Pi)B_iY_iD_i)|
+   \le\|B_i\|_{\rm F}\|Y_i\|_{\rm op}\|D_i\|_{\rm F}.
+\]
+Each outer Frobenius norm costs at most $\sqrt p$ times the corresponding
+row or column bound. Thus
+\[
+ \frac{|\operatorname{tr}P'|}{p}
+  \le 2\sqrt r\,\frac{\|P'\|_{\rm F}}p+\frac{\Gamma}{\sqrt r}.
+\]
+Since $\Gamma\le2m^{5\gamma}$, taking $r=\lceil m^{\delta/4}\rceil$
+bounds this by $O(m^{-\delta/8+3\gamma}+m^{-\delta/8+5\gamma})=o(1)$,
+contradicting the trace lower bound.
+\end{proof}
+
+Along a sequence with $M=n^{5/2+o(1)}$, every block with
+$|A|=m^{1-o(1)}$ and $|A+A|=m^{1+o(1)}$ therefore has
+$J_{\rm mix}=m^{3-o(1)}$. As $J_{\rm mix}$ is also the sum of squares of
+the multiplicities of $B-A$, some translate of $A$ meets $B$ in at
+least $J_{\rm mix}/(p|B|)=m^{1-o(1)}$ points. This estimate gives no
+fixed positive fraction of $m$.
+
+\section{One-sided spectral factors and multiplicity windows}
+\label{sec:windows}
+
+We return to the integer line and retain the alignment of maximum
+overlap. In this section $A$ denotes the norm $\|U\|_{L^1(\mathbb T)}$.
+Put $a=\min W$, $b=\max W$ and
+\[
+ K=1+\frac{\sqrt m}{n}(\sqrt E+\sqrt{E+nm}),\qquad
+ F_A=3E+nm,\qquad J_A=\frac{n^2}{3072 A^2K^2m}.
+\]
+For a real threshold $s\ge1$ consider the excess multiplicities
+\begin{align*}
+ h_s(0)&=0,\qquad h_s(j)=(C(j)-s)_+\quad(j\ne0),\qquad
+ g_s(j)=(R_j-2s)_+,\\
+ P_s&=\|h_s\|_{\ell^1}+\|g_s\|_{\ell^1},\qquad
+ V_s=-\frac{h_sU+g_sU^*}{n}.
+\end{align*}
+We use $L^p$ for functions on the circle and $\ell^p$ for coefficients.
+Where a coefficient is required we write $(V_s)_j$.
+
+\begin{theorem}[One-sided estimates]\label{thm:A3}
+Assume $m\ge256 A^2K^2$. There is a single real sequence
+$d=(d_j)_{j>0}$, with $\|d\|_{\ell^2}^2\le128 A^2K^2/m$, such that for
+every $1\le s\le n/(12m)$,
+\[
+ -u_a\sum_{j>0}d_j(V_s)_{a-j}\ge\tfrac12,\qquad
+ -u_b\sum_{j>0}d_j(V_s)_{b+j}\ge\tfrac12 .
+\]
+In particular, for each of the two sets $I=\{j<a\}$ and $I=\{j>b\}$,
+\[
+ \sum_{j\in I}|(V_s)_j|^2\ge\frac{m}{512 A^2K^2},\qquad
+ |\{j\in I:(V_s)_j\ne0\}|\ge\frac{n^2}{4608 A^2K^2ms^2}.
+\]
+\end{theorem}
+
+\begin{proof}
+By the kernel identity, uniformly in $j$,
+\begin{equation}\label{eq:level-error}
+ |(V_s)_j-u_j|\le3sm/n.
+\end{equation}
+Indeed the remainders $C-n-h_s$ and $R-g_s$ have coefficients in
+$[0,s]$ and $[0,2s]$, respectively. Monotonicity in $s$ gives
+$\|h_s\|_{\ell^2}\le\sqrt E$ and $\|g_s\|_{\ell^2}\le\sqrt{E+nm}$.
+
+Set $T_0=m/(64AK^2)$,
+$\ell_0(t)=\log(1+|U(t)|^2/T_0^2)$ and
+$I_0=\int_{\mathbb T}\ell_0(t)\,dt$. Since
+$\log(1+x^2)\le x$ for $x\ge0$, we have $I_0\le A/T_0\le1/4$.
+Define the analytic outer factor
+\[
+ D(z)=\exp\left(-\sum_{j>0}\widehat{\ell_0}(j)z^j\right)
+            =1+\sum_{j>0}d_j z^j.
+\]
+The Fourier series of the smooth real even function $\ell_0$ has real,
+absolutely summable coefficients by two integrations by parts.
+The exponential series thus converges in the norm of absolute
+coefficient summability, and $d_j$ is real. On the circle
+\[
+ |D|^2=\frac{e^{I_0}}{1+|U|^2/T_0^2}.
+\]
+It follows by Parseval and $x^2/(1+x^2)\le x/2$ for $x\ge0$ that
+\[
+ \sum_{j>0}|d_j|^2\le e^{I_0}-1\le2A/T_0,\qquad
+ \|DU\|_{L^2}^2\le e^{I_0}T_0A/2\le m/(64K^2).
+\]
+As $|U^*|=|U|$, Cauchy--Schwarz now gives
+$\|DV_s\|_{L^1}\le(K/\sqrt m)\|DU\|_{L^2}\le1/8$
+simultaneously at all thresholds. At the left endpoint,
+$u_a(V_s)_a\ge3/4$ by \eqref{eq:level-error}. Subtract the coefficient
+of $DV_s$ at $a$ after multiplication by $u_a$ to obtain the first
+pairing bound. At $b$ use $D^*$, whose modulus is the same. These
+coefficient extractions involve finite sums. The two tail estimates
+follow from Cauchy--Schwarz and $|(V_s)_j|\le3sm/n$ off $W$.
+\end{proof}
+
+\begin{theorem}[Multiplicity windows]\label{thm:A4}
+For $m\ge256 A^2K^2$ and $1\le s\le n/(12m)$, $sP_s\ge J_A$. For every real
+$q\ge\max(2,2F_A/J_A)$ one has
+\begin{align*}
+ &|\{j\ne0:s<C(j)\le qs\}|\\
+ &\qquad+|\{j:2s<R_j\le2qs\}|
+                  \ge J_A/(4qs^2).
+\end{align*}
+For an integer $L\ge1$, if $2^i$ is admissible for every integer $0\le i<L$, then $L^2J_A\le3F_A$.
+\end{theorem}
+
+\begin{proof}
+Write $y_s=((V_s)_{a-j})_{j>0}$. Its $\ell^1$ norm is at most $mP_s/n$
+by convolution and its supremum norm is at most $3sm/n$. Hence for
+$s\le t$,
+\[
+ |\langle y_s,y_t\rangle|\le3sm^2P_t/n^2 .
+\]
+Taking $t=s$ and using Theorem~\ref{thm:A3} yields $sP_s\ge2J_A$.
+
+To localize this mass, put $B_R=\sum_j R_j(R_j-2)_+$.
+The singleton count in the estimate for $g_1$ gives $B_R\le E+nm$.
+Indeed, $\sum_j R_j(R_j-2)=E-n$, and at most $n+nm$ indices have
+$R_j=1$. A pair of distinct points in $X\cap Y$ could be interchanged,
+so every singleton uses a repeated point or at least one point outside
+the intersection. For $c>qs$ and $r>2qs$ one has
+\[
+ s(c-s)\le2c(c-1)/q,\qquad s(r-2s)\le r(r-2)/q.
+\]
+Thus the contribution from above the windows is at most
+$(2E+B_R)/q\le F_A/q\le J_A/2$. Each remaining index contributes at most
+$2qs^2$ to $sP_s$, proving the count.
+
+For $r\ge0$ and $s\ge1$, the inequality
+\[
+ s(r-s)_+\le2r\big((r-s)_+-(r-2s)_+\big)
+\]
+telescopes over successive doublings of $s$. Start at $1$ for $C(j)$,
+$j\ne0$, and at $2$ for $R_j$, dividing the latter estimate by two.
+Over the indicated dyadic scales this gives $\sum_s sP_s\le2E+B_R\le F_A$.
+Since $\sum_{s<t}s<t$ on these scales, expansion of the square gives
+\[
+ \left\|\sum_s y_s\right\|_{\ell^2}^2
+ \le\frac{3m^2}{n^2}\sum_t P_t\left(t+2\sum_{s<t}s\right)
+ \le\frac{9m^2 F_A}{n^2}.
+\]
+All pairings in Theorem~\ref{thm:A3} have the same sign. Applying
+Cauchy--Schwarz to their sum bounds the left side below by
+$L^2m/(512 A^2K^2)$. This implies $2L^2J_A\le3F_A$.
+\end{proof}
+
+\subsection{Applicability and the limits of the estimates}
+
+For a sequence with $M=n^{5/2+o(1)}$, we have
+$m=n^{1/2+o(1)}$ and $K=m^{o(1)}$. To bound $A$, write
+$v_j=(V_1)_j$, $\eta=3m/n$. By Cauchy--Schwarz and Parseval,
+$\|V_1\|_{L^1}\le K$ and $\|V_1\|_{L^2}\le K\sqrt m$.
+The threefold circle convolution of $V_1$ has coefficients $v_j^3$
+and $L^1$ norm at most $K^3$. On $W$ the coefficient error relative to
+$u_j=u_j^3$ is at most $3(1+\eta)^2\eta$ by \eqref{eq:level-error},
+and off $W$ we have $|v_j|^3\le\eta^2|v_j|$. Thus
+\[
+ 1\le A\le K^3+3(1+\eta)^2\eta\sqrt m+\eta^2K\sqrt m=m^{o(1)} .
+\]
+The lower bound uses $|u_a|=1$. In particular, the size hypothesis
+holds eventually, $J_A=m^{3+o(1)}$ and $F_A=m^{3+o(1)}$. Taking
+$q=\max(2,2F_A/J_A)=m^{o(1)}$ yields at least $m^{3-o(1)}/s^2$ indices
+uniformly over the entire range of $s$. These counts combine $C$ and
+the mixed sum table $R$, which depends on the pair of realizations.
+
+The following model explains why the estimates on tail norms and their
+pairings alone leave room for logarithmic losses. Take $m$ a large power
+of two and $n=m^2$. For the $L$ dyadic scales $s\le m/12$ choose disjoint
+blocks of $N_s=m^3/s^2$ positive indices. Let $y_s$ equal $s/m$ on its
+block and zero elsewhere, and let a common $d$ have value $-s/m^2$ on
+each corresponding block. Reflect to realize a second tail on disjoint
+physical positions, with signs adjusted for the endpoint coefficients.
+Then
+\[
+ \langle d,y_s\rangle=-1,\qquad \|d\|_2^2=L/m,\qquad
+ \|y_s\|_2^2=m,\qquad \langle y_s,y_t\rangle=0\quad(s\ne t).
+\]
+Assign $N_s$ abstract difference indices multiplicity $2s$ at each scale.
+The resulting totals satisfy
+\[
+ E=\sum_s N_s(2s)(2s-1)\le4Lm^3,\qquad
+ P_s=\sum_t N_t(2t-s)_+\ge m^3/s .
+\]
+In particular $\|y_s\|_1=m^2/s\le mP_s/n$ and
+$\|y_s\|_\infty=s/m\le3sm/n$. With the formal choice $A=1$ the resulting
+$K^2$ is of order $L$, so the common vector meets the squared norm
+bound with room to spare. This model imposes neither the formula for $D$
+in terms of $U$ nor the convolution defining $V_s$. It provides no
+homometric pair. A power improvement along this route would have to use
+more than these scalar and vector inequalities.
+
+\section{Arithmetic restrictions on signed factors}\label{sec:factors}
+
+A factorization can produce homometry by reversing part of a product.
+All factorizations in this section are over $\mathbb Z[z,z^{-1}]$
+unless specified otherwise.
+Suppose that $X=PQ$ and $Y=P^*Q$ are binary Laurent polynomials
+on the line, where $P,Q$ have integer coefficients.
+Then $XX^*=YY^*$. Cancellation in the Laurent ring shows that $Y$
+is a translate of $X$ precisely when $P^*$ is a monomial translate of
+$P$. Comparing $Y$ with $X^*$ gives the corresponding criterion for $Q$.
+The end coefficients of each factor have absolute value one.
+In particular, the individual factors can have negative coefficients,
+and a sum of exponents can have many representations.
+
+We first bound how many coefficients of $X^3$ can survive reduction
+modulo $9$. We then use all powers of $3$ to control a negative moment
+of the nonzero coefficients. Most of the estimates concern a single
+binary polynomial $X$ and hold without a second binary product.
+
+\subsection{Supports modulo primes}
+
+Write $\nu(F)=|\operatorname{supp} F|$ and
+$\nu_p(F)=|\operatorname{supp}(F\bmod p)|$.
+For a list $\mathbf r=(r_1,\dots,r_l)$ of positive integers set
+\[
+ \mathcal N(\mathbf r)=
+ \left(\prod_{i=1}^l r_i\right)
+ \left(1+\frac16\sum_{i=1}^l(r_i^2+3r_i-4)\right).
+\]
+In particular $6\mathcal N(r,s)=
+rs\big((r+1)(r+2)+(s+1)(s+2)-6\big)$.
+
+\begin{lemma}[Squares modulo four]\label{lem:B1}
+If $X=PQ$ and $r=\nu_2(P)$, $s=\nu_2(Q)$, then
+$n(n-1)-E\le rs(r+s)$.
+\end{lemma}
+
+\begin{proof}
+At least $\binom n2-E/2$ unordered pairs of distinct elements
+have no second representation as an unordered sum, even allowing
+repetitions. Indeed, each excluded pair contributes at least two ordered
+collisions. The corresponding coefficients of $X^2$ equal two.
+Reducing each factor modulo two preserves its square modulo four.
+In the expansion of $P^2Q^2$, grouping the indices of each factor
+into unordered pairs, at least one pair must be diagonal to contribute
+a term nonzero modulo four. There are
+$r\binom s2+s\binom r2+rs$ such choices.
+\end{proof}
+
+\begin{theorem}[Cubes modulo nine]\label{thm:B3}
+Let $Z=\prod_{i=1}^l P_i$ be a product of integer Laurent
+polynomials with $r_i=\nu_3(P_i)>0$. Then
+\[
+ \#\{j:9\nmid [z^j]Z^3\}\le\mathcal N(\mathbf r).
+\]
+When $Z=X$ is binary, put $c_j=[z^j]X^3$ and
+$T=\sum_j c_j^2=M+6n^3-9n^2+4n$. Then
+\begin{align}
+ n(n-1)(n-2)-M&\le6\mathcal N(\mathbf r), \label{eq:cube9}\\
+ T&\ge18\big(n^3-17(n^2+\mathcal N(\mathbf r))\big).
+ \label{eq:mass18}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+Replacing any $P_i$ by a lift of its reduction modulo three preserves
+$P_i^3$ modulo nine, by the binomial theorem. Choose a lift with $r_i$
+nonzero terms. In each factor choose an unordered triple of terms,
+including repetitions. A triple that is not constant contributes a
+multiplicity of three or six. Consequently, a contribution nonzero
+modulo nine must have at most one nonconstant triple.
+There are $\prod_i r_i$ choices with all triples constant.
+Allowing the $i$th triple to be nonconstant adds
+$\big(\binom{r_i+2}3-r_i\big)\prod_{k\ne i}r_k$ choices.
+This gives $\mathcal N(\mathbf r)$, even if many choices lead to the same
+exponent.
+
+In the binary case every factor survives modulo three. Of the
+$\binom n3$ unordered triples of distinct elements, at most $M/6$ admit
+an alternative multiset, by counting the six orders on the first side.
+Each remaining triple gives a different coefficient equal to six,
+which proves \eqref{eq:cube9}. Sums with some repeated summand have
+the form $2x+y$ and occupy at most $n^2$ positions. Away from these
+positions every coefficient is divisible by six. Apart from at most
+$\mathcal N(\mathbf r)$ further positions it is divisible by nine as
+well. All positive coefficients below eighteen therefore have total
+mass at most $17(n^2+\mathcal N(\mathbf r))$. Since $\sum_j c_j=n^3$,
+the remaining coefficients give \eqref{eq:mass18}.
+\end{proof}
+
+\begin{proposition}[Individual factors of a homometric pair]\label{prop:B2}
+Suppose $X=PQ$ and $Y=P^*Q$ are binary and inequivalent.
+Let $\tau$ be their minimum overlap deficit under translation and
+inversion. For every prime $p$ put $k=\min(\nu_p(P),\nu_p(Q))$.
+Then
+\begin{equation}\label{eq:coverfactor}
+ n-\tau\le(3+\tau)k+2\sqrt{kE}.
+\end{equation}
+The conclusion also holds with $P,Q$ in the definition of $k$ replaced
+by $(1-z^a)P,(1-z^b)Q$ for arbitrary nonzero integers $a,b$.
+\end{proposition}
+
+\begin{proof}
+Use $XP^*=YP$ or $XQ^*=Y^*Q$, choosing the identity for the smaller
+support. For the version with a difference, multiply the first identity
+by $1-z^{-a}$ or the second by $1-z^{-b}$. The two new multipliers
+still have equal support sizes modulo $p$, since
+$1-z^{-a}=-z^{-a}(1-z^a)$. Translating the set on the right and
+applying the inverse translation to its multiplier, we obtain
+$XF_1=ZF_2$ over $\mathbb F_p$, where both multipliers have $k$
+nonzero terms and $Z$ agrees in $n-\tau$ points with $X$ or $-X$.
+
+For any $k$ nonzero displacements the sum of their multiplicities in
+$X$ is at most $k+\sqrt{kE}$. For any $k$ sums the analogous bound is
+$2k+\sqrt{kE}$. Indeed the squared excesses above one for nonzero
+differences and above two for sums each total at most $E$.
+For sums this follows from $\sum_j v_j(v_j-2)=E-n$ for
+$v_j=[z^j]X^2$, since $v_j=1$ requires a repeated summand.
+
+In the first orientation $F_1\ne F_2$, since cancellation in the
+Laurent ring over the field would give $X=Z$ by binarity.
+Choose a position $i$ where they differ. For each $x\in X\cap Z$
+the discrepancy at $x+i$ must be offset by another term.
+On the left, a term at $j\ne i$ requires $x+i-j\in X$.
+On the right the same difference estimate applies when $x+i-j\in X$,
+and the $\tau$ exceptional elements of $Z$ account for at most
+$k\tau$ further choices of $x$. In the second orientation choose
+$i\in\operatorname{supp}F_1$ modulo $p$ and consider all $x\in X$.
+The left side again costs at most $k+\sqrt{kE}$. A right-hand
+representation with $x+i-j\in -X$ gives a sum $x+x'=j-i$
+in $X$, costing at most $2k+\sqrt{kE}$ over all $j$.
+There are at most $k\tau$ exceptions. Both counts imply
+\eqref{eq:coverfactor}.
+\end{proof}
+
+For $r=\nu_3(P)$ and $s=\nu_3(Q)$ these estimates give separate
+restrictions on each factor and on their product.
+Indeed, if $M=O(n^{3-\delta})$ with $0<\delta\le1/2$, the
+three-anchor estimate gives $\tau=O(n^{1-\delta})$ and $nE\le M$.
+Equation \eqref{eq:coverfactor} forces $k=\min(r,s)=\Omega(n^\delta)$.
+As $\mathcal N(r,s)=O((rs)^3/k^2)$, \eqref{eq:cube9} yields
+$rs=\Omega(n^{1+2\delta/3})$. Even $M=o(n^3)$ implies
+$k\to\infty$ and $rs/n\to\infty$, with $r,s=\Omega(n^{3/4})$
+if $r$ and $s$ are comparable. After splitting all coefficients into
+signed units the multiplication has at least $rs$ contributions.
+At least $(rs-n)/2$ pairs of opposite signs must cancel.
+
+\subsection{A negative moment and the number of factors}
+
+Set
+\[
+ \omega(v)=v+\frac{\binom{v+2}3-v}{729},\qquad
+ S(Z)=\sum_{j:\,d_j\ne0}|d_j|^{-6},\qquad d_j=[z^j]Z^3 .
+\]
+
+\begin{theorem}[Negative sixth moment]\label{thm:B4}
+For any factorization $Z=\prod_i P_i$ of a nonzero integer Laurent
+polynomial,
+\begin{equation}\label{eq:negmoment}
+ S(Z)\le\prod_i \omega(\nu(P_i)).
+\end{equation}
+For a binary $X$, writing $S=S(X)$, one has $n^{24}\le T^7 S$.
+\end{theorem}
+
+\begin{proof}
+For an exponent $j$ with $d_j\ne0$, choose a tuple of unordered
+triples giving $j$ for which the number $u$ of nonconstant triples
+is minimal. Every contribution to $d_j$ is divisible by $3^u$.
+Hence $|d_j|\ge3^u$ even after cancellation. Different exponents
+select different tuples. Summing $729^{-u}$ over all tuples now
+factors into \eqref{eq:negmoment}, using the actual integer supports.
+For $X$ apply H\"older's inequality to
+$\sum_{c_j>0}(c_j^2)^{7/8}(c_j^{-6})^{1/8}=n^3$.
+\end{proof}
+
+Call a Laurent polynomial nonreciprocal if it is not associated to
+its reciprocal in $\mathbb Z[z,z^{-1}]$. Let $\theta>1$ be the real
+root of $\theta^3=\theta+1$ and put
+\[
+ \beta_0=\frac{\log 5}{2\log\theta},\qquad
+ b_0=\frac{\log(5\cdot735/729)}{2\log\theta}<\frac{173}{60}.
+\]
+For the strict inequality take $x=13247/10000$ and check
+$x^3<x+1$ and $(5\cdot735/729)^{30}<x^{173}$ by integer arithmetic.
+
+\begin{corollary}[Sparse nonreciprocal factors]\label{cor:smyth}
+Suppose $X=\prod_i P_i$ with every $P_i$ nonreciprocal.
+If $\nu_3(P_i)\le5$ for every $i$, then $M\ge(12-o(1))n^3$.
+If $\nu(P_i)\le5$ for every $i$, then
+\[
+ M\ge n^{3+(3-b_0)/7}-(6n^3-9n^2+4n),
+ \qquad M=\Omega(n^{3+1/60}).
+\]
+\end{corollary}
+
+\begin{proof}
+The external input here is Smyth's theorem~\cite{Smyth71} on
+nonreciprocal algebraic integers. Write
+$\mathcal M(P)=\exp\int_{\mathbb T}\log|P(e^{2\pi it})|\,dt$
+for Mahler measure. This is multiplicative. For a polynomial of
+leading coefficient $c$ and roots $\alpha_j$ it equals
+$|c|\prod_j\max(1,|\alpha_j|)$ by Jensen's formula, and monomials
+with coefficient one have measure one. In particular every nonzero
+integer factor has measure at least one. After removing monomials
+and adjusting signs all factors of $X$ are monic. A nonreciprocal
+one has a nonreciprocal irreducible factor, so Smyth's theorem
+gives $\mathcal M(P_i)\ge\theta$. On the other hand Jensen's
+inequality and Parseval give $\mathcal M(X)\le\sqrt n$.
+Thus even in the presence of an arbitrary remaining factor $D$
+the number of designated nonreciprocal factors is at most
+$\log n/(2\log\theta)$.
+
+In the first case $\mathcal N(\mathbf r)=O(n^{\beta_0}\log n)=o(n^3)$,
+so \eqref{eq:mass18} gives the result. In the second,
+$\omega(5)=5\cdot735/729$ and \eqref{eq:negmoment} gives
+$S(X)\le n^{b_0}$. The assertion follows on solving for $T$.
+\end{proof}
+
+If $X=D\prod_i P_i$ with the $P_i$ nonreciprocal and
+$\nu_3(P_i)\le5$, let $d=\nu_3(D)$. Now
+$\mathcal N(\mathbf r)=O(n^{\beta_0}d(d^2+\log n))$ including $D$.
+When $M=o(n^3)$, \eqref{eq:cube9} forces $d^2>\log n$ eventually
+and hence $d=\Omega(n^{1-\beta_0/3})$. No lower bound greater than
+one for $\mathcal M(D)$ has been used.
+
+\subsection{Differences and general integer filters}
+
+Write $L_*=\max_{j\ne0} C(j)\le1+\sqrt{M/n}$.
+For any nonzero real Laurent polynomial $G$, let
+$A_G=\|G\|_{\ell^2}^2$ and $u_G=\|G\|_{\ell^1}$ be coefficient norms.
+Expanding the square and bounding off-diagonal terms gives
+\begin{equation}\label{eq:filteredsecond}
+ \|GX\|_{\ell^2}^2\ge D_G:=
+ (nA_G-L_*(u_G^2-A_G))_+.
+\end{equation}
+Jensen's inequality for $|X|^2$ with probability density
+$|G|^2/A_G$ therefore yields
+$\|GX^3\|_{\ell^2}^2\ge D_G^3/A_G^2$.
+Unweighted Jensen applied to $|GX|^2$ gives the distinct bound
+$\|(GX)^3\|_{\ell^2}^2\ge D_G^3$.
+
+\begin{theorem}[Two differences]\label{thm:B5}
+For nonzero integers $a,b$ set
+$H=(1-z^a)(1-z^b)$, $G=(1-z^{3a})(1-z^{3b})$ and
+$K_9=\#\{j:9\nmid[z^j](HX)^3\}$. Then
+\[
+ 2(n-3L_*)_+^{3/2}\le12\sqrt{K_9}+52\sqrt{25n^2+7M}.
+\]
+Consequently $M=o(n^3)$ implies
+$K_9\ge(1/36-o(1))n^3$, uniformly in $a,b$.
+\end{theorem}
+
+\begin{proof}
+Decompose $X^3=g+f$, retaining precisely the coefficients equal to
+six in $g$. A positive coefficient below six requires a repeated
+summand and hence occurs at no more than $n^2$ positions.
+A coefficient $c_j>6$
+contributes at least $c_j(c_j-6)\ge c_j^2/7$ collisions to $M$.
+Thus $R_f=\|f\|_{\ell^2}^2\le25n^2+7M$ and $\nu(f)\le R_f$.
+
+Outside the translates of $\operatorname{supp}f$ by $ia+jb$
+with $0\le i,j\le3$, the coefficients of $(HX)^3$ agree with
+those of $Gg$ modulo nine. Indeed $H^3-G$ vanishes modulo three
+and every coefficient of $g$ is a multiple of six.
+Each coefficient of $Gg$ is a sum of two numbers in $\{0,6\}$
+minus two such numbers. Only zero among $0,\pm6,\pm12$ vanishes
+modulo nine. Hence
+\[
+ \|GX^3\|_{\ell^2}\le12\sqrt{K_9+16R_f}+4\sqrt{R_f}
+                 \le12\sqrt{K_9}+52\sqrt{R_f}.
+\]
+Since $u_G=4$ and $A_G$ is four or six, weighted Jensen supplies
+the lower bound, also when $a=b$ or $a=-b$.
+\end{proof}
+
+If $X=PQ$, apply Theorem~\ref{thm:B3} to $HX$.
+For $r=\nu_3((1-z^a)P)$ and $s=\nu_3((1-z^b)Q)$ this gives
+$K_9\le\mathcal N(r,s)$. Thus the product bounds following
+Proposition~\ref{prop:B2} hold also for the two differenced
+supports, even when each step minimizes its own support size.
+The local argument with $Gg$ stops at two differences. With steps
+$1,10,100$ a coefficient array equal to six at $0,-33,-303$
+and zero elsewhere gives eighteen at the origin after applying
+the three corresponding differences with tripled steps.
+
+\begin{theorem}[Integer filters]\label{thm:B6}
+Let $H$ be a nonzero integer Laurent polynomial and
+$HX=\prod_i F_i$ any integer Laurent factorization. Write
+$h=\|H\|_{\ell^1}$, $B_H=\|H\|_{\ell^2}^2$ and
+$\mathcal P=\prod_i\omega(\nu(F_i))$. Then
+\begin{equation}\label{eq:filters}
+ \big(nB_H-L_*(h^2-B_H)\big)_+^3
+ \le28h^6M+(12h^3)^8\mathcal P .
+\end{equation}
+If $h=o(n)$ and $h^3M=o(n^3)$ then
+$\mathcal P\ge(1-o(1))n^3/(12^8h^{21})$.
+\end{theorem}
+
+\begin{proof}
+The left side of \eqref{eq:filters} bounds
+$\|(HX)^3\|_{\ell^2}^2$ from below by unweighted Jensen.
+The part of $X^3$ with coefficients above six has squared
+$\ell^2$ norm at most $7M$. Multiplication by $H^3$ increases this
+bound by a factor at most $h^6$, while the complementary part
+now has coefficients bounded by $6h^3$ in absolute value.
+At positions where $d_j=[z^j](HX)^3$ satisfies $|d_j|>12h^3$,
+the first part thus contributes at least $|d_j|/2$ in modulus.
+These positions account for at most $28h^6M$ of the squared norm.
+At the remaining nonzero positions use
+$d_j^2\le(12h^3)^8|d_j|^{-6}$ and Theorem~\ref{thm:B4}.
+
+Finally $B_H\ge h\ge1$ by integrality and
+$L_*h/n\le h/n+h\sqrt{M/n^3}=o(1)$.
+Divide by $n^3B_H^3$ and use
+$h^6M/(n^3B_H^3)\le h^3M/n^3=o(1)$.
+\end{proof}
+
+Suppose now that $X=D\prod_i P_i$, where all $P_i$ are
+nonreciprocal with $\nu(P_i)\le5$ and $D$ is arbitrary, possibly
+reciprocal. Apply Theorem~\ref{thm:B6} to
+$HX=(HD)\prod_i P_i$ under its two asymptotic hypotheses.
+The measure estimate in Corollary~\ref{cor:smyth} bounds the
+contribution of the designated factors by $n^{b_0}$.
+Since $\omega(v)\le v^3$,
+\begin{equation}\label{eq:remainder}
+ \nu(HD)\ge(1-o(1))\,12^{-8/3}n^{(3-b_0)/3}h^{-7}.
+\end{equation}
+This applies to every bounded $h$ when $M=o(n^3)$, and to every
+$h=n^{o(1)}$ when $M=O(n^{3-\delta})$ for fixed $\delta>0$.
+
+For example, in the latter regime $D$ cannot be a sum of $n^{o(1)}$
+weighted translates of products of geometric sums
+$\sum_{i=0}^{l-1}z^{ia}$ drawn from a common list of
+$o(\log n)$ nonzero steps, each step used at most once per product.
+Indeed the product of $1-z^a$ over the list has $h=n^{o(1)}$
+and reduces each product to at most $n^{o(1)}$ terms, contradicting
+\eqref{eq:remainder}. The products count representations with
+multiplicity. The conclusion concerns the algebraic factor $D$
+and imposes no assumption on a box containing $W$.
+
+\section{The remaining gap}
+
+The cyclic construction exploits a whole fibre that can be moved
+while preserving the two cross terms of the difference table.
+On the line a hypothetical subcubic pair must have an alignment
+changing only $o(n)$ points. Yet the changed points must occupy a
+box of volume at least a constant times $n^3$ at every fixed rank.
+The high energy forced near exponent $5/2$ is consistent with this
+volume constraint if the energy is concentrated on a subset.
+The mixing theorem restricts how such a subset can meet its
+complement, but supplies no uniform positive proportion of $W$ at
+each step. Likewise the multiplicity windows involve the mixed
+table $R$, and the factor bounds leave open the case of dense
+nonreciprocal factors. A natural question is whether every
+inequivalent homometric pair on the line satisfies $M\ge c n^3$
+for some absolute $c>0$.
+
+\section*{Declaration of AI assistance}
+The author used OpenAI Codex agents to assist with mathematical
+reasoning, proof development, computational experiments, Lean
+formalization, reference checks, and the drafting and editing of this
+manuscript. Section~\ref{sec:formal} specifies which results have been
+machine-checked. The author takes responsibility for the mathematical
+claims, citations and presentation.
+
+\clearpage
+\section{Formal Verification}\label{sec:formal}
+
+This index records the status reported for Lean 4.19.0 with Mathlib
+on 16 December 2026. Names below omit the prefix
+\texttt{PhaseRecovery.} The index distinguishes compiled statements
+from the mathematical conclusions for which they are used. A dash
+means that no corresponding compiled declaration was reported for
+this development. The earlier finite checks and independent Lean
+files using only the standard library are outside the index.
+
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{@{}lp{.735\linewidth}@{}}
+\toprule
+Result & Declaration and scope\\
+\midrule
+\ref{thm:15} & \raggedright \texttt{uniqueness\_15A}, \texttt{small\_congruent}, \texttt{good\_anchors}, \texttt{one\_pass\_bound}, \texttt{good\_candidate}, \texttt{screen\_eq}, \texttt{verify\_iff}, \texttt{trials\_card}, \texttt{recover\_complete}, \texttt{recover\_sound}, \texttt{recovery\_15A}. Uniqueness, recovery correctness and the trial bound $|\calS|+|\calS|^2$. Bit complexity and cyclic sharpness remain outside the proof.\tabularnewline
+\ref{thm:16B}, \ref{lem:rect}, \ref{prop:rank} & \raggedright --- for row loss, nullity and enumeration.\tabularnewline
+\ref{thm:16A}, \ref{lem:encode} & \raggedright \texttt{Encoding.dimension\_iff}, \texttt{three\_anchor\_alignment}, \texttt{local\_distance}, \texttt{Encoding.code\_kernel}, \texttt{Encoding.code\_sum\_zero}, \texttt{Encoding.code\_transfer}, \texttt{Encoding.code\_table}, \texttt{Encoding.decode\_code}, \texttt{Encoding.decode\_axis}. Dimension transfer, lifting and initial combinatorial bounds. The logarithmic gain and bit costs are unverified.\tabularnewline
+\ref{thm:B8}, \ref{lem:B7} & \raggedright \texttt{mixed\_repeated\_bound}, \texttt{B8\_count}. Repeated mixed differences only. Phase variation, coherence and geometry remain analytic arguments.\tabularnewline
+\ref{lem:counts} & \raggedright \texttt{E\_table}, \texttt{M\_table}, \texttt{nE\_le\_M}, \texttt{tripleEnergy\_table}, \texttt{permutation\_count}, \texttt{tripleEnergy\_partition}, \texttt{E\_congr}, \texttt{M\_congr}, \texttt{Distance.diff\_excess\_sq}, \texttt{Distance.sum\_excess\_sq}. Table identities, injection and excess estimates. The interpretation of $E$ by pairs of distinct multisets is proved in the text.\tabularnewline
+\ref{lem:anchors} & \raggedright \texttt{ghost\_bound}, \texttt{three\_anchor\_bound}, \texttt{excess\_sum}, \texttt{excess\_sum\_M}, \texttt{good\_anchors}. The $M$ bound and existence of anchors for $n\ge3$.\tabularnewline
+\ref{lem:align} & \raggedright \texttt{local\_distance}, \texttt{compare\_edges}, \texttt{third\_or\_ghost}, \texttt{alignment\_raw}, \texttt{alignment\_two}, \texttt{minimum\_rep}, \texttt{three\_anchor\_alignment}. Truncated subtraction and alignment with $M$. The $H_0$ refinement is unverified.\tabularnewline
+\ref{lem:clip}, \ref{lem:littlewood} & \raggedright \texttt{Distance.diff\_excess\_sq}. Only the difference excess estimate. The mixed sum, truncation and Littlewood estimates remain unverified.\tabularnewline
+\ref{thm:upper} & \raggedright --- for the direct sums and signed examples.\tabularnewline
+\ref{thm:16D}, \ref{thm:16F} & \raggedright --- for expansion and mixing.\tabularnewline
+\ref{thm:A3}, \ref{thm:A4} & \raggedright --- for the multiplier and multiplicity windows.\tabularnewline
+\ref{lem:B1}, \ref{thm:B3}, \ref{prop:B2} & \raggedright --- for modular counts and the covering estimate.\tabularnewline
+\ref{thm:B4} & \raggedright \texttt{NegativeMoment.sum\_coeff}, \texttt{NegativeMoment.sum\_coeff\_sq}, \texttt{NegativeMoment.moment\_bound}, \texttt{NegativeMoment.negative\_sixth}. The inequality $n^{24}\le T^7 S$ for finite subsets of $\Z$. The product bound for $S$ remains unverified.\tabularnewline
+\ref{cor:smyth} & \raggedright --- for the application of Smyth's external theorem~\cite{Smyth71}.\tabularnewline
+\ref{thm:B5}, \ref{thm:B6} & \raggedright --- for differencing and integer filters.\tabularnewline
+\bottomrule
+\end{tabular}
+\end{center}
+The 99 audited declarations use only \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound}. No end-to-end certification is claimed.
+
+\clearpage
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
