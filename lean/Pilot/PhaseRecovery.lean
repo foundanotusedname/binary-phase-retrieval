@@ -11,6 +11,7 @@ import Pilot.PhaseRecovery.Encoding
 import Pilot.PhaseRecovery.EncodingTransfer
 import Pilot.PhaseRecovery.NegativeMoment
 import Pilot.PhaseRecovery.Mixed
+import Pilot.PhaseRecovery.Cyclic
 
 #print axioms PhaseRecovery.nE_le_M
 #print axioms PhaseRecovery.ghost_bound
@@ -111,3 +112,4 @@ import Pilot.PhaseRecovery.Mixed
 #print axioms PhaseRecovery.mixed_repeated_arithmetic
 #print axioms PhaseRecovery.mixed_repeated_bound
 #print axioms PhaseRecovery.B8_count
+#print axioms PhaseRecovery.Switch.cyclic_switch

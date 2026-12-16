@@ -23,7 +23,7 @@
 \title{Three-term sum collisions in binary phase retrieval\\and homometric lattice sets}
 \author{\href{https://github.com/foundanotusedname}{foundanotusedname}}
 \hypersetup{pdfauthor={foundanotusedname},pdftitle={Three-term sum collisions in binary phase retrieval and homometric lattice sets}}
-\date{}
+\date{16 December 2026 \quad $\cdot$ \quad Version 1.0.0}
 \begin{document}
 \maketitle
 
@@ -49,29 +49,72 @@ factors of any examples below the cubic scale.
 
 \section{Introduction}\label{sec:intro}
 
-How many additive coincidences are needed to make a finite binary
-signal ambiguous? Let $X$ be a nonempty finite subset of an additive
-abelian group. Its full directed difference table is
+Can one recognize from a difference table alone that it determines
+an unknown set? Let $X$ be a set of $n\ge1$ elements of an additive
+abelian group. We are given the full table
 \[
  C_X(d)=\#\{x\in X:x+d\in X\}.
 \]
-On a lattice or a finite abelian group this is exactly the information
-in the Fourier intensities of $1_X$, by Fourier inversion. Two sets
-are \emph{homometric} if their tables coincide. We call them equivalent
-if $Y=a+X$ or $Y=a-X$ for some $a$. All uniqueness assertions below
-are modulo this equivalence.
+On a lattice or a finite abelian group this amounts, by Fourier
+inversion, to knowing the Fourier intensities of $1_X$. Two sets with
+the same table are \emph{homometric}. Translation and inversion
+preserve the table, so we regard $a+X$ and $a-X$ as equivalent to $X$.
 
-Write $C=C_X$, $n=C(0)$ and $\calS=\supp C$, including zero. Define
+We count the ordered solutions in $X^6$ of
+\[
+ x_1+x_2+x_3=y_1+y_2+y_3
+\]
+for which the two triples have different multisets of entries.
+Write $M$ for this count. The key observation is that $M$ can be
+computed from $C_X$ before finding a single realization.
+
+\subsection{Main results}
+
+\noindent\textbf{Uniform recovery and cyclic sharpness.}
+Theorem~\ref{thm:15} gives a uniform guarantee in every abelian group.
+If $M\le n^{5/2}/256$, the table determines $X$ up to equivalence,
+and a deterministic polynomial-time algorithm recovers it. We construct
+inequivalent cyclic pairs with $M=\Theta(n^{5/2})$. Thus the exponent
+$5/2$ is sharp even among cyclic groups.
+
+\medskip
+\noindent\textbf{Enumeration with multiple solutions.}
+The algorithm in Theorem~\ref{thm:16B} lists all translation classes in polynomial bit
+time in the coordinate model below. The guarantee holds throughout
+$M\le A_0 n^{5/2}\sqrt{\log n}$ for every fixed $A_0>0$.
+
+\medskip
+\noindent\textbf{Lattice thresholds and cubic examples.}
+Theorem~\ref{thm:16A} proves uniqueness on every $\Z^d$ up to
+$10^{-4}n^{5/2}\sqrt{\log n}$ and reduces the optimal exponent to
+that on the line. Theorem~\ref{thm:upper} constructs inequivalent pairs
+on the line with $M/n^3\to1346544/103823$. This leaves open whether
+inequivalent lattice pairs can have $M=o(n^3)$ as $n\to\infty$.
+
+\medskip
+\noindent\textbf{Geometry of a hypothetical subcubic pair.}
+Suppose that $M=o(n^3)$ along a sequence of inequivalent homometric
+pairs on the line with $n\to\infty$. Align each pair for maximum overlap.
+Theorem~\ref{thm:B8} shows that for all large $n$ the Fourier intensity
+is at least
+$n^2/2$ throughout a Bohr set determined by the symmetric difference.
+Consequently every fixed-rank progression covering that difference
+has parameter volume at least a constant times $n^3$.
+
+\subsection{Reading the collision count from the data}
+
+Write $C=C_X$, $n=C(0)$ and $\calS=\supp C$, including zero. For a
+pair of triples with equal sums, the three coordinate differences sum
+to zero. Writing them as $u,-v,v-u$ and using $C(-v)=C(v)$ gives
 \begin{align}
  D_2(n)&=2n^2-n,\qquad D_3(n)=6n^3-9n^2+4n,\nonumber\\
  E&=\sum_{d\ne0}C(d)(C(d)-1),\qquad
  M=\sum_{u,v}C(u)C(v)C(u-v)-D_3(n). \label{eq:counts}
 \end{align}
-Here $E$ detects repeated nonzero differences. The statistic $M$ counts
-collisions between three-term sums, allowing repeated entries and
-excluding permutations. It can vary among sets of the same size even when every
-nonzero difference occurs at most once. Both quantities are observable
-from the same two-point data, with no measurements of triple correlations.
+Here $D_3(n)$ removes pairs of triples related by a permutation
+(Lemma~\ref{lem:counts}). The companion statistic $E$ counts ordered
+pairs of distinct representations of the same nonzero difference.
+Both statistics use only the given table.
 
 \subsection{Thresholds and reconstruction}
 
@@ -127,13 +170,11 @@ on $\Z$. In particular
 \]
 \end{theorem}
 
-The upper bound comes from the line construction in
-Theorem~\ref{thm:upper}. It has diameter $O(n^9)$ and
-$M/n^3\to1346544/103823$. The limiting ratio is smaller than the
-sharp lower bound $44/3$ for reversing one of two direct summands.
-The existence of inequivalent lattice pairs with $n\to\infty$ and
-$M=o(n^3)$ remains open here. Neither the logarithmic improvement nor
-the examples settle the endpoint guarantee at exponent three.
+The construction in Theorem~\ref{thm:upper} has diameter $O(n^9)$.
+Its limiting ratio is strictly below $44/3$, the sharp lower bound
+for reversing one of two direct summands. Even if the lattice
+exponent equals three, a uniform guarantee at that endpoint would
+still require a positive lower bound on $M/n^3$ for inequivalent pairs.
 
 \subsection{What a subcubic example would require}
 
@@ -178,10 +219,10 @@ residues. The total variation of a product of Blaschke factors then
 controls the change of phase without a lower bound for $|U|$.
 
 Closer to the lower threshold the same support must have high additive
-energy and expand under symmetric shifts. Theorem~\ref{thm:16F} makes
-this tension quantitative for every large block with small sumset.
-A one-sided spectral factor also forces a common lower bound on the
-mass in many multiplicity windows. These conclusions concern the
+energy and expand under symmetric shifts. Theorems~\ref{thm:16D} and~\ref{thm:16F}
+quantify these restrictions and bound the mixed energy across a cut.
+Theorems~\ref{thm:A3} and~\ref{thm:A4} use a one-sided spectral factor
+to force mass in many multiplicity windows. These conclusions concern the
 pair of realizations. Only the reconstruction tests use data available
 from $C$ alone.
 
@@ -234,8 +275,12 @@ and proves the logarithmic gain. We then give the cubic constructions
 in Section~\ref{sec:upper} and prove Theorem~\ref{thm:B8} in
 Section~\ref{sec:bohr}. Sections~\ref{sec:structure} and
 \ref{sec:windows} analyze the difference of two realizations.
-Section~\ref{sec:factors} studies signed factorizations, including
-those with an arbitrary reciprocal factor.
+For signed factorizations, Theorems~\ref{thm:B3} and~\ref{thm:B4}
+combine a count modulo nine with a negative moment inequality.
+Corollary~\ref{cor:smyth} gives $M=\Omega(n^{3+1/60})$ when each factor
+is nonreciprocal and has at most five nonzero coefficients.
+Theorems~\ref{thm:B5} and~\ref{thm:B6} give restrictions after applying
+integer filters.
 
 \section{From collisions to alignment}\label{sec:anchor}
 
@@ -1847,7 +1892,7 @@ files using only the standard library are outside the index.
 \toprule
 Result & Declaration and scope\\
 \midrule
-\ref{thm:15} & \raggedright \texttt{uniqueness\_15A}, \texttt{small\_congruent}, \texttt{good\_anchors}, \texttt{one\_pass\_bound}, \texttt{good\_candidate}, \texttt{screen\_eq}, \texttt{verify\_iff}, \texttt{trials\_card}, \texttt{recover\_complete}, \texttt{recover\_sound}, \texttt{recovery\_15A}. Uniqueness, recovery correctness and the trial bound $|\calS|+|\calS|^2$. Bit complexity and cyclic sharpness remain outside the proof.\tabularnewline
+\ref{thm:15} & \raggedright \texttt{uniqueness\_15A}, \texttt{small\_congruent}, \texttt{good\_anchors}, \texttt{one\_pass\_bound}, \texttt{good\_candidate}, \texttt{screen\_eq}, \texttt{verify\_iff}, \texttt{trials\_card}, \texttt{recover\_complete}, \texttt{recover\_sound}, \texttt{recovery\_15A}. Uniqueness, recovery correctness and the trial bound $|\calS|+|\calS|^2$. \texttt{Switch.cyclic\_switch} proves the size, homometry and inequivalence of the cyclic pair and preservation of $E,M$. Bit complexity, the exact cyclic energy and its asymptotics remain outside the proof.\tabularnewline
 \ref{thm:16B}, \ref{lem:rect}, \ref{prop:rank} & \raggedright --- for row loss, nullity and enumeration.\tabularnewline
 \ref{thm:16A}, \ref{lem:encode} & \raggedright \texttt{Encoding.dimension\_iff}, \texttt{three\_anchor\_alignment}, \texttt{local\_distance}, \texttt{Encoding.code\_kernel}, \texttt{Encoding.code\_sum\_zero}, \texttt{Encoding.code\_transfer}, \texttt{Encoding.code\_table}, \texttt{Encoding.decode\_code}, \texttt{Encoding.decode\_axis}. Dimension transfer, lifting and initial combinatorial bounds. The logarithmic gain and bit costs are unverified.\tabularnewline
 \ref{thm:B8}, \ref{lem:B7} & \raggedright \texttt{mixed\_repeated\_bound}, \texttt{B8\_count}. The former gives $n+2n\tau+E$, the latter the weaker $n+3n\tau+E$. Phase variation, coherence and geometry remain analytic arguments.\tabularnewline
@@ -1865,7 +1910,7 @@ Result & Declaration and scope\\
 \bottomrule
 \end{tabular}
 \end{center}
-The 99 audited declarations use only \texttt{propext}, \texttt{Classical.choice}
+The 99 original declarations and the cyclic construction use only \texttt{propext}, \texttt{Classical.choice}
 and \texttt{Quot.sound}. No end-to-end certification is claimed.
 
 \clearpage

@@ -37,6 +37,6 @@ tectonic -X compile --keep-logs --keep-intermediates --outdir build main.tex
 
 `check_tex.py` 核对本稿所用的括号、环境、数学模式、标签、引文、宏包及 BibTeX 字段。`check_math.py` 检查 18,671 对有限同测样本、两种循环编码、直和与混合块、B4 的有理数指数证书和 B7–B8 的有限算术。有限测试无法代替无穷族、积分和渐近证明。`sources.md` 逐项列明 8 条文献的查证依据。2017 年论文含共同作者 Oymak，Ghosh–Rigollet 于 2022 年在线发表、2023 年编入卷期。Smyth 1971 为外引。
 
-第 12 节是本次交付时的 Lean 4.19.0 + Mathlib 核验快照。`PhaseRecovery.uniqueness_15A` 证明唯一性，`PhaseRecovery.recovery_15A` 和 `trials_card` 覆盖恢复正确性及候选数上界，`PhaseRecovery.three_anchor_alignment` 证明用 $M$ 的对齐界，`PhaseRecovery.NegativeMoment.negative_sixth` 证明负矩不等式。位复杂度、Smyth 定理及全篇的端到端形式化仍未获同步板确认。表中短横线只表示本次 Mathlib 工程未报告相应编译声明。
+第 12 节是本次交付时的 Lean 4.19.0 + Mathlib 核验快照。`PhaseRecovery.Switch.cyclic_switch` 已验证循环反例的基数、同测、非等价及 CRT 映射保持两种能量。精确多项式和渐近估计仍由正文证明。`PhaseRecovery.uniqueness_15A` 证明唯一性，`PhaseRecovery.recovery_15A` 和 `trials_card` 覆盖恢复正确性及候选数上界，`PhaseRecovery.three_anchor_alignment` 证明用 $M$ 的对齐界，`PhaseRecovery.NegativeMoment.negative_sixth` 证明负矩不等式。位复杂度、Smyth 定理及全篇的端到端形式化仍未获同步板确认。表中短横线只表示本次 Mathlib 工程未报告相应编译声明。
 
 [Lean 工程及复编方法](lean/README.md) · [分项审计](lean/AUDIT_REPORT.md)

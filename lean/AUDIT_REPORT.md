@@ -1,13 +1,13 @@
 # PhaseRecovery · 2026-12-16
 
-以下摘录原始审计的逐项对照。声明名默认在 `PhaseRecovery` 下。复编步骤见 [README](README.md)，公理输出见 [axioms.txt](axioms.txt)。
+本表在原审计基础上补入了循环群构造。声明名默认在 `PhaseRecovery` 下。复编步骤见 [README](README.md)，公理输出见 [axioms.txt](axioms.txt)。
 
 ## 论文逐项对照
 
 | 论文 | 已通过的 Lean 声明 | 尚未认证的内容 |
 |---|---|---|
 | 1.1 `thm:15` 15A | `uniqueness_15A`, `small_congruent`, `good_anchors`, `one_pass_bound`, `good_candidate`, `screen_eq`, `verify_iff`, `trials_card`, `recover_complete`, `recover_sound`, `recovery_15A` | 原判据 256²M²≤n⁵ 的唯一性、恢复正确性、候选数上界已证。字典操作和位时间模型、双参数加强版未证。 |
-| 1.1 `thm:15` 15B | 无 | 需在 ZMod 上实现整纤维切换、双向非等价、六项独立性、精确 E 和 M、奇偶多项式周期与指数极限。 |
+| 1.1 `thm:15` 15B | `Switch.cyclic_switch` | 已验证具体循环群构造的基数、同测性、非等价性及 CRT 映射保持 E 和 M。精确碰撞多项式与渐近结论尚未纳入本版机械证明。 |
 | 1.2 `thm:16B` | 无 | 未把删行界和秩亏接到全部解枚举、参数增长与位复杂度。 |
 | 1.3 `thm:16A` | `Encoding.dimension_iff`, `three_anchor_alignment`, `local_distance` | 仅维数等价及初始组合界。缺 L4–L9，未证对数增益。 |
 | 1.4 `thm:B8` | `mixed_repeated_bound`, `B8_count` | 已证混合差非唯一点对计数。缺移位界、Hölder、逐点相干、测度上界、广义等差盒和解离维数。 |
