@@ -1,0 +1,4 @@
+# Preserve exact source hashes in Windows and Unix checkouts.
+*.lean -text
+*.pdf binary
+*.zip binary

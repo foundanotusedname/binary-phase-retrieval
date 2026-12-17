@@ -1,15 +1,22 @@
-# Partial formalization in Lean 4.19.0
+# Lean proofs of the 25 numbered results
 
-From this directory, with elan and Git installed, run the following commands. Lake reads the pinned Mathlib revision and transitive dependencies from `lake-manifest.json`.
+The [proof index](AUDIT_REPORT.md) follows the numbering of the [preprint](../main.pdf). Start with `uniqueness_15A` for the uniform bound, `Uniform.cyclic_all` for the cyclic exponent, `Tape.KeyExpr.enumeration_bit_bound` for the enumeration algorithm, and `Box.eventual_B8` for the subcubic obstruction. The local proof of the Mahler measure lower bound is `Laurent.smyth_lower`.
+
+## Rebuild
+
+Use Git and elan. From the `lean` directory run the following commands with the pinned toolchain. The first command downloads the Mathlib build cache. Keep `lake-manifest.json` in place to reproduce the dependency revisions.
 
 ```sh
 lake exe cache get
 lake build Pilot.PhaseRecovery
-lake env lean Pilot/PhaseRecovery.lean
+lake env lean Pilot/PhaseRecovery.lean > current.log
+python check_lean.py --log current.log
 ```
 
-The [entry point](Pilot/PhaseRecovery.lean) imports 16 modules. The last command prints the axiom dependencies of 100 selected declarations. Compare with [axioms.txt](axioms.txt). The [coverage table](AUDIT_REPORT.md) records the remaining gaps by theorem. [SHA256SUMS](SHA256SUMS) identifies the audited Lean sources.
+`python check_lean.py` runs an offline consistency check on the archived sources, declaration links and axiom reports. `--log` also checks fresh output captured from the Lean entry point. A successful offline check does not compile proofs.
 
-For Theorem 1.1, start with `one_pass_bound` and `good_candidate` in [GoodPool](Pilot/PhaseRecovery/GoodPool.lean), then `screen_eq` in [Screen](Pilot/PhaseRecovery/Screen.lean) and `recovery_15A` in [Recovery](Pilot/PhaseRecovery/Recovery.lean). For Theorem 1.4, [Mixed](Pilot/PhaseRecovery/Mixed.lean) proves the sharper count in `mixed_repeated_bound`. The older `B8_count` is a weaker corollary. The analytic steps of Theorem 1.4 remain outside this development.
+## What is checked
 
-Theorem 1.1 also has a partial formalization of the cyclic examples. `Switch.cyclic_switch` in [Cyclic](Pilot/PhaseRecovery/Cyclic.lean) proves the cardinality, homometry and inequivalence of the constructed pair and preservation of both energy statistics under the embedding. The exact collision polynomial and its asymptotics are proved in the paper.
+The development uses Lean 4.19.0 and Mathlib `c44e0c8ee63ca166450922a373c7409c5d26b00b`. The [entry file](Pilot/PhaseRecovery.lean) imports 236 project modules. All 1,619 recorded declarations depend only on subsets of `propext`, `Classical.choice` and `Quot.sound`. `SHA256SUMS` covers the entry file and its project imports. Preserve line endings when comparing source hashes.
+
+The algorithms take a realizable table as input. For the coordinate model the formal bound covers the specified charges for finite tables, binary arithmetic, reading and writing. An output bit selects one key from the sorted support. Comparing the formal statements with the prose requires mathematical reading. The index links each argument to its hypotheses so the comparison can be made directly.

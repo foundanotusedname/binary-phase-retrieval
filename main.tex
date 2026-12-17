@@ -23,131 +23,107 @@
 \title{Three-term sum collisions in binary phase retrieval\\and homometric lattice sets}
 \author{\href{https://github.com/foundanotusedname}{foundanotusedname}}
 \hypersetup{pdfauthor={foundanotusedname},pdftitle={Three-term sum collisions in binary phase retrieval and homometric lattice sets}}
-\date{16 December 2026 \quad $\cdot$ \quad Version 1.0.0}
+\date{17 December 2026}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-For an $n$-point subset of an abelian group, let $M$ count ordered
-pairs of triples with equal sums and different multisets of entries.
-This statistic is determined by the autocorrelation. We prove uniqueness
-up to translation and inversion for $M\le n^{5/2}/256$ and give a
-deterministic recovery algorithm. A family of cyclic examples shows
-that the exponent $5/2$ is sharp. On every integer lattice the uniqueness
-threshold improves to $10^{-4}n^{5/2}\sqrt{\log n}$. At any fixed
-multiple of this scale all solutions can be listed in polynomial bit
-time in the standard coordinate model.
-For inequivalent homometric sets on the line with $M=o(n^3)$, we
-bound the variation of a phase quotient along rational orbits and
-deduce pointwise coherence on a Bohr set determined by the symmetric
-difference. In particular every fixed-rank progression covering this
-difference after optimal alignment has volume $\Omega(n^3)$.
-We give cubic examples with limiting ratio $1346544/103823$ and
-derive further restrictions on the multiplicities and polynomial
-factors of any examples below the cubic scale.
+An ambiguous $n$-point binary signal must have more than
+$n^{5/2}/256$ nontrivial three-term sum collisions. We construct
+cyclic examples showing that the exponent $5/2$ is sharp. A collision
+is an ordered pair of triples with equal sums and different multisets
+of entries. The autocorrelation determines the collision count $M$.
+In any abelian group we recover the signal up to translation and
+inversion in deterministic polynomial time if $M\le n^{5/2}/256$.
+
+On every integer lattice, uniqueness also holds up to
+$10^{-4}n^{5/2}\sqrt{\log n}$. At any fixed multiple of this scale
+we list all solutions up to translation in polynomial bit time.
+On the line we construct ambiguous pairs with
+$M/n^3\to1346544/103823$. Any sequence of inequivalent pairs with
+$M=o(n^3)$ would differ, after alignment, on only $o(n)$ points,
+yet every fixed-rank progression covering those points would have
+volume $\Omega(n^3)$. The numbered results are formalized in Lean~4.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
 
-Can one recognize from a difference table alone that it determines
-an unknown set? Let $X$ be a set of $n\ge1$ elements of an additive
-abelian group. We are given the full table
+For infinitely many $n$, two inequivalent $n$-point subsets of a cyclic
+group have identical Fourier intensities and only $O(n^{5/2})$
+three-term sum collisions. On the integer line, every such pair has
+$\Omega(n^{5/2}\sqrt{\log n})$ collisions, and our smallest examples
+have order $n^3$. How much of this gap is forced
+by the absence of torsion?
+
+Let $X$ be a set of $n\ge1$ elements of an additive abelian group.
+The data are its directed difference counts
 \[
  C_X(d)=\#\{x\in X:x+d\in X\}.
 \]
-On a lattice or a finite abelian group this amounts, by Fourier
-inversion, to knowing the Fourier intensities of $1_X$. Two sets with
-the same table are \emph{homometric}. Translation and inversion
-preserve the table, so we regard $a+X$ and $a-X$ as equivalent to $X$.
+On a lattice or a finite abelian group, Fourier inversion identifies
+these data with the Fourier intensities of $1_X$. Sets with the same
+table are \emph{homometric}. We regard $a+X$ and $a-X$ as equivalent
+to $X$, since translation and inversion preserve the table.
 
-We count the ordered solutions in $X^6$ of
-\[
- x_1+x_2+x_3=y_1+y_2+y_3
-\]
-for which the two triples have different multisets of entries.
-Write $M$ for this count. The key observation is that $M$ can be
-computed from $C_X$ before finding a single realization.
+Write $M$ for the number of ordered solutions in $X^6$ of
+$x_1+x_2+x_3=y_1+y_2+y_3$ with different multisets on the two sides.
+In $\{0,1,3\}$, for example, all positive distances are distinct,
+yet $0+0+3=1+1+1$ contributes six solutions counting both directions.
 
-\subsection{Main results}
+\subsection{The collision statistic and the main results}
 
-\noindent\textbf{Uniform recovery and cyclic sharpness.}
-Theorem~\ref{thm:15} gives a uniform guarantee in every abelian group.
-If $M\le n^{5/2}/256$, the table determines $X$ up to equivalence,
-and a deterministic polynomial-time algorithm recovers it. We construct
-inequivalent cyclic pairs with $M=\Theta(n^{5/2})$. Thus the exponent
-$5/2$ is sharp even among cyclic groups.
-
-\medskip
-\noindent\textbf{Enumeration with multiple solutions.}
-The algorithm in Theorem~\ref{thm:16B} lists all translation classes in polynomial bit
-time in the coordinate model below. The guarantee holds throughout
-$M\le A_0 n^{5/2}\sqrt{\log n}$ for every fixed $A_0>0$.
-
-\medskip
-\noindent\textbf{Lattice thresholds and cubic examples.}
-Theorem~\ref{thm:16A} proves uniqueness on every $\Z^d$ up to
-$10^{-4}n^{5/2}\sqrt{\log n}$ and reduces the optimal exponent to
-that on the line. Theorem~\ref{thm:upper} constructs inequivalent pairs
-on the line with $M/n^3\to1346544/103823$. This leaves open whether
-inequivalent lattice pairs can have $M=o(n^3)$ as $n\to\infty$.
-
-\medskip
-\noindent\textbf{Geometry of a hypothetical subcubic pair.}
-Suppose that $M=o(n^3)$ along a sequence of inequivalent homometric
-pairs on the line with $n\to\infty$. Align each pair for maximum overlap.
-Theorem~\ref{thm:B8} shows that for all large $n$ the Fourier intensity
-is at least
-$n^2/2$ throughout a Bohr set determined by the symmetric difference.
-Consequently every fixed-rank progression covering that difference
-has parameter volume at least a constant times $n^3$.
-
-\subsection{Reading the collision count from the data}
-
-Write $C=C_X$, $n=C(0)$ and $\calS=\supp C$, including zero. For a
-pair of triples with equal sums, the three coordinate differences sum
-to zero. Writing them as $u,-v,v-u$ and using $C(-v)=C(v)$ gives
+One can calculate $M$ before recovering any point of $X$. Write
+$C=C_X$, $n=C(0)$ and $\calS=\supp C$, including zero. The three
+coordinate differences of a solution have the form $u,-v,v-u$.
+Counting them and removing permutations gives
 \begin{align}
  D_2(n)&=2n^2-n,\qquad D_3(n)=6n^3-9n^2+4n,\nonumber\\
  E&=\sum_{d\ne0}C(d)(C(d)-1),\qquad
  M=\sum_{u,v}C(u)C(v)C(u-v)-D_3(n). \label{eq:counts}
 \end{align}
-Here $D_3(n)$ removes pairs of triples related by a permutation
-(Lemma~\ref{lem:counts}). The companion statistic $E$ counts ordered
-pairs of distinct representations of the same nonzero difference.
-Both statistics use only the given table.
+The companion count $E$ measures repeated nonzero differences.
+Lemma~\ref{lem:counts} proves both counting identities and $nE\le M$.
 
-\subsection{Thresholds and reconstruction}
+For a class of groups, let $\alpha$ be the supremum of the exponents
+$\xi$ for which some $c>0$ guarantees both uniqueness up to equivalence
+and deterministic polynomial-time recovery whenever $M\le c n^\xi$.
+For $\alpha_{\rm cyc}$, the constant and algorithm must work for all
+finite cyclic groups. For $\alpha_{\Z^d}$ we fix $d\ge1$. All logarithms
+are natural.
 
-For a class of groups let $\alpha$ be the supremum of the exponents
-$\xi$ for which some constant $c>0$ guarantees uniqueness and
-deterministic polynomial-time recovery whenever $M\le c n^\xi$.
-For $\alpha_{\rm cyc}$ the guarantee is uniform over finite cyclic
-groups of all orders. We write $\alpha_{\Z^d}$ for a fixed positive
-dimension $d$. All logarithms are natural.
-
-The input is a realizable table given by its nonzero entries, including
-the value at zero. For bit complexity we use binary coordinates and
-counts on products of copies of $\Z$ and finite cyclic groups with
-specified moduli. The combinatorial arguments hold on any abelian
-group. For an abstract group, polynomial time counts group operations
-and equality tests together with ordinary computation on indices and
-counts. A bit bound requires efficient encoding and arithmetic.
+Our input is a realizable table, specified by its nonzero entries.
+In an abstract group we count group operations, equality tests and
+ordinary computation on indices and counts. In the \emph{coordinate
+model} the group is a finite product of copies of $\Z$ and finite
+cyclic groups. We charge bit operations and include the coordinate
+types, moduli, keys and counts in the binary input length. A solution
+may be translated to contain zero and hence specified by a subset
+of $\calS$.
 
 \begin{theorem}[Uniform recovery and the cyclic exponent]\label{thm:15}
 If $M\le n^{5/2}/256$, the table has a unique realization up to
 equivalence and one can recover a representative deterministically in
-polynomial time. For $n\ge3$, some three-anchor pool containing a
-translate of the realization satisfies \eqref{eq:pass}. One simultaneous
-round of the screening rule in Section~2 recovers that translate.
+polynomial time. For $n\ge3$, there are distinct nonzero $q,r\in\calS$
+such that $V=\calS\cap(q+\calS)\cap(r+\calS)$ contains a translate of
+$X$ and its excess $s=|V|-n$ satisfies $4sE<(n-s^2-4s)_+^2$.
+The screening rule of Section~\ref{sec:anchor} recovers that translate
+in one round. Here $v_+=\max(v,0)$.
+
 For each integer $s\ge2$ there are inequivalent
 homometric sets of size $n=2s^2+s$ in a cyclic group of order polynomial
 in $n$ with
 \[
  M=127s^5-108s^4-96s^3+81s^2-4s .
 \]
-Both odd and even orders occur infinitely often. Thus
-$\alpha_{\rm cyc}=5/2$.
+Both odd and even orders occur infinitely often, and
+$M/n^{5/2}\to127/2^{5/2}$. Thus $\alpha_{\rm cyc}=5/2$.
 \end{theorem}
+
+The proof also explains why listing solutions can remain tractable
+beyond the uniqueness range. Three anchors leave a short list of
+possible extra points. After fixing the points forced by the table,
+we obtain a linear system whose nullity controls how many choices
+must be tried.
 
 \begin{theorem}[Enumeration]\label{thm:16B}
 In the coordinate model, for every fixed $A_0>0$, all translation
@@ -155,6 +131,10 @@ classes of realizations can be listed deterministically in polynomial
 bit time whenever $M\le A_0 n^{5/2}\sqrt{\log n}$. One may also
 identify classes related by inversion.
 \end{theorem}
+
+On the integer line a further obstruction comes from Littlewood's
+inequality. It rules out a second solution throughout a range in which
+Theorem~\ref{thm:16B} already gives a polynomial bound on the list size.
 
 \begin{theorem}[Lattice threshold]\label{thm:16A}
 In every $\Z^d$, $d\ge1$, inequivalent homometric sets satisfy
@@ -170,13 +150,23 @@ on $\Z$. In particular
 \]
 \end{theorem}
 
-The construction in Theorem~\ref{thm:upper} has diameter $O(n^9)$.
-Its limiting ratio is strictly below $44/3$, the sharp lower bound
-for reversing one of two direct summands. Even if the lattice
-exponent equals three, a uniform guarantee at that endpoint would
-still require a positive lower bound on $M/n^3$ for inequivalent pairs.
+The two bounds have different origins. Three anchors give the lower
+bound in all groups. For the upper bound, Theorem~\ref{thm:upper}
+constructs pairs on the line with
+\[
+ \lim_{n\to\infty}\frac{M}{n^3}=\frac{1346544}{103823}<\frac{44}{3}.
+\]
+The number $44/3$ is itself sharp for pairs obtained by reversing one
+of two direct summands. The construction that improves it uses three
+types of blocks sharing a signed polynomial factor.
 
 \subsection{What a subcubic example would require}
+
+Suppose an inequivalent pair on the line has $M=o(n^3)$ along a
+sequence with $n\to\infty$. We will show that after alignment only
+$o(n)$ points change, but a progression of any fixed rank containing
+the changed points must have volume $\Omega(n^3)$. The next theorem
+gives a finite form of this restriction.
 
 For a given alignment of two homometric sets $X,Y$, put
 \[
@@ -187,7 +177,8 @@ An \emph{optimal alignment} minimizes $\tau$ over translations and
 inversion of $Y$. A maximum overlap exists since it suffices to match
 one pair of points. On the line write $e(t)=\exp(2\pi it)$,
 $X(t)=\sum_{x\in X}e(xt)$ and $\T=\mathbb R/\Z$, with normalized
-Haar measure $\mu$. For any $w_0\in W$ define
+Haar measure $\mu$. A set is \emph{dissociated} if its only relation
+with coefficients in $\{-1,0,1\}$ is the zero relation. For any $w_0\in W$ define
 \begin{equation}\label{eq:bohr}
  B(W)=\{h\in\T:\max_{w\in W}\|(w-w_0)h\|_{\T}\le\varepsilon\},
  \qquad \varepsilon=2^{-18},
@@ -208,23 +199,17 @@ with integer steps, positive integer lengths and $r\ge1$, satisfies
 \end{equation}
 If the pair is inequivalent and optimally aligned, these conclusions
 hold eventually along any sequence with $n\to\infty$ and $M=o(n^3)$.
-Every maximal dissociated subset of $W-w_0$ then has size at least
-$(3-o(1))\log n/\log\log n$.
+Under \eqref{eq:smallbohr}, every maximal dissociated subset of
+$W-w_0$ has size $r$ satisfying $n^3\le56(2^{18}r)^r$. In the
+asymptotic setting above, $r\ge(3-o(1))\log n/\log\log n$.
 \end{theorem}
 
-The volume counts parameter choices, even for a box with repeated
-representations. The proof uses a phase quotient determined by $U$.
-Along a rational orbit the exponents of $U$ can be replaced by short
-residues. The total variation of a product of Blaschke factors then
-controls the change of phase without a lower bound for $|U|$.
-
-Closer to the lower threshold the same support must have high additive
-energy and expand under symmetric shifts. Theorems~\ref{thm:16D} and~\ref{thm:16F}
-quantify these restrictions and bound the mixed energy across a cut.
-Theorems~\ref{thm:A3} and~\ref{thm:A4} use a one-sided spectral factor
-to force mass in many multiplicity windows. These conclusions concern the
-pair of realizations. Only the reconstruction tests use data available
-from $C$ alone.
+The volume in \eqref{eq:box} counts parameter choices even when
+representations repeat. The pointwise conclusion is essential here.
+It permits integration over the entire Bohr set, however small the
+set may be. We obtain it by controlling the variation of a phase
+quotient along rational orbits without dividing by a lower bound on
+$|U|$.
 
 \subsection{Relation to earlier work}
 
@@ -235,10 +220,9 @@ classify the nontrivial ambiguities on the line by a family of six-point
 pairs. Ranieri, Chebira, Lu and Vetterli~\cite{RCLV13} relate this
 classification to sparse phase retrieval and use one-dimensional
 projections in higher dimensions. In the binary case their
-collision-free hypothesis on the line is $E=0$. Our hypothesis concerns
-$M$ and can allow repeated distances. Conversely, even the set
-$\{0,1,3\}$ has distinct positive distances and the nontrivial relation
-$0+0+3=1+1+1$.
+collision-free hypothesis on the line is $E=0$. Our criterion permits repeated distances when the total
+number of three-term collisions is small. The example above also
+shows why distinct distances alone do not force $M=0$.
 
 Intersections of translates of the distance set already occur in the
 algorithm of Jaganathan and Hassibi~\cite{JH12}. For a uniformly random
@@ -265,29 +249,50 @@ constant. In the analysis of sparse polynomial factors we invoke
 Smyth's lower bound~\cite{Smyth71} for the Mahler measure of a
 nonreciprocal algebraic integer.
 
-\subsection{Plan of proof}
-Section~\ref{sec:anchor} compares two realizations by matching directed
-edges and proves the recovery assertion of Theorem~\ref{thm:15}.
-Section~\ref{sec:cyc} supplies the sharp cyclic examples.
-Section~\ref{sec:enum} controls the nullity of a linear system for
-the unforced points. Section~\ref{sec:log} passes to integer frequencies
-and proves the logarithmic gain. We then give the cubic constructions
-in Section~\ref{sec:upper} and prove Theorem~\ref{thm:B8} in
-Section~\ref{sec:bohr}. Sections~\ref{sec:structure} and
-\ref{sec:windows} analyze the difference of two realizations.
-For signed factorizations, Theorems~\ref{thm:B3} and~\ref{thm:B4}
-combine a count modulo nine with a negative moment inequality.
-Corollary~\ref{cor:smyth} gives $M=\Omega(n^{3+1/60})$ when each factor
-is nonreciprocal and has at most five nonzero coefficients.
-Theorems~\ref{thm:B5} and~\ref{thm:B6} give restrictions after applying
-integer filters.
+\subsection{How the proofs fit together}
+
+Two inequalities explain the exponent $5/2$. Put $\lambda=M/n^{5/2}$.
+For an optimally aligned inequivalent pair with $M=o(n^3)$,
+Lemma~\ref{lem:align} gives, for all sufficiently large $n$,
+\[
+ \frac{\sqrt n}{8\lambda}\le |X\triangle Y|\le16\lambda\sqrt n.
+\]
+Averaging over triples of anchors gives the upper bound. A single
+point missing from the other realization forces enough repeated
+differences to give the lower bound. The two bounds are incompatible
+when $\lambda$ is small. Section~\ref{sec:cyc} realizes the same order
+by moving a whole fibre. Section~\ref{sec:enum} uses the anchor bound
+to control the number of free variables in reconstruction.
+
+The lattice argument takes a different step after alignment.
+Section~\ref{sec:log} approximates $U$ by a polynomial of small
+$L^1$ norm. Squaring its coefficients recovers an approximation to
+the unsigned indicator of $W$, to which Littlewood's inequality
+applies. Section~\ref{sec:upper} gives the cubic examples.
+
+The rest of the paper tests the possibility of a subcubic pair.
+Section~\ref{sec:bohr} proves Theorem~\ref{thm:B8}.
+Theorems~\ref{thm:16D} and~\ref{thm:16F} show how additive energy
+must be distributed across $W$ near the lower threshold.
+Theorems~\ref{thm:A3} and~\ref{thm:A4} force mass in simultaneous
+windows of the difference and mixed sum multiplicities. In
+Section~\ref{sec:factors}, a count modulo nine and a negative moment
+bound (Theorems~\ref{thm:B3} and~\ref{thm:B4}) give
+$M=\Omega(n^{3+1/60})$ if the generating polynomial is a product of
+nonreciprocal integer factors with at most five terms each
+(Corollary~\ref{cor:smyth}). Theorems~\ref{thm:B5} and~\ref{thm:B6}
+extend the analysis to integer filters.
 
 \section{From collisions to alignment}\label{sec:anchor}
 
+The same counting argument serves two purposes. With one realization
+it bounds the number of false candidates left by three anchors. With
+two realizations it bounds the number of points that fail to match
+after the best translation and choice of sign.
+
 For finite sets $A,B$ let $r_{A+B}(j)$ count ordered pairs in
 $A\times B$ summing to $j$. We abbreviate $r_{A+A}$ to $r_A$.
-A subscript of this form always counts representations. For a real
-number $v$ put $v_+=\max(v,0)$.
+A subscript of this form always counts representations.
 
 \begin{lemma}[Observable counts]\label{lem:counts}
 The quantities $E,M$ in \eqref{eq:counts} count ordered pairs of
@@ -456,7 +461,13 @@ of input coordinates. This proves the claimed complexity.
 
 \section{A switch in cyclic groups}\label{sec:cyc}
 
-\begin{proof}[Construction and proof of the remaining part of Theorem~\ref{thm:15}]
+The two sets share a common part and differ in the location of one full fibre. Moving the fibre preserves the difference counts because the
+projection of the common part is symmetric. Its second coordinates
+break that symmetry in the product. We choose the first coordinates
+so that every three-term collision can be counted exactly.
+
+\begin{proof}[Proof of cyclic sharpness in Theorem~\ref{thm:15}]
+\emph{Labels.}
 Let $s\ge2$, $k=s^2$, $Q=7(k+1)^3$ and
 \[
  w_j=1+Qj+Q^2j^2+Q^3j^3\quad(1\le j\le k+1),\qquad
@@ -471,7 +482,8 @@ most three on each side. The next three digits determine the first
 three power sums. Newton's identities recover the multiset of indices.
 Thus only literal cancellation is possible.
 
-Write $F_v=\{v\}\times\Z/s\Z$ and put
+\smallskip
+\noindent\emph{The switch.} Write $F_v=\{v\}\times\Z/s\Z$ and put
 \[
  D=\{(z_i,0),(-z_i,i\bmod s):0\le i<k\},\qquad
  X=D\cup F_b,\quad Y=D\cup F_{-b}.
@@ -486,7 +498,8 @@ with the image of $z_0$. After inversion the first translation
 coordinate must be zero, and the second would have to equal every
 $i\bmod s$. This excludes equivalence.
 
-To count, assign each unordered multiset weight $w$ equal to its number
+\smallskip
+\noindent\emph{The collision count.} Assign each unordered multiset weight $w$ equal to its number
 of orderings. At a fixed sum the excess is $(\sum w)^2-\sum w^2$.
 For pairs, the cancelling labels $\pm z_i$ give $s$ choices of index
 for each residue of the second sum, all of weight two. The fibre
@@ -522,11 +535,12 @@ examples for every positive constant once $s$ is large enough.
 
 \section{Listing realizations by a rank bound}\label{sec:enum}
 
-We prove Theorem~\ref{thm:16B}. The cost of guessing all missing
-points could be exponential even in the range of Theorem~\ref{thm:15}.
-Instead we discard equations involving products of unknowns. Although
-there can be many discarded rows, only a small number of them can
-affect any given column.
+The number of undecided points in a candidate set can be much larger
+than $\log n$. The key to Theorem~\ref{thm:16B} is to branch only on
+free columns of a linear system. To obtain this system we discard the
+rows involving products of unknowns. Lemma~\ref{lem:rect} bounds the
+loss in each column, and Proposition~\ref{prop:rank} converts these
+bounds into a nullity estimate.
 
 Assume $n\ge3$ and write $k=K_{\rm pool}$. Enumerate the sets
 $V=\calS\cap(q+\calS)\cap(r+\calS)$ over distinct nonzero $q,r\in\calS$,
@@ -620,6 +634,8 @@ For deduplication take the lexicographically first sorted list over
 translations placing some point at zero, also trying inversion if
 desired.
 
+\smallskip
+\noindent\emph{Cost of the enumeration.}
 Let $L_{\rm in}$ be the input bit length. Since $n\le|\calS|$, the
 number of pools, their sizes and all matrix dimensions are polynomial
 in $L_{\rm in}$. The entries are at most two in absolute value and the
@@ -634,11 +650,25 @@ Finally $E\le\lambda n^{3/2}$ and $k,w_{\max}=O(\lambda\sqrt n)$ when
 $\lambda\le A_0\sqrt{\log n}$. The second test's left side divided
 by $n^4$ is $O((\lambda^5+\lambda^7)/\sqrt n)=o(1)$, and the first
 test also holds eventually. Hence $B_0=O(\log n)$, with bounded
-smaller values of $n$ absorbed in the constant. No logarithm need be
-evaluated by the algorithm.
+smaller values of $n$ absorbed in the constant. The algorithm uses only integer tests. The logarithm enters the
+analysis of the number of assignments.
+
+For clarity, the bit bound includes the cost of listing the answers.
+Put $w_0=|\calS|$. Including the small cases, at most
+$w_0+w_0^2 2^{B_0}$ candidates need be considered, counting duplicates.
+A normalized candidate is a row of $w_0$ bits in the sorted support
+dictionary. One can compare every pair of rows, retain one copy of
+each and write all the resulting rows within polynomial bit cost.
+Expanding the selected keys into coordinates also takes polynomial
+bit time.
 \end{proof}
 
 \section{The logarithmic gain on lattices}\label{sec:log}
+
+We first reduce to one dimension without losing solutions. This
+allows us to order the frequencies. The second step converts the
+signed difference of two realizations into a polynomial with unit
+coefficients on its support, while controlling its $L^1$ norm.
 
 \begin{lemma}[Encoding the data]\label{lem:encode}
 For $d\ge1$ a realizable table on $\Z^d$ can be encoded in polynomial
@@ -711,17 +741,20 @@ Apply Cauchy--Schwarz and Parseval using $\|U\|_{L^2}=\sqrt m$ for
 the first norm and $\|U\|_{L^\infty}\le m$ for the second.
 \end{proof}
 
-On the line let $P=\sum_{j\in W}z^j$ and $Q_V=\sum_j v_j^2z^j$.
-The latter is the circle convolution of $V$ with itself and hence
-$\|Q_V\|_{L^1}\le\|V\|_{L^1}^2$. On $W$ we have
-$|v_j^2-u_j^2|\le(2+\eta)\eta$, whereas outside $W$ we have
-$v_j^4\le\eta^2v_j^2$. Parseval therefore gives
+On the line put $P=\sum_{j\in W}z^j$ and $Q_V=\sum_j v_j^2z^j$.
+The identity $u_j^2=1_W(j)$ removes the signs in $U$. Circle
+convolution squares the coefficients of $V$, so
+$\|Q_V\|_{L^1}\le\|V\|_{L^1}^2$. By Parseval and \eqref{eq:clip},
+\[
+ \|P-Q_V\|_{L^2}
+ =\big\|((u_j-v_j)(u_j+v_j))_j\big\|_{\ell^2}
+ \le\eta(\sqrt m+m\sigma).
+\]
+In particular the error is independent of the number of small
+coefficients outside $W$, and
 \begin{equation}\label{eq:square}
- \|P\|_{L^1}\le\|Q_V\|_{L^1}+\|P-Q_V\|_{L^2}
- \le m\sigma^2+(2+\eta)\eta\sqrt m+\eta m\sigma .
+ \|P\|_{L^1}\le m\sigma^2+\eta(\sqrt m+m\sigma).
 \end{equation}
-Squaring the coefficients is what eliminates any dependence on the
-number of small coefficients outside $W$.
 
 \subsection{An explicit Littlewood bound}
 
@@ -729,14 +762,16 @@ number of small coefficients outside $W$.
 For any $m\ge1$ distinct integer frequencies in a set $W$,
 \[
  \left\|\sum_{w\in W}e(wt)\right\|_{L^1(\T)}
- \ge\frac{\log(m+1)}{8\log64}.
+ \ge\frac{\log(m+1)}{4\log64}.
 \]
 \end{lemma}
 
 \begin{proof}
-Call the sum $P$. In increasing order take as many consecutive full
-blocks of sizes $N_j=64^j$, $0\le j<J$, as possible, leaving the last
-incomplete block unused. For their character averages $f_j$,
+Call the sum $P$. Let $J$ be the least integer with $m<64^J$.
+For $0\le j<J$ let $f_j$ be the average of the characters at the
+first $N_j=64^j$ frequencies of $W$ in increasing order. These nested
+initial segments let us estimate the error at scale $j$ against only
+$N_j$ terms of $P$. We have
 \[
  \|f_j\|_\infty\le1,\quad \|f_j\|_2=N_j^{-1/2},\quad
  \langle f_j,P\rangle=1,\qquad \langle f,g\rangle=\int f\overline g .
@@ -762,18 +797,17 @@ Since $x\le2(1-e^{-x})$ for $0\le x\le1$,
 by telescoping. The uniformly convergent exponential series shows
 that $\exp(-D_j)-1$ has only nonpositive frequencies. Thus
 $f_j(\exp(-D_j)-1)$ pairs only with frequencies of $P$ up to the
-end of block $j$, fewer than $64N_j/63$ in all.
+largest frequency of $f_j$, exactly $N_j$ terms in all.
 Since $\Re D_j\ge0$, integrating on a segment gives
 $|\exp(-D_j)-1|\le |D_j|$. It follows that
 \[
  |\langle f_j(\exp(-D_j)-1),P\rangle|
- \le\sqrt{64N_j/63}\,\sqrt2\sum_{j<l<J}(N_l^{-1/2}+\epsilon).
+ \le\sqrt{N_j}\,\sqrt2\sum_{j<l<J}(N_l^{-1/2}+\epsilon).
 \]
-As $\epsilon\downarrow0$ the right side is at most
-$\sqrt{128/63}/7<1/4$ in the limit. Summing over the finite set of
-blocks and using $\Re\langle G,P\rangle\le\|G\|_\infty\|P\|_1$
-gives $2\|P\|_1\ge3J/4$. Finally $J\ge1$ and $m+1\le64^{J+1}$
-give the stated constant.
+As $\epsilon\downarrow0$, this upper bound tends to a number at most
+$\sqrt2\sum_{k\ge1}8^{-k}=\sqrt2/7<1/4$. Summing over $j$ and using
+$\Re\langle G,P\rangle\le\|G\|_\infty\|P\|_1$ gives
+$2\|P\|_1\ge3J/4$. Since $m+1\le64^J$, the stated bound follows.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:16A}]
@@ -790,13 +824,13 @@ Thus \eqref{eq:windowm} implies $m\ge n^{1/4}$ and
 \]
 Combine Lemma~\ref{lem:littlewood} with \eqref{eq:square} to get
 \[
- \frac{\log n}{32\log64}\le
- 576\lambda^2+576\lambda^{3/2}n^{-1/4}
+ \frac{\log n}{16\log64}\le
+ 576\lambda^2+192\lambda^{3/2}n^{-1/4}
               +4608\lambda^{5/2}n^{-1/4}.
 \]
 As $1\le\log n\le n$, division by $\log n$ bounds the right side
-by $576\cdot10^{-8}+576\cdot10^{-6}+4608\cdot10^{-10}<0.001$,
-less than $1/(32\log64)$. This contradiction proves the strict
+by $576\cdot10^{-8}+192\cdot10^{-6}+4608\cdot10^{-10}<0.001$,
+less than $1/(16\log64)$. This contradiction proves the strict
 inequality. Theorems~\ref{thm:15} and~\ref{thm:16B} give the remaining
 lower bound and recovery, treating $n\le2$ separately.
 Lemma~\ref{lem:encode} transfers every fixed constant and exponent in
@@ -822,7 +856,8 @@ If both summand sizes tend to infinity, the lower bound is $30$.
 Both bounds are attained as limits.
 
 For each integer $k\ge1$ there exist inequivalent homometric pairs
-of diameter $O(n^9)$ with the following parameters, one family per row.
+of diameter at most $853n^9$ with the following parameters, one family
+per row.
 \[
 \begin{array}{ccl}
  n & E & M\\
@@ -847,7 +882,8 @@ common third element. For $r$ labels take
 No carry occurs in adding three labels. Their three digits give the
 first three power sums of the indices. Newton's identities recover
 the elementary symmetric functions and hence the multiset of
-indices. The maximum label is $O(r^9)$. Alternatively one can take
+indices. Since $Q\le4r^3$, the largest label is at most
+$r+4r^5+16r^9\le21r^9$. Alternatively one can take
 zero together with the first $r-1$ nonnegative powers of four if
 no diameter bound is needed. In either construction the labels
 start at zero. A $B_3$ set of size at least three is never centrally
@@ -916,7 +952,7 @@ only $Y$ contains one. Consecutive blocks are separated by gaps
 of at least $27$, and each block has diameter at most $13$.
 Any reflection must reverse the order of the blocks, which is
 impossible since the first and last blocks have sizes three and
-four. The diameter estimate follows from $r\le n$.
+four. Both diameters are at most $40\cdot21r^9+13\le853n^9$.
 
 \smallskip
 \noindent\emph{Counting collisions.}
@@ -978,7 +1014,13 @@ The same bound therefore holds for the limit inferior.
 
 \section{Rational orbits and coherence}\label{sec:bohr}
 
-We prove Theorem~\ref{thm:B8}. Translate both sets by $-w_0$.
+To prove Theorem~\ref{thm:B8}, we compare two estimates for one integral. First we bound the
+mean square change of a quotient of phases under a shift $h$. We then
+keep only Fourier coefficients corresponding to uniquely represented
+mixed differences. This gives a lower bound for the intensity at the
+individual point $h$.
+
+Translate both sets by $-w_0$.
 This preserves the magnitudes and the deficit, and we now have
 $0\in W$. The identity $U\overline X=-Y\overline U$ gives
 $Y=\phi\overline X$ almost everywhere, where
@@ -1045,7 +1087,7 @@ $16\cdot32\cdot49\cdot8<2^{18}$.
 In the Fourier coefficient at $y-x$, a pair $(x,y)\in X\times Y$
 contributes $e(yh)-e(-xh)$. At most $L=n+2n\tau+E$ pairs have a
 nonunique mixed difference. To see this, let $r$ be the mixed multiplicity of
-$d\ne0$, $c=C(d)$ and $k$ for the number of mixed pairs at $d$ with
+$d\ne0$, put $c=C(d)$ and let $k$ count the mixed pairs at $d$ with
 $y\in Y\setminus X$. Since $r\le c+k$, one has
 $r1_{r>1}\le c(c-1)+2k$ by considering $c=0,1$ and $c\ge2$.
 Sum over $d\ne0$ and add at most $n$ zero differences.
@@ -1076,16 +1118,19 @@ Now $N_j\le L_j(1+r/\varepsilon)$ gives \eqref{eq:box}.
 
 For an optimally aligned inequivalent pair with $M=o(n^3)$ we have
 $\tau=o(n)$ and $E=o(n^2)$ by \eqref{eq:smalltau} and \eqref{eq:excess}.
-Thus \eqref{eq:smallbohr} holds eventually. A set is dissociated if
-there is no nonzero relation with coefficients in $\{-1,0,1\}$.
-By maximality, a dissociated subset of $W-w_0$ of size $r$ spans
-$W-w_0$ with these same coefficients. Apply \eqref{eq:box} with all
-lengths three to get
+Thus \eqref{eq:smallbohr} holds eventually. To prove the finite
+rank bound, let $\Lambda$ be a maximal dissociated subset of
+$W-w_0$ and put $r=|\Lambda|$. Here $r\ge1$ since $W$ has at least
+two points. Maximality expresses every $w-w_0$ as a sum of elements
+of $\Lambda$ with coefficients in $\{-1,0,1\}$. Repeat the partition
+argument with the $r$ elements of $\Lambda$ and exactly $2^{18}r$
+arcs per coordinate. Agreement of labels puts the difference of the
+two points in $B(W)$, giving
 \[
- 3\log n\le\log56+r\log\big(3(1+r/\varepsilon)\big).
+ (2^{18}r)^{-r}\le\mu(B(W))\le56/n^3.
 \]
-If $r\le 3\log n$ the logarithm on the right is at most
-$\log\log n+O(1)$. Larger $r$ already gives the conclusion.
+For $r\le3\log n$ we have $\log(2^{18}r)\le\log\log n+O(1)$.
+Taking logarithms now gives the claim. Larger $r$ already suffices.
 \end{proof}
 
 The same argument permits cancellation of reciprocal factors.
@@ -1185,7 +1230,7 @@ Here the second equality counts $a-a'=b'-b$ in two ways.
 
 \begin{theorem}[Mixing across a cut]\label{thm:16F}
 For each fixed $0<\delta\le1$, put $\gamma=\delta/100$.
-For all sufficiently large $n$, if
+For all sufficiently large $n$ depending only on $\delta$, if
 \[
  M\le n^{5/2+\delta/1000},\qquad
  p\ge m^{1-\gamma},\qquad \ell\le m^{1+\gamma},
@@ -1194,6 +1239,12 @@ then $J_{\rm mix}>m^{3-\delta}$.
 \end{theorem}
 
 \begin{proof}
+We argue by contradiction. If the mixed energy is small, the part
+of the convolution coming from $B$ has small norm on each translate
+of $A$ and of $-A$. Substituting this estimate twice gives a matrix
+whose trace is large. A low-rank approximation to its factors will
+force the same trace to be small.
+
 Write $H=-h/n$, $G=-g/n$ and
 \[
  (\mathcal L v)(j)=\sum_i [H(j-i)+G(j+i)]v(i),\qquad V=\mathcal L u.
@@ -1341,8 +1392,13 @@ fixed positive fraction of $m$.
 \section{One-sided spectral factors and multiplicity windows}
 \label{sec:windows}
 
-We return to the integer line and retain the alignment of maximum
-overlap. In this section $A$ denotes the norm $\|U\|_{L^1(\mathbb T)}$.
+The estimates in Section~\ref{sec:structure} concern the positions of
+the changed points. We now study the multiplicities in $C$ and $R$.
+On the line, a single analytic multiplier can test both endpoints
+of $W$ at every truncation level. Summing those tests before applying
+Cauchy--Schwarz produces a quadratic dependence on the number of levels.
+
+Retain the alignment of maximum overlap. In this section $A$ denotes the norm $\|U\|_{L^1(\mathbb T)}$.
 Put $a=\min W$, $b=\max W$ and
 \[
  K=1+\frac{\sqrt m}{n}(\sqrt E+\sqrt{E+nm}),\qquad
@@ -1414,14 +1470,14 @@ follow from Cauchy--Schwarz and $|(V_s)_j|\le3sm/n$ off $W$.
 \end{proof}
 
 \begin{theorem}[Multiplicity windows]\label{thm:A4}
-For $m\ge256 A^2K^2$ and $1\le s\le n/(12m)$, $sP_s\ge J_A$. For every real
+For $m\ge256 A^2K^2$ and $1\le s\le n/(12m)$, $sP_s\ge2J_A$. For every real
 $q\ge\max(2,2F_A/J_A)$ one has
 \begin{align*}
  &|\{j\ne0:s<C(j)\le qs\}|\\
  &\qquad+|\{j:2s<R_j\le2qs\}|
                   \ge J_A/(4qs^2).
 \end{align*}
-For an integer $L\ge1$, if $2^i$ is admissible for every integer $0\le i<L$, then $L^2J_A\le3F_A$.
+For an integer $L\ge1$, if $2^i$ is admissible for every integer $0\le i<L$, then $2L^2J_A\le3F_A$.
 \end{theorem}
 
 \begin{proof}
@@ -1483,8 +1539,9 @@ $q=\max(2,2F_A/J_A)=m^{o(1)}$ yields at least $m^{3-o(1)}/s^2$ indices
 uniformly over the entire range of $s$. These counts combine $C$ and
 the mixed sum table $R$, which depends on the pair of realizations.
 
-The following model explains why the estimates on tail norms and their
-pairings alone leave room for logarithmic losses. Take $m$ a large power
+The following example concerns only the scalar bounds for the tail
+vectors and their pairings. It explains why these bounds alone leave
+room for logarithmic losses. Take $m$ a large power
 of two and $n=m^2$. For the $L$ dyadic scales $s\le m/12$ choose disjoint
 blocks of $N_s=m^3/s^2$ positive indices. Let $y_s$ equal $s/m$ on its
 block and zero elsewhere, and let a common $d$ have value $-s/m^2$ on
@@ -1543,19 +1600,21 @@ rs\big((r+1)(r+2)+(s+1)(s+2)-6\big)$.
 
 \begin{lemma}[Squares modulo four]\label{lem:B1}
 If $X=PQ$ and $r=\nu_2(P)$, $s=\nu_2(Q)$, then
-$n(n-1)-E\le rs(r+s)$.
+$n^2-E\le rs(r+s)$.
 \end{lemma}
 
 \begin{proof}
-At least $\binom n2-E/2$ unordered pairs of distinct elements
-have no second representation as an unordered sum, even allowing
-repetitions. Indeed, each excluded pair contributes at least two ordered
-collisions. The corresponding coefficients of $X^2$ equal two.
+Call an ordered pair of elements of $X$ isolated if its sum determines
+its multiset. Each nonisolated pair contributes at least one collision
+to $E$. The $n^2-E$ lower bound for the number of isolated pairs
+therefore includes diagonal pairs. Each corresponding sum has
+coefficient one or two in $X^2$, and accounts for at most two
+ordered pairs. At least $(n^2-E)/2$ coefficients survive modulo four.
 Reducing each factor modulo two preserves its square modulo four.
 In the expansion of $P^2Q^2$, grouping the indices of each factor
 into unordered pairs, at least one pair must be diagonal to contribute
 a term nonzero modulo four. There are
-$r\binom s2+s\binom r2+rs$ such choices.
+$r\binom s2+s\binom r2+rs=rs(r+s)/2$ such choices.
 \end{proof}
 
 \begin{theorem}[Cubes modulo nine]\label{thm:B3}
@@ -1567,7 +1626,7 @@ polynomials with $r_i=\nu_3(P_i)>0$. Then
 When $Z=X$ is binary, put $c_j=[z^j]X^3$ and
 $T=\sum_j c_j^2=M+6n^3-9n^2+4n$. Then
 \begin{align}
- n(n-1)(n-2)-M&\le6\mathcal N(\mathbf r), \label{eq:cube9}\\
+ n^3-M&\le6\mathcal N(\mathbf r), \label{eq:cube9}\\
  T&\ge18\big(n^3-17(n^2+\mathcal N(\mathbf r))\big).
  \label{eq:mass18}
 \end{align}
@@ -1586,11 +1645,14 @@ $\big(\binom{r_i+2}3-r_i\big)\prod_{k\ne i}r_k$ choices.
 This gives $\mathcal N(\mathbf r)$, even if many choices lead to the same
 exponent.
 
-In the binary case every factor survives modulo three. Of the
-$\binom n3$ unordered triples of distinct elements, at most $M/6$ admit
-an alternative multiset, by counting the six orders on the first side.
-Each remaining triple gives a different coefficient equal to six,
-which proves \eqref{eq:cube9}. Sums with some repeated summand have
+When $Z=X$, each ordered triple whose sum admits another multiset
+contributes at least one collision to $M$. At least $n^3-M$ ordered
+triples remain. At each of their sums the coefficient is $1$, $3$ or
+$6$, according to the multiplicities within the unique multiset. Thus
+each such sum survives modulo nine and accounts for at most six triples.
+This proves \eqref{eq:cube9}.
+
+Sums with some repeated summand have
 the form $2x+y$ and occupy at most $n^2$ positions. Away from these
 positions every coefficient is divisible by six. Apart from at most
 $\mathcal N(\mathbf r)$ further positions it is divisible by nine as
@@ -1705,8 +1767,9 @@ If $\nu(P_i)\le5$ for every $i$, then
 \end{corollary}
 
 \begin{proof}
-The external input here is Smyth's theorem~\cite{Smyth71} on
-nonreciprocal algebraic integers. Write
+We use Smyth's theorem~\cite{Smyth71} on nonreciprocal algebraic
+integers. The accompanying Lean development proves the required
+Mahler measure bound independently (Section~\ref{sec:formal}). Write
 $\mathcal M(P)=\exp\int_{\mathbb T}\log|P(e^{2\pi it})|\,dt$
 for Mahler measure. This is multiplicative. For a polynomial of
 leading coefficient $c$ and roots $\alpha_j$ it equals
@@ -1849,22 +1912,30 @@ and reduces each product to at most $n^{o(1)}$ terms, contradicting
 multiplicity. The conclusion concerns the algebraic factor $D$
 and imposes no assumption on a box containing $W$.
 
-\section{The remaining gap}
+\section{Can a lattice ambiguity have subcubic cost?}
 
-The cyclic construction exploits a whole fibre that can be moved
-while preserving the two cross terms of the difference table.
-On the line a hypothetical subcubic pair must have an alignment
-changing only $o(n)$ points. Yet the changed points must occupy a
-box of volume at least a constant times $n^3$ at every fixed rank.
-The high energy forced near exponent $5/2$ is consistent with this
-volume constraint if the energy is concentrated on a subset.
-The mixing theorem restricts how such a subset can meet its
-complement, but supplies no uniform positive proportion of $W$ at
-each step. Likewise the multiplicity windows involve the mixed
-table $R$, and the factor bounds leave open the case of dense
-nonreciprocal factors. A natural question is whether every
-inequivalent homometric pair on the line satisfies $M\ge c n^3$
-for some absolute $c>0$.
+Theorems~\ref{thm:16A} and~\ref{thm:upper} leave a concrete question
+on the integer line. Is there an absolute $c>0$ such that every
+inequivalent homometric pair satisfies $M\ge c n^3$? An affirmative
+answer would determine the exponent for uniqueness. To obtain the
+same endpoint guarantee for recovery one would also need an algorithm
+at that scale.
+
+A putative counterexample sequence must change few points and spread
+them widely. Indeed, $M=o(n^3)$ gives $m=o(n)$ after optimal alignment,
+whereas Theorem~\ref{thm:B8} forces every fixed-rank box containing
+$W$ to have volume $\Omega(n^3)$. Near exponent $5/2$ the set $W$
+also has high additive energy. Such energy could be concentrated on
+a small part of $W$. Theorem~\ref{thm:16F} forces a large interaction
+with the complement of a block of small doubling, but the resulting
+overlap need not occupy a fixed positive fraction of $W$.
+
+The arithmetic restrictions leave a different gap. Corollary~\ref{cor:smyth}
+excludes products of sparse nonreciprocal factors. Theorem~\ref{thm:B6}
+quantifies the support that a remaining factor must retain under
+filtering. Neither argument rules out a dense remaining factor. The
+problem on the line is to exclude such a factor or to construct one
+consistent with the geometric restrictions above.
 
 \section*{Declaration of AI assistance}
 The author used OpenAI Codex agents to assist with mathematical
@@ -1877,41 +1948,100 @@ claims, citations and presentation.
 \clearpage
 \section{Formal Verification}\label{sec:formal}
 
-This index records the status reported for Lean 4.19.0 with Mathlib
-on 16 December 2026. Names below omit the prefix
-\texttt{PhaseRecovery.} The index distinguishes compiled statements
-from the mathematical conclusions for which they are used. A dash
-means that no corresponding compiled declaration was reported for
-this development. The earlier finite checks and independent Lean
-files using only the standard library are outside the index.
+The accompanying development contains Lean proofs corresponding to
+all 25 numbered results. The index gives entry points, omitting the
+namespace \texttt{PhaseRecovery.} The two rows for Theorem~\ref{thm:15}
+separate the algorithm from the family that proves sharpness. The
+\href{https://github.com/foundanotusedname/binary-phase-retrieval/tree/main/lean}{project repository}
+provides the source index, pinned dependencies and axiom report.
 
 \begin{center}
-\footnotesize
-\renewcommand{\arraystretch}{1.10}
-\begin{tabular}{@{}lp{.735\linewidth}@{}}
+\small
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular}{@{}lp{.292\linewidth}p{.555\linewidth}@{}}
 \toprule
-Result & Declaration and scope\\
+Result & Scope & Selected Lean declarations\\
 \midrule
-\ref{thm:15} & \raggedright \texttt{uniqueness\_15A}, \texttt{small\_congruent}, \texttt{good\_anchors}, \texttt{one\_pass\_bound}, \texttt{good\_candidate}, \texttt{screen\_eq}, \texttt{verify\_iff}, \texttt{trials\_card}, \texttt{recover\_complete}, \texttt{recover\_sound}, \texttt{recovery\_15A}. Uniqueness, recovery correctness and the trial bound $|\calS|+|\calS|^2$. \texttt{Switch.cyclic\_switch} proves the size, homometry and inequivalence of the cyclic pair and preservation of $E,M$. Bit complexity, the exact cyclic energy and its asymptotics remain outside the proof.\tabularnewline
-\ref{thm:16B}, \ref{lem:rect}, \ref{prop:rank} & \raggedright --- for row loss, nullity and enumeration.\tabularnewline
-\ref{thm:16A}, \ref{lem:encode} & \raggedright \texttt{Encoding.dimension\_iff}, \texttt{three\_anchor\_alignment}, \texttt{local\_distance}, \texttt{Encoding.code\_kernel}, \texttt{Encoding.code\_sum\_zero}, \texttt{Encoding.code\_transfer}, \texttt{Encoding.code\_table}, \texttt{Encoding.decode\_code}, \texttt{Encoding.decode\_axis}. Dimension transfer, lifting and initial combinatorial bounds. The logarithmic gain and bit costs are unverified.\tabularnewline
-\ref{thm:B8}, \ref{lem:B7} & \raggedright \texttt{mixed\_repeated\_bound}, \texttt{B8\_count}. The former gives $n+2n\tau+E$, the latter the weaker $n+3n\tau+E$. Phase variation, coherence and geometry remain analytic arguments.\tabularnewline
-\ref{lem:counts} & \raggedright \texttt{E\_table}, \texttt{M\_table}, \texttt{nE\_le\_M}, \texttt{tripleEnergy\_table}, \texttt{permutation\_count}, \texttt{tripleEnergy\_partition}, \texttt{E\_congr}, \texttt{M\_congr}, \texttt{Distance.diff\_excess\_sq}, \texttt{Distance.sum\_excess\_sq}. Table identities, injection and excess estimates. The interpretation of $E$ by pairs of distinct multisets is proved in the text.\tabularnewline
-\ref{lem:anchors} & \raggedright \texttt{ghost\_bound}, \texttt{three\_anchor\_bound}, \texttt{excess\_sum}, \texttt{excess\_sum\_M}, \texttt{good\_anchors}. The $M$ bound and existence of anchors for $n\ge3$.\tabularnewline
-\ref{lem:align} & \raggedright \texttt{local\_distance}, \texttt{compare\_edges}, \texttt{third\_or\_ghost}, \texttt{alignment\_raw}, \texttt{alignment\_two}, \texttt{minimum\_rep}, \texttt{three\_anchor\_alignment}. Truncated subtraction and alignment with $M$. The $H_0$ refinement is unverified.\tabularnewline
-\ref{lem:clip}, \ref{lem:littlewood} & \raggedright \texttt{Distance.diff\_excess\_sq}. Only the difference excess estimate. The mixed sum, truncation and Littlewood estimates remain unverified.\tabularnewline
-\ref{thm:upper} & \raggedright --- for the direct sums and signed examples.\tabularnewline
-\ref{thm:16D}, \ref{thm:16F} & \raggedright --- for expansion and mixing.\tabularnewline
-\ref{thm:A3}, \ref{thm:A4} & \raggedright --- for the multiplier and multiplicity windows.\tabularnewline
-\ref{lem:B1}, \ref{thm:B3}, \ref{prop:B2} & \raggedright --- for modular counts and the covering estimate.\tabularnewline
-\ref{thm:B4} & \raggedright \texttt{NegativeMoment.sum\_coeff}, \texttt{NegativeMoment.sum\_coeff\_sq}, \texttt{NegativeMoment.moment\_bound}, \texttt{NegativeMoment.negative\_sixth}. The inequality $n^{24}\le T^7 S$ for finite subsets of $\Z$. The product bound for $S$ remains unverified.\tabularnewline
-\ref{cor:smyth} & \raggedright --- for the application of Smyth's external theorem~\cite{Smyth71}.\tabularnewline
-\ref{thm:B5}, \ref{thm:B6} & \raggedright --- for differencing and integer filters.\tabularnewline
+\ref{thm:15} & \raggedright Uniqueness and recovery & \raggedright\footnotesize \texttt{uniqueness\_15A}, \texttt{recovery\_15A}, \texttt{Scan.recovery\_cost}, \texttt{Tape.binary\_15A}\tabularnewline
+\ref{thm:15} & \raggedright Cyclic examples and exponent & \raggedright\footnotesize \texttt{Switch.cyclic\_exact}, \texttt{Switch.cyclic\_real\_limit}, \texttt{Uniform.cyclic\_all}\tabularnewline
+\ref{thm:16B} & \raggedright All classes and bit cost & \raggedright\footnotesize \texttt{LinearPool.integer\_enumeration\_16B}, \texttt{Tape.KeyExpr.enumeration\_bit\_bound}\tabularnewline
+\ref{thm:16A} & \raggedright Lattices and uniform reductions & \raggedright\footnotesize \texttt{theorem\_16A}, \texttt{Uniform.guarantee\_iff}, \texttt{Uniform.recovery\_supremum}\tabularnewline
+\ref{thm:B8} & \raggedright Coherence, volume and rank & \raggedright\footnotesize \texttt{Coherence.B8\_point}, \texttt{Coherence.B8\_volume}, \texttt{Box.B8\_box}, \texttt{Box.B8\_dimension}, \texttt{Box.eventual\_dimension}\tabularnewline
+\ref{lem:counts} & \raggedright Counts from the table & \raggedright\footnotesize \texttt{pairCollisions\_eq\_E}, \texttt{M\_table}, \texttt{nE\_le\_M}\tabularnewline
+\ref{lem:anchors} & \raggedright Three anchors & \raggedright\footnotesize \texttt{ghost\_le\_H}, \texttt{excess\_sum\_H}, \texttt{good\_anchors\_H}\tabularnewline
+\ref{lem:align} & \raggedright Two alignment bounds & \raggedright\footnotesize \texttt{local\_distance}, \texttt{alignment\_H}\tabularnewline
+\ref{lem:rect} & \raggedright Linearization and row loss & \raggedright\footnotesize \texttt{Rectangle.row\_loss}\tabularnewline
+\ref{prop:rank} & \raggedright Rational nullity & \raggedright\footnotesize \texttt{LinearPool.prop\_4\_2}\tabularnewline
+\ref{lem:encode} & \raggedright Coding and lifting & \raggedright\footnotesize \texttt{Encoding.code\_transfer}, \texttt{Encoding.decode\_code}, \texttt{Encoding.dimension\_iff}\tabularnewline
+\ref{lem:clip} & \raggedright Truncation and squaring & \raggedright\footnotesize \texttt{GridClip.truncation}, \texttt{Torus.square\_approx}\tabularnewline
+\ref{lem:littlewood} & \raggedright Initial segments & \raggedright\footnotesize \texttt{Littlewood.nested\_bound}\tabularnewline
 \bottomrule
 \end{tabular}
 \end{center}
-The 99 original declarations and the cyclic construction use only \texttt{propext}, \texttt{Classical.choice}
-and \texttt{Quot.sound}. No end-to-end certification is claimed.
+
+\paragraph{Input and output.}
+The formal algorithms take a realizable sparse table. Missing keys
+have value zero. In the coordinate model a header specifies the
+factors of the group, including the moduli of any cyclic factors.
+Each output row selects keys of the sorted support and represents a
+solution containing zero. The enumeration theorem gives one row per
+class. A flag determines whether to identify inversions.
+
+\paragraph{Cost model.}
+The finite scan for Theorem~\ref{thm:15} uses at most
+$256(|\calS|+1)^6$ charged operations. The bit bound for
+Theorem~\ref{thm:16B} separately accounts for input, operations on
+keys and counts, elimination, candidate tests, comparisons and output.
+It bounds a specified cost function for indexed finite tables with
+bitwise input and output and quadratic integer arithmetic. It gives
+a polynomial bound for fixed $A_0$ uniform in the coordinate list.
+
+\clearpage
+\noindent\textbf{Constructions, analysis and arithmetic}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular}{@{}lp{.292\linewidth}p{.555\linewidth}@{}}
+\toprule
+Result & Scope & Selected Lean declarations\\
+\midrule
+\ref{thm:upper} & \raggedright Direct sums and signed blocks & \raggedright\footnotesize \texttt{Direct.sharp\_44}, \texttt{Direct.sharp\_30}, \texttt{Blocks.family\_47}, \texttt{Blocks.limit\_47}, \texttt{Blocks.family\_50}, \texttt{Blocks.limit\_50}\tabularnewline
+\ref{lem:B7} & \raggedright Phase shifts & \raggedright\footnotesize \texttt{Orbit.B7}\tabularnewline
+\ref{thm:16D} & \raggedright Energy and expansion & \raggedright\footnotesize \texttt{Expansion.energy\_16D}, \texttt{Expansion.filter\_16D}, \texttt{Expansion.shift\_16D}\tabularnewline
+\ref{thm:16F} & \raggedright Mixing & \raggedright\footnotesize \texttt{Cut.theorem\_16F}\tabularnewline
+\ref{thm:A3} & \raggedright One-sided factor & \raggedright\footnotesize \texttt{Outer.exact\_factor}, \texttt{Level.analytic\_A3}\tabularnewline
+\ref{thm:A4} & \raggedright Multiplicity windows & \raggedright\footnotesize \texttt{Level.theorem\_A4}, \texttt{Level.theorem\_A4\_dyadic}\tabularnewline
+\ref{lem:B1} & \raggedright Squares modulo four & \raggedright\footnotesize \texttt{Laurent.theorem\_B1}\tabularnewline
+\ref{thm:B3} & \raggedright Cubes modulo nine & \raggedright\footnotesize \texttt{Laurent.theorem\_B3}, \texttt{Laurent.mass18}\tabularnewline
+\ref{prop:B2} & \raggedright Support coverage & \raggedright\footnotesize \texttt{Laurent.theorem\_B2}, \texttt{Laurent.theorem\_B2\_min}\tabularnewline
+\ref{thm:B4} & \raggedright Negative sixth moment & \raggedright\footnotesize \texttt{Laurent.theorem\_B4}\tabularnewline
+\ref{cor:smyth} & \raggedright Nonreciprocal factors & \raggedright\footnotesize \texttt{Laurent.smyth\_lower}, \texttt{Laurent.sparse\_five\_eventual}\tabularnewline
+\ref{thm:B5} & \raggedright Two differences & \raggedright\footnotesize \texttt{Laurent.theorem\_B5}, \texttt{Laurent.eventual\_B5}\tabularnewline
+\ref{thm:B6} & \raggedright Integer filters & \raggedright\footnotesize \texttt{Laurent.theorem\_B6}, \texttt{Laurent.eventual\_B6}, \texttt{Laurent.remainder\_five}\tabularnewline
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Scope of the exponent statements.}
+The formal supremum for lattice recovery uses the program class
+\texttt{Uniform.Program}. The two reductions of Lemma~\ref{lem:encode}
+also transfer any polynomial-time solver by composing it with the
+encoding and decoding algorithms. The obstruction on cyclic groups
+and the upper bound on the line use only failure of uniqueness.
+
+\paragraph{Analytic inputs.}
+The proof of Lemma~\ref{lem:littlewood} uses nested initial segments.
+For Corollary~\ref{cor:smyth} the text cites Smyth~\cite{Smyth71}.
+The formal proof derives the required lower bound for nonreciprocal
+integer Laurent polynomials, then applies it to the five-term case.
+
+\paragraph{Reproduction.}
+The entry file \texttt{Pilot/PhaseRecovery.lean} imports 236 modules.
+With Lean 4.19.0 and the pinned Mathlib revision, the axiom reports
+for all 1,619 listed declarations contain only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}, or subsets thereof.
+These checks concern the formal statements. The correspondence with
+the printed formulations is recorded in the index.
 
 \clearpage
 \bibliographystyle{plain}
