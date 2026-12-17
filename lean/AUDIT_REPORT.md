@@ -2,7 +2,7 @@
 
 The 25 entries below follow the [paper](../main.pdf). Declaration names omit the common `PhaseRecovery` prefix. Each link opens the declaration at its first line. The [entry file](Pilot/PhaseRecovery.lean) requests 1,619 axiom reports, including auxiliary results. The expanded lists link to the supporting lemmas for each result. Some declarations serve more than one result.
 
-The manuscript incorporates the stronger formal statements for Lemma 5.3, Theorem 9.2, Lemma 10.1 and Theorem 10.2. Section 12 explains the cost model and the independent formal proof of the Mahler measure bound. [Build and check the proofs](README.md) or inspect [the recorded output](axioms.txt).
+The manuscript incorporates the stronger formal statements for Lemma 5.3, Theorem 9.2, Lemma 10.1 and Theorem 10.2. Section 12 and the [scope notes](README.md#scope-of-verification) distinguish the formal algorithmic guarantees for 1.2, 1.3 and 5.1 from the binary cost arguments in the paper. The [audited sources](https://github.com/foundanotusedname/binary-phase-retrieval/tree/271ba6c400ef09f78078c2351f35bc3248c0eb99/lean) include the independent proof of the required Mahler measure bound. [Build and check the proofs](README.md) or inspect [the recorded output](axioms.txt).
 
 ### Theorem 1.1  Uniform recovery and the cyclic exponent
 
@@ -267,19 +267,19 @@ The manuscript incorporates the stronger formal statements for Lemma 5.3, Theore
 
 `thm:16A`
 
+- [`lattice_strict`](Pilot/PhaseRecovery/ThresholdMax.lean#L9)
 - [`theorem_16A`](Pilot/PhaseRecovery/Lattice.lean#L114)
 - [`Uniform.guarantee_iff`](Pilot/PhaseRecovery/UniformExponent.lean#L43)
 - [`Uniform.recovery_supremum`](Pilot/PhaseRecovery/UniformExponent.lean#L74)
 
 <details>
-<summary>Supporting declarations (31)</summary>
+<summary>Supporting declarations (30)</summary>
 
 - [`Encoding.dimension_iff`](Pilot/PhaseRecovery/EncodingTransfer.lean#L178)
 - [`Clip.clip_16A`](Pilot/PhaseRecovery/ClipNorm.lean#L90)
 - [`Littlewood.nested_bound`](Pilot/PhaseRecovery/Littlewood.lean#L79)
 - [`Lattice.log_contradiction`](Pilot/PhaseRecovery/Lattice.lean#L52)
 - [`Lattice.line`](Pilot/PhaseRecovery/Lattice.lean#L69)
-- [`lattice_strict`](Pilot/PhaseRecovery/ThresholdMax.lean#L9)
 - [`lattice_unique`](Pilot/PhaseRecovery/ThresholdMax.lean#L19)
 - [`unique_dimension`](Pilot/PhaseRecovery/ThresholdMax.lean#L37)
 - [`unique_upper`](Pilot/PhaseRecovery/ThresholdMax.lean#L51)
@@ -445,9 +445,11 @@ The manuscript incorporates the stronger formal statements for Lemma 5.3, Theore
 - [`Encoding.code_transfer`](Pilot/PhaseRecovery/EncodingTransfer.lean#L164)
 - [`Encoding.decode_code`](Pilot/PhaseRecovery/EncodingTransfer.lean#L245)
 - [`Encoding.dimension_iff`](Pilot/PhaseRecovery/EncodingTransfer.lean#L178)
+- [`Encoding.code_size`](Pilot/PhaseRecovery/EncodingSize.lean#L28)
+- [`Bits.hornerBits_spec`](Pilot/PhaseRecovery/BitHorner.lean#L20)
 
 <details>
-<summary>Supporting declarations (48)</summary>
+<summary>Supporting declarations (46)</summary>
 
 - [`Encoding.code_kernel`](Pilot/PhaseRecovery/Encoding.lean#L30)
 - [`Encoding.code_sum_zero`](Pilot/PhaseRecovery/Encoding.lean#L56)
@@ -455,7 +457,6 @@ The manuscript incorporates the stronger formal statements for Lemma 5.3, Theore
 - [`Encoding.decode_axis`](Pilot/PhaseRecovery/EncodingTransfer.lean#L253)
 - [`Encoding.code_magnitude`](Pilot/PhaseRecovery/EncodingSize.lean#L7)
 - [`Encoding.code_bit_budget`](Pilot/PhaseRecovery/EncodingSize.lean#L19)
-- [`Encoding.code_size`](Pilot/PhaseRecovery/EncodingSize.lean#L28)
 - [`Encoding.horner_eq`](Pilot/PhaseRecovery/Horner.lean#L20)
 - [`Encoding.product_width`](Pilot/PhaseRecovery/Horner.lean#L32)
 - [`Encoding.step_width`](Pilot/PhaseRecovery/Horner.lean#L40)
@@ -471,7 +472,6 @@ The manuscript incorporates the stronger formal statements for Lemma 5.3, Theore
 - [`Encoding.reverse_bound`](Pilot/PhaseRecovery/TransferCost.lean#L50)
 - [`Encoding.size_decode`](Pilot/PhaseRecovery/TransferCost.lean#L63)
 - [`Encoding.reduction_witness`](Pilot/PhaseRecovery/TransferCost.lean#L71)
-- [`Bits.hornerBits_spec`](Pilot/PhaseRecovery/BitHorner.lean#L20)
 - [`Bits.bit_table`](Pilot/PhaseRecovery/BitHorner.lean#L54)
 - [`Uniform.run_bound`](Pilot/PhaseRecovery/Controller.lean#L34)
 - [`Tape.unframe_append`](Pilot/PhaseRecovery/TapeRead.lean#L16)
@@ -764,11 +764,12 @@ The manuscript incorporates the stronger formal statements for Lemma 5.3, Theore
 
 `thm:A4`
 
+- [`Level.mass_lower`](Pilot/PhaseRecovery/TailMass.lean#L78)
 - [`Level.theorem_A4`](Pilot/PhaseRecovery/Dyadic.lean#L72)
 - [`Level.theorem_A4_dyadic`](Pilot/PhaseRecovery/Dyadic.lean#L59)
 
 <details>
-<summary>Supporting declarations (11)</summary>
+<summary>Supporting declarations (10)</summary>
 
 - [`Level.total_bill`](Pilot/PhaseRecovery/WindowCount.lean#L46)
 - [`Level.mem_diffWindow`](Pilot/PhaseRecovery/WindowCount.lean#L28)
@@ -777,7 +778,6 @@ The manuscript incorporates the stronger formal statements for Lemma 5.3, Theore
 - [`Level.dyadic_mass`](Pilot/PhaseRecovery/WindowCount.lean#L143)
 - [`Level.abs_mass`](Pilot/PhaseRecovery/TailMass.lean#L20)
 - [`Level.tail_cross`](Pilot/PhaseRecovery/TailMass.lean#L47)
-- [`Level.mass_lower`](Pilot/PhaseRecovery/TailMass.lean#L78)
 - [`Level.theorem_A4_window`](Pilot/PhaseRecovery/TailMass.lean#L91)
 - [`Level.total_cross`](Pilot/PhaseRecovery/Dyadic.lean#L13)
 - [`Level.dyadic_lower`](Pilot/PhaseRecovery/Dyadic.lean#L35)
@@ -806,15 +806,15 @@ The manuscript incorporates the stronger formal statements for Lemma 5.3, Theore
 
 `thm:B3`
 
+- [`Laurent.theorem_B3_product`](Pilot/PhaseRecovery/Modular.lean#L109)
 - [`Laurent.theorem_B3`](Pilot/PhaseRecovery/CollisionMass.lean#L95)
 - [`Laurent.mass18`](Pilot/PhaseRecovery/Binary.lean#L73)
 
 <details>
-<summary>Supporting declarations (6)</summary>
+<summary>Supporting declarations (5)</summary>
 
 - [`Laurent.cube_weight`](Pilot/PhaseRecovery/PowerWeight.lean#L62)
 - [`Laurent.cube_product`](Pilot/PhaseRecovery/Modular.lean#L89)
-- [`Laurent.theorem_B3_product`](Pilot/PhaseRecovery/Modular.lean#L109)
 - [`Laurent.binary_factors`](Pilot/PhaseRecovery/CollisionMass.lean#L84)
 - [`Laurent.triple_rows`](Pilot/PhaseRecovery/CollisionMass.lean#L46)
 - [`Laurent.cube_lower`](Pilot/PhaseRecovery/CollisionMass.lean#L71)
@@ -872,10 +872,11 @@ The manuscript incorporates the stronger formal statements for Lemma 5.3, Theore
 `cor:smyth`
 
 - [`Laurent.smyth_lower`](Pilot/PhaseRecovery/SmythProof.lean#L67)
+- [`Laurent.sparse_five`](Pilot/PhaseRecovery/SmythConsequences.lean#L16)
 - [`Laurent.sparse_five_eventual`](Pilot/PhaseRecovery/SmythConsequences.lean#L8)
 
 <details>
-<summary>Supporting declarations (38)</summary>
+<summary>Supporting declarations (37)</summary>
 
 - [`Laurent.wave_mul`](Pilot/PhaseRecovery/Mahler.lean#L15)
 - [`Laurent.wave_binary`](Pilot/PhaseRecovery/Mahler.lean#L47)
@@ -913,7 +914,6 @@ The manuscript incorporates the stronger formal statements for Lemma 5.3, Theore
 - [`Laurent.second_discrepancy`](Pilot/PhaseRecovery/IntegerSeries.lean#L93)
 - [`Laurent.smyth_regular`](Pilot/PhaseRecovery/SmythProof.lean#L37)
 - [`Laurent.exists_plastic`](Pilot/PhaseRecovery/SmythProof.lean#L79)
-- [`Laurent.sparse_five`](Pilot/PhaseRecovery/SmythConsequences.lean#L16)
 - [`Laurent.mod_five`](Pilot/PhaseRecovery/SmythConsequences.lean#L24)
 
 </details>

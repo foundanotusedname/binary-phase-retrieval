@@ -33,6 +33,10 @@ $$M=\sum_{u,v} C(u)C(v)C(u-v)-(6n^3-9n^2+4n).$$
 
 本版把形式化中得到的加强写入正文。定理 1.4 给出 $n^3\le56(2^{18}r)^r$。第 5 节的平方误差至多 $\eta(\sqrt m+m\sigma)$。定理 9.2 同时加强了单尺度下界和多尺度约束。引理 10.1 和定理 10.2 把有重复项的表示计回，得到 $n^2-E\le rs(r+s)$ 与 $n^3-M\le6\mathcal N(\mathbf r)$。
 
-位复杂度采用可索引的有限表、逐位输入输出与二次整数运算模型。输入是可实现的有向差表，长度包括群类型与模数。每个输出代表含零，以按支撑排序的选择位记录。`Tape.KeyExpr.enumeration_bit_bound` 将算法正确性、无重覆盖和多项式费用写在同一声明中。运行时间结论针对所述模型，未测量特定机器的实际运行时间。
+第 12 节的声明链接指向[审计提交](https://github.com/foundanotusedname/binary-phase-retrieval/tree/271ba6c400ef09f78078c2351f35bc3248c0eb99/lean)。三项算法结论的验证范围如下。
 
-从仓库根目录运行 `python check_tex.py`、`python check_math.py`、`python lean/check_lean.py` 可离线检查排版、有限算例、声明索引与源码散列。完整 Lean 复编步骤见 [工程说明](lean/README.md)，逐项声明见 [源码索引](lean/AUDIT_REPORT.md)。`v1.0.0` 是仅含部分形式化的历史版本。
+- 定理 1.2 的 Lean 证明保证输出正确、覆盖所有所需类且每类恰有一个代表，并给出索引式有限表费用函数 `bitBill` 的多项式上界。完整算法的二进制位时间保证由正文第 4 节的整数位宽、有限扫描及读写分析给出。
+- 定理 1.3 的严格格点唯一性下界已在 Lean 中证明。逐个固定 $(c,\xi)$ 的维数等价与恢复指数上确界的形式化结论采用 `Uniform.Program`。正文对一般确定性多项式时间算法的双向传递使用引理 5.1 的编码、解码及其费用分析。
+- 引理 5.1 的 Lean 证明覆盖 $n,E,M$ 保持、等价关系双向传递、编码解的提升、键位宽与 Horner 求值。整张稀疏表的二进制转换费用由正文第 5、12 节说明。
+
+从仓库根目录运行 `python check_tex.py`、`python check_math.py`、`python lean/check_lean.py` 可离线检查排版、有限算例、声明索引与源码散列。完整 Lean 复编步骤见 [工程说明](lean/README.md)，逐项声明见 [源码索引](lean/AUDIT_REPORT.md)。`v1.0.0` 和 DOI `10.5281/zenodo.25269291` 对应仅含部分形式化的历史版本。

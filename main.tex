@@ -43,7 +43,9 @@ On the line we construct ambiguous pairs with
 $M/n^3\to1346544/103823$. Any sequence of inequivalent pairs with
 $M=o(n^3)$ would differ, after alignment, on only $o(n)$ points,
 yet every fixed-rank progression covering those points would have
-volume $\Omega(n^3)$. The numbered results are formalized in Lean~4.
+volume $\Omega(n^3)$. Section~\ref{sec:formal}
+documents the accompanying Lean~4 and Mathlib4 proofs and specifies
+the scope of the formal algorithmic guarantees.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -88,8 +90,10 @@ For a class of groups, let $\alpha$ be the supremum of the exponents
 $\xi$ for which some $c>0$ guarantees both uniqueness up to equivalence
 and deterministic polynomial-time recovery whenever $M\le c n^\xi$.
 For $\alpha_{\rm cyc}$, the constant and algorithm must work for all
-finite cyclic groups. For $\alpha_{\Z^d}$ we fix $d\ge1$. All logarithms
-are natural.
+finite cyclic groups. For $\alpha_{\Z^d}$ we fix $d\ge1$. The definition allows
+all deterministic polynomial-time algorithms. The Lean statement of
+the lattice supremum uses the class \texttt{Uniform.Program} described
+in Section~\ref{sec:formal}. All logarithms are natural.
 
 Our input is a realizable table, specified by its nonzero entries.
 In an abstract group we count group operations, equality tests and
@@ -1948,13 +1952,37 @@ claims, citations and presentation.
 \clearpage
 \section{Formal Verification}\label{sec:formal}
 
-The accompanying development contains Lean proofs corresponding to
-all 25 numbered results. The index gives entry points, omitting the
-namespace \texttt{PhaseRecovery.} The two rows for Theorem~\ref{thm:15}
-separate the algorithm from the family that proves sharpness. The
-\href{https://github.com/foundanotusedname/binary-phase-retrieval/tree/main/lean}{project repository}
-provides the source index, pinned dependencies and axiom report.
+The index gives Lean declarations for all 25 numbered results. Each
+name links to the corresponding line in the
+\href{https://github.com/foundanotusedname/binary-phase-retrieval/tree/271ba6c400ef09f78078c2351f35bc3248c0eb99/lean}{audited proof sources}.
+We omit the namespace \texttt{PhaseRecovery} and list the two parts
+of Theorem~\ref{thm:15} separately.
 
+\paragraph{Enumeration (Theorem~\ref{thm:16B}).}
+Lean proves that every output realizes the input table and that each
+requested class has exactly one representative. It also proves a
+polynomial bound on the specified cost function \texttt{bitBill} for
+indexed finite tables, uniform in the coordinate list for fixed $A_0$.
+The polynomial bit-time guarantee for the full algorithm follows from
+the integer bit widths, finite scans and read and write costs analysed
+in Section~\ref{sec:enum}.
+
+\paragraph{Lattices (Theorem~\ref{thm:16A}).}
+Lean proves the strict lattice bound. Within \texttt{Uniform.Program}
+it proves the equivalence of the recovery guarantees on $\Z^d$ and
+$\Z$ for each fixed $(c,\xi)$ and the equality and bounds for their
+suprema. For general deterministic polynomial-time algorithms, the
+two directions follow by composing a solver with the encoding and
+decoding of Lemma~\ref{lem:encode} and using their bit costs.
+
+\paragraph{Encoding (Lemma~\ref{lem:encode}).}
+Lean proves preservation of $n,E,M$, equivalence in both directions
+and lifting of encoded solutions after translation. It also verifies
+key widths and Horner evaluation. The bit-time bound for converting
+the entire sparse table uses the argument in Section~\ref{sec:log}
+and the cost analysis below.
+
+\newcommand{\leanlink}[2]{\href{https://github.com/foundanotusedname/binary-phase-retrieval/blob/271ba6c400ef09f78078c2351f35bc3248c0eb99/lean/Pilot/PhaseRecovery/#1}{#2}}
 \begin{center}
 \small
 \renewcommand{\arraystretch}{1.19}
@@ -1962,39 +1990,22 @@ provides the source index, pinned dependencies and axiom report.
 \toprule
 Result & Scope & Selected Lean declarations\\
 \midrule
-\ref{thm:15} & \raggedright Uniqueness and recovery & \raggedright\footnotesize \texttt{uniqueness\_15A}, \texttt{recovery\_15A}, \texttt{Scan.recovery\_cost}, \texttt{Tape.binary\_15A}\tabularnewline
-\ref{thm:15} & \raggedright Cyclic examples and exponent & \raggedright\footnotesize \texttt{Switch.cyclic\_exact}, \texttt{Switch.cyclic\_real\_limit}, \texttt{Uniform.cyclic\_all}\tabularnewline
-\ref{thm:16B} & \raggedright All classes and bit cost & \raggedright\footnotesize \texttt{LinearPool.integer\_enumeration\_16B}, \texttt{Tape.KeyExpr.enumeration\_bit\_bound}\tabularnewline
-\ref{thm:16A} & \raggedright Lattices and uniform reductions & \raggedright\footnotesize \texttt{theorem\_16A}, \texttt{Uniform.guarantee\_iff}, \texttt{Uniform.recovery\_supremum}\tabularnewline
-\ref{thm:B8} & \raggedright Coherence, volume and rank & \raggedright\footnotesize \texttt{Coherence.B8\_point}, \texttt{Coherence.B8\_volume}, \texttt{Box.B8\_box}, \texttt{Box.B8\_dimension}, \texttt{Box.eventual\_dimension}\tabularnewline
-\ref{lem:counts} & \raggedright Counts from the table & \raggedright\footnotesize \texttt{pairCollisions\_eq\_E}, \texttt{M\_table}, \texttt{nE\_le\_M}\tabularnewline
-\ref{lem:anchors} & \raggedright Three anchors & \raggedright\footnotesize \texttt{ghost\_le\_H}, \texttt{excess\_sum\_H}, \texttt{good\_anchors\_H}\tabularnewline
-\ref{lem:align} & \raggedright Two alignment bounds & \raggedright\footnotesize \texttt{local\_distance}, \texttt{alignment\_H}\tabularnewline
-\ref{lem:rect} & \raggedright Linearization and row loss & \raggedright\footnotesize \texttt{Rectangle.row\_loss}\tabularnewline
-\ref{prop:rank} & \raggedright Rational nullity & \raggedright\footnotesize \texttt{LinearPool.prop\_4\_2}\tabularnewline
-\ref{lem:encode} & \raggedright Coding and lifting & \raggedright\footnotesize \texttt{Encoding.code\_transfer}, \texttt{Encoding.decode\_code}, \texttt{Encoding.dimension\_iff}\tabularnewline
-\ref{lem:clip} & \raggedright Truncation and squaring & \raggedright\footnotesize \texttt{GridClip.truncation}, \texttt{Torus.square\_approx}\tabularnewline
-\ref{lem:littlewood} & \raggedright Initial segments & \raggedright\footnotesize \texttt{Littlewood.nested\_bound}\tabularnewline
+\ref{thm:15} & \raggedright Uniqueness and recovery & \raggedright\footnotesize \leanlink{Uniqueness.lean\#L101}{\texttt{uniqueness\_15A}}, \leanlink{Recovery.lean\#L38}{\texttt{recovery\_15A}}, \leanlink{Scan.lean\#L194}{\texttt{Scan.recovery\_cost}}, \leanlink{TapeSingle.lean\#L49}{\texttt{Tape.binary\_15A}}\tabularnewline
+\ref{thm:15} & \raggedright Cyclic examples and exponent & \raggedright\footnotesize \leanlink{CyclicEnergy.lean\#L89}{\texttt{Switch.cyclic\_exact}}, \leanlink{CyclicLimit.lean\#L48}{\texttt{Switch.cyclic\_real\_limit}}, \leanlink{RecoverySemantics.lean\#L42}{\texttt{Uniform.cyclic\_all}}\tabularnewline
+\ref{thm:16B} & \raggedright Class representatives and table charges & \raggedright\footnotesize \leanlink{IntegerEnum.lean\#L74}{\texttt{LinearPool.integer\_enumeration\_16B}}, \leanlink{EnumerationCost.lean\#L46}{\texttt{Tape.KeyExpr.enumeration\_bit\_bound}}\tabularnewline
+\ref{thm:16A} & \raggedright Strict bound and recovery exponents & \raggedright\footnotesize \leanlink{ThresholdMax.lean\#L9}{\texttt{lattice\_strict}}, \leanlink{Lattice.lean\#L114}{\texttt{theorem\_16A}}, \leanlink{UniformExponent.lean\#L43}{\texttt{Uniform.guarantee\_iff}}, \leanlink{UniformExponent.lean\#L74}{\texttt{Uniform.recovery\_supremum}}\tabularnewline
+\ref{thm:B8} & \raggedright Coherence, volume and rank & \raggedright\footnotesize \leanlink{FiberPower.lean\#L116}{\texttt{Coherence.B8\_point}}, \leanlink{FiberPower.lean\#L142}{\texttt{Coherence.B8\_volume}}, \leanlink{Box.lean\#L127}{\texttt{Box.B8\_box}}, \leanlink{Dissociated.lean\#L69}{\texttt{Box.B8\_dimension}}, \leanlink{BoxLimit.lean\#L44}{\texttt{Box.eventual\_dimension}}\tabularnewline
+\ref{lem:counts} & \raggedright Counts from the table & \raggedright\footnotesize \leanlink{PairCollisions.lean\#L55}{\texttt{pairCollisions\_eq\_E}}, \leanlink{Energy.lean\#L298}{\texttt{M\_table}}, \leanlink{Energy.lean\#L68}{\texttt{nE\_le\_M}}\tabularnewline
+\ref{lem:anchors} & \raggedright Three anchors & \raggedright\footnotesize \leanlink{Observable.lean\#L135}{\texttt{ghost\_le\_H}}, \leanlink{Observable.lean\#L145}{\texttt{excess\_sum\_H}}, \leanlink{Observable.lean\#L160}{\texttt{good\_anchors\_H}}\tabularnewline
+\ref{lem:align} & \raggedright Two alignment bounds & \raggedright\footnotesize \leanlink{Distance.lean\#L216}{\texttt{local\_distance}}, \leanlink{Observable.lean\#L150}{\texttt{alignment\_H}}\tabularnewline
+\ref{lem:rect} & \raggedright Linearization and row loss & \raggedright\footnotesize \leanlink{RectEnergy.lean\#L67}{\texttt{Rectangle.row\_loss}}\tabularnewline
+\ref{prop:rank} & \raggedright Rational nullity & \raggedright\footnotesize \leanlink{Nullity.lean\#L64}{\texttt{LinearPool.prop\_4\_2}}\tabularnewline
+\ref{lem:encode} & \raggedright Coding, lifting and key widths & \raggedright\footnotesize \leanlink{EncodingTransfer.lean\#L164}{\texttt{Encoding.code\_transfer}}, \leanlink{EncodingTransfer.lean\#L245}{\texttt{Encoding.decode\_code}}, \leanlink{EncodingTransfer.lean\#L178}{\texttt{Encoding.dimension\_iff}}, \leanlink{EncodingSize.lean\#L28}{\texttt{Encoding.code\_size}}, \leanlink{BitHorner.lean\#L20}{\texttt{Bits.hornerBits\_spec}}\tabularnewline
+\ref{lem:clip} & \raggedright Truncation and squaring & \raggedright\footnotesize \leanlink{GridClip.lean\#L306}{\texttt{GridClip.truncation}}, \leanlink{Torus.lean\#L179}{\texttt{Torus.square\_approx}}\tabularnewline
+\ref{lem:littlewood} & \raggedright Initial segments & \raggedright\footnotesize \leanlink{Littlewood.lean\#L79}{\texttt{Littlewood.nested\_bound}}\tabularnewline
 \bottomrule
 \end{tabular}
 \end{center}
-
-\paragraph{Input and output.}
-The formal algorithms take a realizable sparse table. Missing keys
-have value zero. In the coordinate model a header specifies the
-factors of the group, including the moduli of any cyclic factors.
-Each output row selects keys of the sorted support and represents a
-solution containing zero. The enumeration theorem gives one row per
-class. A flag determines whether to identify inversions.
-
-\paragraph{Cost model.}
-The finite scan for Theorem~\ref{thm:15} uses at most
-$256(|\calS|+1)^6$ charged operations. The bit bound for
-Theorem~\ref{thm:16B} separately accounts for input, operations on
-keys and counts, elimination, candidate tests, comparisons and output.
-It bounds a specified cost function for indexed finite tables with
-bitwise input and output and quadratic integer arithmetic. It gives
-a polynomial bound for fixed $A_0$ uniform in the coordinate list.
 
 \clearpage
 \noindent\textbf{Constructions, analysis and arithmetic}
@@ -2005,43 +2016,53 @@ a polynomial bound for fixed $A_0$ uniform in the coordinate list.
 \toprule
 Result & Scope & Selected Lean declarations\\
 \midrule
-\ref{thm:upper} & \raggedright Direct sums and signed blocks & \raggedright\footnotesize \texttt{Direct.sharp\_44}, \texttt{Direct.sharp\_30}, \texttt{Blocks.family\_47}, \texttt{Blocks.limit\_47}, \texttt{Blocks.family\_50}, \texttt{Blocks.limit\_50}\tabularnewline
-\ref{lem:B7} & \raggedright Phase shifts & \raggedright\footnotesize \texttt{Orbit.B7}\tabularnewline
-\ref{thm:16D} & \raggedright Energy and expansion & \raggedright\footnotesize \texttt{Expansion.energy\_16D}, \texttt{Expansion.filter\_16D}, \texttt{Expansion.shift\_16D}\tabularnewline
-\ref{thm:16F} & \raggedright Mixing & \raggedright\footnotesize \texttt{Cut.theorem\_16F}\tabularnewline
-\ref{thm:A3} & \raggedright One-sided factor & \raggedright\footnotesize \texttt{Outer.exact\_factor}, \texttt{Level.analytic\_A3}\tabularnewline
-\ref{thm:A4} & \raggedright Multiplicity windows & \raggedright\footnotesize \texttt{Level.theorem\_A4}, \texttt{Level.theorem\_A4\_dyadic}\tabularnewline
-\ref{lem:B1} & \raggedright Squares modulo four & \raggedright\footnotesize \texttt{Laurent.theorem\_B1}\tabularnewline
-\ref{thm:B3} & \raggedright Cubes modulo nine & \raggedright\footnotesize \texttt{Laurent.theorem\_B3}, \texttt{Laurent.mass18}\tabularnewline
-\ref{prop:B2} & \raggedright Support coverage & \raggedright\footnotesize \texttt{Laurent.theorem\_B2}, \texttt{Laurent.theorem\_B2\_min}\tabularnewline
-\ref{thm:B4} & \raggedright Negative sixth moment & \raggedright\footnotesize \texttt{Laurent.theorem\_B4}\tabularnewline
-\ref{cor:smyth} & \raggedright Nonreciprocal factors & \raggedright\footnotesize \texttt{Laurent.smyth\_lower}, \texttt{Laurent.sparse\_five\_eventual}\tabularnewline
-\ref{thm:B5} & \raggedright Two differences & \raggedright\footnotesize \texttt{Laurent.theorem\_B5}, \texttt{Laurent.eventual\_B5}\tabularnewline
-\ref{thm:B6} & \raggedright Integer filters & \raggedright\footnotesize \texttt{Laurent.theorem\_B6}, \texttt{Laurent.eventual\_B6}, \texttt{Laurent.remainder\_five}\tabularnewline
+\ref{thm:upper} & \raggedright Direct sums and signed blocks & \raggedright\footnotesize \leanlink{SharpLimit.lean\#L13}{\texttt{Direct.sharp\_44}}, \leanlink{SharpLimit.lean\#L35}{\texttt{Direct.sharp\_30}}, \leanlink{BlockFamilies.lean\#L31}{\texttt{Blocks.family\_47}}, \leanlink{BlockLimit.lean\#L39}{\texttt{Blocks.limit\_47}}, \leanlink{BlockFamilies.lean\#L21}{\texttt{Blocks.family\_50}}, \leanlink{BlockLimit.lean\#L34}{\texttt{Blocks.limit\_50}}\tabularnewline
+\ref{lem:B7} & \raggedright Phase shifts & \raggedright\footnotesize \leanlink{Shift.lean\#L68}{\texttt{Orbit.B7}}\tabularnewline
+\ref{thm:16D} & \raggedright Energy and expansion & \raggedright\footnotesize \leanlink{SupportEnergy.lean\#L74}{\texttt{Expansion.energy\_16D}}, \leanlink{FilterKernel.lean\#L97}{\texttt{Expansion.filter\_16D}}, \leanlink{SymmetricShifts.lean\#L135}{\texttt{Expansion.shift\_16D}}\tabularnewline
+\ref{thm:16F} & \raggedright Mixing & \raggedright\footnotesize \leanlink{Mixing.lean\#L80}{\texttt{Cut.theorem\_16F}}\tabularnewline
+\ref{thm:A3} & \raggedright One-sided factor & \raggedright\footnotesize \leanlink{DiskPair.lean\#L32}{\texttt{Outer.exact\_factor}}, \leanlink{DiskPair.lean\#L132}{\texttt{Level.analytic\_A3}}\tabularnewline
+\ref{thm:A4} & \raggedright Multiplicity windows & \raggedright\footnotesize \leanlink{TailMass.lean\#L78}{\texttt{Level.mass\_lower}}, \leanlink{Dyadic.lean\#L72}{\texttt{Level.theorem\_A4}}, \leanlink{Dyadic.lean\#L59}{\texttt{Level.theorem\_A4\_dyadic}}\tabularnewline
+\ref{lem:B1} & \raggedright Squares modulo four & \raggedright\footnotesize \leanlink{CollisionMass.lean\#L76}{\texttt{Laurent.theorem\_B1}}\tabularnewline
+\ref{thm:B3} & \raggedright Cubes modulo nine & \raggedright\footnotesize \leanlink{Modular.lean\#L109}{\texttt{Laurent.theorem\_B3\_product}}, \leanlink{CollisionMass.lean\#L95}{\texttt{Laurent.theorem\_B3}}, \leanlink{Binary.lean\#L73}{\texttt{Laurent.mass18}}\tabularnewline
+\ref{prop:B2} & \raggedright Support coverage & \raggedright\footnotesize \leanlink{FactorBound.lean\#L118}{\texttt{Laurent.theorem\_B2}}, \leanlink{FactorBound.lean\#L138}{\texttt{Laurent.theorem\_B2\_min}}\tabularnewline
+\ref{thm:B4} & \raggedright Negative sixth moment & \raggedright\footnotesize \leanlink{Binary.lean\#L61}{\texttt{Laurent.theorem\_B4}}\tabularnewline
+\ref{cor:smyth} & \raggedright Nonreciprocal factors & \raggedright\footnotesize \leanlink{SmythProof.lean\#L67}{\texttt{Laurent.smyth\_lower}}, \leanlink{SmythConsequences.lean\#L16}{\texttt{Laurent.sparse\_five}}, \leanlink{SmythConsequences.lean\#L8}{\texttt{Laurent.sparse\_five\_eventual}}\tabularnewline
+\ref{thm:B5} & \raggedright Two differences & \raggedright\footnotesize \leanlink{DifferenceFilter.lean\#L77}{\texttt{Laurent.theorem\_B5}}, \leanlink{FilterLimit.lean\#L116}{\texttt{Laurent.eventual\_B5}}\tabularnewline
+\ref{thm:B6} & \raggedright Integer filters & \raggedright\footnotesize \leanlink{IntegerFilter.lean\#L128}{\texttt{Laurent.theorem\_B6}}, \leanlink{FilterLimit.lean\#L130}{\texttt{Laurent.eventual\_B6}}, \leanlink{SmythConsequences.lean\#L32}{\texttt{Laurent.remainder\_five}}\tabularnewline
 \bottomrule
 \end{tabular}
 \end{center}
 
-\paragraph{Scope of the exponent statements.}
-The formal supremum for lattice recovery uses the program class
-\texttt{Uniform.Program}. The two reductions of Lemma~\ref{lem:encode}
-also transfer any polynomial-time solver by composing it with the
-encoding and decoding algorithms. The obstruction on cyclic groups
-and the upper bound on the line use only failure of uniqueness.
+\paragraph{Input, output and charges.}
+The input is a realizable sparse table. Missing keys have value zero.
+The coordinate header specifies each factor and each cyclic modulus.
+A row selects keys from the sorted support and represents a solution
+containing zero. A flag determines whether to identify inversions as
+well as translations. The scan in Theorem~\ref{thm:15} uses at most
+$256(|\calS|+1)^6$ charged operations. For Theorem~\ref{thm:16B},
+Section~\ref{sec:enum} accounts for the full cost of binary enumeration.
+
+\paragraph{Transfer of solvers.}
+The class \texttt{Uniform.Program} includes timed controllers, the
+specified enumerator and the two reductions. Its length functions
+measure the keys. For fixed dimension the full table length is
+polynomially related to this size, since $C(d)\le n\le|\calS|$.
+In Lemma~\ref{lem:encode} one evaluates the code once per key, copies
+the counts and writes the new records. Scanning the dictionary for
+each output key suffices to decode. These scans and the reverse
+reduction by an axis embedding take polynomial bit time.
 
 \paragraph{Analytic inputs.}
-The proof of Lemma~\ref{lem:littlewood} uses nested initial segments.
-For Corollary~\ref{cor:smyth} the text cites Smyth~\cite{Smyth71}.
-The formal proof derives the required lower bound for nonreciprocal
-integer Laurent polynomials, then applies it to the five-term case.
+Lemma~\ref{lem:littlewood} uses nested initial segments. For
+Corollary~\ref{cor:smyth} we cite Smyth~\cite{Smyth71}. Lean independently
+proves the required Mahler measure bound for nonreciprocal integer
+Laurent polynomials and applies it to the five-term case.
 
 \paragraph{Reproduction.}
 The entry file \texttt{Pilot/PhaseRecovery.lean} imports 236 modules.
-With Lean 4.19.0 and the pinned Mathlib revision, the axiom reports
-for all 1,619 listed declarations contain only \texttt{propext},
-\texttt{Classical.choice} and \texttt{Quot.sound}, or subsets thereof.
-These checks concern the formal statements. The correspondence with
-the printed formulations is recorded in the index.
+With Lean 4.19.0 and the pinned Mathlib4 revision, all 1,619 axiom
+reports use only subsets of \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound}.
 
 \clearpage
 \bibliographystyle{plain}

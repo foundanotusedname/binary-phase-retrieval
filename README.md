@@ -21,7 +21,11 @@ The collision count $M$ is the number of ordered pairs of triples with equal sum
 
 ## Verification and reproduction
 
-The Lean 4.19.0 development covers all 25 numbered mathematical results. Its entry point imports 236 modules and checks the axiom dependencies of 1,619 declarations. Section 12 specifies the computational model. The [proof index](lean/AUDIT_REPORT.md) links to the declarations, including the formal proof of the required Smyth bound.
+Section 12 and the [proof index](lean/AUDIT_REPORT.md) give Lean declarations corresponding to all 25 numbered results. The [audited proof sources](https://github.com/foundanotusedname/binary-phase-retrieval/tree/271ba6c400ef09f78078c2351f35bc3248c0eb99/lean) are pinned to `271ba6c400ef09f78078c2351f35bc3248c0eb99`. The entry file imports 236 modules. The 1,619 recorded axiom reports use Lean 4.19.0 and the pinned Mathlib4 revision. The development independently proves the Mahler measure bound used in Corollary 10.5 (`Laurent.smyth_lower`).
+
+- **Theorem 1.2.** Lean proves that each output realizes the input table, that every requested class occurs exactly once and that the specified cost function `bitBill` for indexed finite tables has a polynomial bound. Section 4 proves polynomial bit time for the entire enumeration algorithm by bounding integer bit widths, finite scans, reads and writes.
+- **Theorem 1.3.** Lean proves the strict lattice uniqueness bound. For each fixed $(c,\xi)$ it proves dimension equivalence in `Uniform.Program`, along with equality and bounds for the recovery suprema in that class. The paper allows general deterministic polynomial-time solvers. Their transfer in both directions uses the encoding, decoding and bit-cost analysis of Lemma 5.1 and Section 12.
+- **Lemma 5.1.** Lean proves preservation of $n,E,M$, equivalence in both directions and lifting of encoded solutions. It also verifies key widths and Horner evaluation. The paper accounts for the binary cost of converting the complete sparse table.
 
 Import `submission.zip` into Overleaf, or run pdfLaTeX, BibTeX and pdfLaTeX twice on `main.tex`. The [source notes](sources.md) document the bibliography. The following offline checks require Python 3.9 or later and use only its standard library.
 
@@ -31,4 +35,4 @@ python check_math.py
 python lean/check_lean.py
 ```
 
-For a Lean build, follow the [reproduction instructions](lean/README.md). The manuscript includes an AI assistance statement. The earlier [v1.0.0 archive](https://github.com/foundanotusedname/binary-phase-retrieval/releases/tag/v1.0.0) contains a partial formalization. Its DOI [10.5281/zenodo.25269291](https://doi.org/10.5281/zenodo.25269291) identifies that earlier version.
+To compare an existing UTF-8 entry log with the recorded reports, run `python lean/check_lean.py --log path/to/entry.log`. For a Lean build, follow the [reproduction instructions](lean/README.md). The manuscript includes an AI assistance statement. The earlier [v1.0.0 archive](https://github.com/foundanotusedname/binary-phase-retrieval/releases/tag/v1.0.0) contains a partial formalization. Its DOI [10.5281/zenodo.25269291](https://doi.org/10.5281/zenodo.25269291) identifies that earlier version.
