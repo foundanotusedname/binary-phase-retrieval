@@ -15,5 +15,10 @@ preferred-citation:
     - family-names: foundanotusedname
   year: 2026
   version: "1.0.0"
+  doi: 10.5281/zenodo.25407228
   license: CC-BY-4.0
+  identifiers:
+    - type: doi
+      value: 10.5281/zenodo.25407227
+      description: "Zenodo concept DOI for all versions of the preprint."
   url: https://github.com/foundanotusedname/binary-phase-retrieval/tree/lattice-collisions-v1.0.0/papers/lattice-collisions

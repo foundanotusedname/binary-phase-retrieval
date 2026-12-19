@@ -2,6 +2,8 @@
 
 [foundanotusedname](https://github.com/foundanotusedname) · Preprint 1.0.0
 
+[10.5281/zenodo.25407228](https://doi.org/10.5281/zenodo.25407228) · [All versions](https://doi.org/10.5281/zenodo.25407227)
+
 [PDF](paper/main.pdf) · [LaTeX](paper/main.tex) · [Citation](CITATION.cff) · [References](paper/references.bib) · [Finite verification](verification/)
 
 For every positive dimension and all sufficiently large n, two inequivalent homometric n-point sets on the integer lattice have more than n^(5/2) exp(10⁻⁶ (log n)^(1/5)) ordered pairs of equal-sum triples with distinct multisets. The autocorrelation determines this count. The resulting uniqueness criterion gains more than any fixed power of log n over n^(5/2). The polynomial-time enumeration guarantee remains at the earlier scale of fixed multiples of n^(5/2) √(log n).
