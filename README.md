@@ -8,6 +8,10 @@ An ambiguous binary signal on $n$ points must have more than $n^{5/2}/256$ nontr
 
 The collision count $M$ is the number of ordered pairs of triples with equal sums and distinct multisets. The directed difference table determines $M$, so the uniqueness test can be applied before reconstructing the set.
 
+**[Independent follow-up](papers/lattice-collisions/README.md)** · [Short paper PDF](papers/lattice-collisions/paper/main.pdf)
+
+The follow-up strengthens the lattice uniqueness bound for sufficiently large sets. It gives a gain over $n^{5/2}$ larger than any fixed power of $\log n$. The enumeration guarantee and the Lean index below refer to the original paper.
+
 ## Results
 
 | Paper | Result |

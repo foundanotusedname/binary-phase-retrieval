@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite this preprint and its finite verification files."
+title: "Three-term sum collisions forced by homometry on integer lattices"
+type: software
+authors:
+  - family-names: foundanotusedname
+version: "1.0.0"
+date-released: "2026-12-19"
+repository-code: https://github.com/foundanotusedname/binary-phase-retrieval
+url: https://github.com/foundanotusedname/binary-phase-retrieval/tree/lattice-collisions-v1.0.0/papers/lattice-collisions
+preferred-citation:
+  type: unpublished
+  title: "Three-term sum collisions forced by homometry on integer lattices"
+  authors:
+    - family-names: foundanotusedname
+  year: 2026
+  version: "1.0.0"
+  license: CC-BY-4.0
+  url: https://github.com/foundanotusedname/binary-phase-retrieval/tree/lattice-collisions-v1.0.0/papers/lattice-collisions

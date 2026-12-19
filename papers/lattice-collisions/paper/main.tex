@@ -1,0 +1,591 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\AuthorName}{foundanotusedname}
+\newcommand{\TitleFirst}{Three-term sum collisions forced by}
+\newcommand{\TitleSecond}{homometry on integer lattices}
+\hypersetup{pdftitle={\TitleFirst\space\TitleSecond},
+  pdfauthor={\AuthorName},pdfdisplaydoctitle=true,
+  pdfsubject={A collision bound for inequivalent homometric lattice sets},
+  pdfkeywords={binary phase retrieval, homometry, additive combinatorics}}
+\setlength{\textwidth}{6.16in}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\textheight}{9.1in}
+\setlength{\topmargin}{\dimexpr(\paperheight-\textheight)/2-1in-\headheight-\headsep-8pt\relax}
+\setlength{\emergencystretch}{1.2em}
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=8000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\bn}[1]{\|#1\|}
+\newcommand{\an}[1]{\|#1\|_{\ell^1}}
+\newcommand{\cost}{\exp\!\big(10^{-6}(\log n)^{1/5}\big)}
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries \TitleFirst\\[3pt]\TitleSecond\par}
+  \vspace{10pt}
+  {\large\href{https://github.com/foundanotusedname}{\AuthorName}\par}
+\end{center}
+\begin{abstract}
+We prove that two inequivalent homometric $n$-point sets in any integer
+lattice have more than $n^{5/2}\cost$ ordered pairs of equal-sum triples
+with different multisets of entries, for all sufficiently large $n$.
+The autocorrelation determines this count, so the bound gives a
+uniqueness criterion for binary phase retrieval. We cover the symmetric
+difference of two aligned realizations by sets with controlled additive
+growth. A single polynomial with nonnegative frequencies suppresses all
+these sets. The exponent $1/5$ comes from retaining only the terms of
+an inclusion--exclusion expansion needed by at least one set.
+\end{abstract}
+
+\section{The collision bound}
+
+Let $X\subset\Z^d$ have $n$ points. The Fourier intensity of its indicator
+on $\T^d=(\mathbb R/\Z)^d$ has Fourier coefficients
+\[
+ C_X(q)=\#\{x\in X:x+q\in X\}.
+\]
+Thus the full intensity and the directed difference table determine one
+another. Two sets are \emph{homometric} if their tables agree. We call
+them \emph{equivalent} if one is $a+X$ or $a-X$ for some $a\in\Z^d$.
+
+A \emph{collision} is an ordered pair $(x,y)\in X^3\times X^3$ with
+$\sum_i x_i=\sum_i y_i$ and different multisets of entries. Repetitions
+are allowed. For example, $0+0+3=1+1+1$ contributes six collisions
+in $\{0,1,3\}$, although its positive differences are distinct.
+This distinguishes our statistic from repeated differences in sparse
+phase retrieval \cite[p.~6]{Ranieri}. Write $C=C_X$ and $M=M(X)$ for
+the collision count. Since $n=C(0)$, the data give
+\begin{equation}\label{eq:count}
+ M=\sum_{u,v} C(u)C(v)C(u-v)-(6n^3-9n^2+4n).
+\end{equation}
+Indeed the three differences have the form $u,-v,v-u$, and $C$ is even.
+The subtracted term is $36\binom n3+9n(n-1)+n$, counting permutations
+with three, two or one distinct entries. Homometric sets thus share $M$.
+
+\begin{theorem}\label{thm}
+There is an absolute $n_0$ such that for every $d\ge1$ and $n\ge n_0$,
+any two inequivalent homometric $n$-point subsets of $\Z^d$ satisfy
+\begin{equation}\label{eq:main}
+ M>n^{5/2}\cost .
+\end{equation}
+\end{theorem}
+
+For $n\ge n_0$ a realizable table at or below the right side of
+\eqref{eq:main} therefore determines a unique binary realization up to
+translation and inversion. The gain over $n^{5/2}$ exceeds every fixed
+power of $\log n$ and is $n^{o(1)}$. All logarithms are natural.
+
+\paragraph{Recovery.}
+The earlier lattice bound in \cite[Theorems 1.2 and 1.3]{Phase} gives
+uniqueness and deterministic recovery for
+$M\le n^{5/2}\max\{1/256,10^{-4}\sqrt{\log n}\}$.
+For each fixed $A>0$, the enumeration algorithm there lists all translation
+classes for $M\le A n^{5/2}\sqrt{\log n}$, with inversion classes
+identifiable as well. Both algorithms take polynomial time in the bit
+length of the list of nonzero table entries, including keys and counts.
+For each such $A$, Theorem~\ref{thm} gives uniqueness throughout the
+enumeration range for sufficiently large $n$. The proof below gives no
+polynomial running time guarantee throughout the larger range in
+\eqref{eq:main}.
+
+\paragraph{Proof strategy.}
+After alignment, let $U$ be the difference of the two indicator
+polynomials. A small collision count gives an approximation to $U$,
+uniform in its coefficients. We will construct a polynomial $\Phi$ with
+only nonnegative frequencies and constant term close to one. Multiplying
+by $\Phi$ then preserves the first nonzero coefficient of $U$ up to $o(1)$.
+To get a contradiction we make $\Phi U$ small in $L^2$ while keeping the
+sum of absolute coefficients of $\Phi$ small enough to use the approximation.
+Each part of $\supp U$ will have its own choice of a factor in the
+\emph{same} product $\Phi$.
+
+\section{Alignment and a signed polynomial}
+
+It suffices to treat the line. For both sets together take $B\ge1$ to
+bound the absolute coordinates and encode a point $x$ by
+$\sum_{j=1}^d x_j(6B+1)^{j-1}$, with $B$ integral. Vanishing of any
+signed sum of at most six encoded points lifts coordinate by coordinate
+by reduction modulo $6B+1$. This preserves multiplicities of differences,
+injectivity and the collision count. If the images agree up to translation
+and a sign, subtract one matched pair from each of the others. The resulting
+four-term relations lift, proving equivalence of the original sets.
+
+Suppose \eqref{eq:main} fails along a sequence with $n\to\infty$. Write
+$X,Z\subset\Z$ for the pair, choosing the translate and sign of $Z$ that
+maximize overlap with $X$. Put
+\[
+ \tau=|X\setminus Z|>0,\qquad W=X\triangle Z,\qquad m=2\tau,\qquad
+ E=\sum_{q\ne0}C(q)(C(q)-1).
+\]
+We include the alignment and truncation arguments of
+\cite[Lemmas 2.1--2.3 and 5.1--5.2]{Phase} to make the proof self-contained.
+
+\begin{lemma}\label{align}
+For $n\ge3$ we have $nE\le M$ and
+\begin{align}
+ n&\le 4\tau+2\sqrt{\tau E},\label{eq:local}\\
+ \tau\big(n(n-1)(n-2)-M\big)&\le(n-2)(2M+E).\label{eq:global}
+\end{align}
+\end{lemma}
+\begin{proof}
+For $Y=X$ or $Z$ let $r_Y(j)$ count ordered pairs in $Y^2$ with sum $j$.
+Then $\sum_j r_Y(j)^2=\sum_q C(q)^2=2n^2-n+E$. Permutations account
+for $2n^2-n$ pairs of pairs. Appending a common last entry gives $nE\le M$.
+Also $\sum_j r_Y(j)(r_Y(j)-2)=E-n$. Each singleton sum comes from a
+diagonal pair, so there are at most $n$ such sums. Consequently
+\[
+ \sum_j(r_Y(j)-2)_+^2\le E,\qquad
+ \sum_{q\ne0}(C(q)-1)_+^2\le E,\qquad t_+=\max(t,0).
+\]
+Fix $b\in X\setminus Z$. For each $a\in X\cap Z$, some representation of
+$a-b$ in $Z$ uses $y\in Z\setminus X$, since the common part misses
+the representation $(a,b)$. Writing $a-b=y-z$ or $z-y$ gives
+$a+z=b+y$ or $z-a=y-b$. For fixed $y$ this covers at most
+$r_Z(b+y)+C(y-b)$ choices of $a$. Summing over $y$ and applying
+Cauchy--Schwarz to the two excesses gives $n-\tau\le3\tau+2\sqrt{\tau E}$.
+
+For the global estimate set $\mathcal S=\supp C$. For distinct anchors
+$a,b,c\in Y$ write
+\[
+ L_{ab}=(a+\mathcal S)\cap(b+\mathcal S),\quad
+ L_{abc}=L_{ab}\cap(c+\mathcal S),\quad
+ G^Y_{ab}=L_{ab}\setminus\big(Y\cup(a+b-Y)\big).
+\]
+We sum over ordered distinct anchors. For $x\in G^Y_{ab}$ choose
+$x=a+u-v=b+w-t$ with $u,v,w,t\in Y$. Then $a+u+t=b+w+v$
+is a collision. A permutation would require $a\in\{b,w,v\}$. But
+$a\ne b$, $a=w$ would give $a+b-x=t\in Y$, and $a=v$ would give
+$x=u\in Y$. The ordered collision recovers $(a,b,x)$, giving
+$\sum_{a,b}|G^Y_{ab}|\le M$.
+
+If $x\in L_{abc}\setminus Y$ avoids
+both $G^Y_{ab}$ and $G^Y_{ac}$, then $a+c-x,a+b-x\in Y$ realize
+$b-c$ with starting point $a+c-x\ne c$. Thus
+\[
+ \sum_{a,b,c}(|L_{abc}|-n)
+ \le\sum_{a,b,c}(|G^Y_{ab}|+|G^Y_{ac}|+C(b-c)-1)
+ \le(n-2)(2M+E).
+\]
+For each nonzero displacement match the ordered edges of $X$ bijectively
+to those of $Z$. For $(a,b)$ matched to $(u,v)$ put $Z'=a-u+Z$.
+If $c\in X\setminus\{a,b\}$ lies in $Z'$ or $a+b-Z'$, then $L_{abc}$
+contains $X$ and that copy of $Z$, hence at least $n+\tau$ points.
+Otherwise $c-a+u\in G^Z_{uv}$. The matched edge and this point recover
+the failed triple, so at most $M$ triples fail. The preceding sum for
+$Y=X$ proves \eqref{eq:global}.
+\end{proof}
+
+Put
+\[
+ k=100\cost,\qquad T=k^{1000},\qquad h=\lceil\log T\rceil .
+\]
+Here $k\to\infty$ and $k=n^{o(1)}$. Since $M\le kn^{5/2}/100=o(n^3)$,
+\eqref{eq:global} gives $\tau\le9M/n^2=o(n)$ eventually. Hence
+\eqref{eq:local} gives $\tau E\ge n^2/16$. Using $E\le M/n$ we obtain
+\begin{equation}\label{eq:scale}
+ \sqrt n/k\le m\le k\sqrt n,\qquad
+ \log m\sim\tfrac12\log n,\qquad h\sim10^{-3}(\log n)^{1/5}.
+\end{equation}
+All subsequent estimates hold for sufficiently large $n$ on this sequence.
+
+Identify a finite set with its indicator Laurent polynomial,
+$X(z)=\sum_{x\in X}z^x$. For real coefficients write $F^*(z)=F(z^{-1})$.
+Norms $\bn{F}_p$ use probability measure on the unit circle and
+$\an{F}=\sum_j|[z^j]F|$. Put
+\[
+ C=XX^*=ZZ^*,\qquad R=XZ,\qquad U=X-Z=\sum_{w\in W}u_w z^w .
+\]
+Here $[z^j]C=C(j)$, $u_j=\pm1$ on $W$ and $u_j=0$ off $W$.
+The identity $X^*U+ZU^*=0$ gives $CU+RU^*=0$.
+
+\begin{lemma}\label{lem:clip}
+There are real Laurent polynomials $H,G$ such that, writing
+$V=HU+GU^*=\sum_j v_j z^j$, we have
+\begin{equation}\label{eq:clip}
+ \sigma:=\bn H_2+\bn G_2\le k^2/\sqrt m,\quad
+ \sup_j|u_j-v_j|\le\eta:=3m/n\le3k^2/m,\quad
+ \bn U_1\le k^7 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take $H_0=0$, $H_j=-(C(j)-1)_+/n$ for $j\ne0$, and
+$G_j=-(R_j-2)_+/n$, using subscripts for coefficients.
+Since $RR^*=C^2$, we have $\sum_j R_j(R_j-2)=E-n$. A uniquely
+represented mixed sum with both entries in $X\cap Z$ is diagonal, by
+exchange of entries. At most $2n\tau=nm$ ordered pairs use an entry
+outside the intersection. Thus $n^2\bn G_2^2\le E+nm$, while
+$n^2\bn H_2^2\le E$. This gives the bound on $\sigma$ by
+\eqref{eq:scale} and $E\le kn^{3/2}/100$. The identity
+\[
+ n(V-U)=(C-n+nH)U+(R+nG)U^*
+\]
+gives the coefficient estimate since the two parenthesized factors have
+coefficients in $[0,1]$ and $[0,2]$, respectively.
+
+By Cauchy--Schwarz, $\bn V_1\le\sqrt m\,\sigma\le k^2$ and
+$\bn V_2\le m\sigma\le k^2\sqrt m$. The threefold circle convolution of
+$V$ has coefficients $v_j^3$ and $L^1$ norm at most $k^6$.
+On $W$, $u_j^3=u_j$ and $|v_j^3-u_j|\le3\eta(1+\eta)^2$.
+Off $W$, $|v_j^3|\le\eta^2|v_j|$. By Parseval the $L^2$ distance
+from this convolution to $U$ is at most
+$3\eta(1+\eta)^2\sqrt m+\eta^2 k^2\sqrt m=o(1)$.
+This gives $\bn U_1\le k^6+o(1)$.
+\end{proof}
+
+\section{Covering the entire symmetric difference}
+
+We partition $W$ so each part has few differences with a large anchor
+set. First we extract blocks by a Balog--Szemer\'edi--Gowers argument
+(cf.~\cite{Reiher}). The coefficient estimate in \eqref{eq:clip}
+then places every leftover point relative to one of these pieces.
+
+\begin{lemma}\label{lem:cover}
+There is a partition $W=\bigsqcup_{\ell=1}^r S_\ell$ and there are
+nonempty finite sets $P_\ell\subset\Z$, called anchors, such that
+\begin{equation}\label{eq:cover}
+ r\le T,\qquad m/T\le|P_\ell|\le m,\qquad
+ |P_\ell-P_\ell|\le mT,\qquad |S_\ell-P_\ell|\le mT.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take $S\subseteq W$ of size $s\ge m/k^{20}$. For either sign the
+sum of the squared multiplicities of $x\pm y$ over $S\times W$ equals
+$\sum_q C_S(q)C_W(q)$, by counting pairs with equal values.
+Sum $|v_x|\ge1/2$ over $x\in S$, expand $HU+GU^*$ and group the terms
+by $x-y$ and $x+y$, respectively. Cauchy--Schwarz gives
+\[
+ s/2\le\sigma\Big(\sum_q C_S(q) C_W(q)\Big)^{1/2}.
+\]
+As $\sum_q C_W(q)^2\le m^3$, another application gives
+\begin{equation}\label{eq:energy}
+ \sum_q C_S(q)^2\ge s^4/(16k^8m)\ge k^{-30}s^3 .
+\end{equation}
+
+Set $\alpha=1/(2k^{30})$ and $\mathcal D=\{q:C_S(q)\ge\alpha s\}$.
+Then $|\mathcal D|\le s/\alpha$, and the contribution from outside
+$\mathcal D$ to \eqref{eq:energy} is at most $\alpha s^3$.
+Join $x$ on the left to $y$ on the right in two copies of $S$ if
+$x-y\in\mathcal D$. There are at least $\alpha s^2$ edges.
+Call an ordered pair of left vertices bad if it has fewer than
+$\alpha^2s/64$ common neighbors. For the neighborhood $N$ of a uniform
+right vertex let $Y$ count the bad pairs in $N^2$. Then
+$\mathbb E|N|^2\ge\alpha^2s^2$ and $\mathbb E Y\le\alpha^2s^2/64$.
+Choose $N$ with $|N|^2-32Y\ge\alpha^2s^2/2$.
+
+Delete vertices with more than $|N|/4$ bad partners in $N$.
+The remaining $A$ has size at least $7|N|/8\ge\alpha s/2$.
+Any two endpoints in $A$ admit at least $|N|/2$ intermediate left
+vertices good with both. Each gives at least $(\alpha^2s/64)^2$
+walks of length four, for a total of at least $\alpha^5s^3/2^{14}$.
+The four edge differences, always oriented left minus right, determine
+the walk given its start. Their alternating sum is the endpoint
+difference. Fixing one pair of endpoints for each difference gives
+disjoint collections of quadruples in $\mathcal D^4$. Hence
+\[
+ |A-A|\le2^{14}\alpha^{-9}s\le mk^{300},\qquad |A|\ge m/k^{300}.
+\]
+Repeat on the remainder until fewer than $m/k^{20}$ points remain.
+There are at most $k^{300}$ disjoint blocks $A$. Each forms a part
+with anchor $A$.
+
+For the remaining points let $D_-,D_+$ be the indices where $|H_j|,|G_j|$,
+respectively, are at least $1/(8m)$. Each set has size at most $64mk^4$
+by \eqref{eq:clip}. For a remaining $w$, $|v_w|\ge3/4$. Terms below
+the cutoffs contribute at most $2m/(8m)=1/4$ in absolute value.
+The other terms have sum of squares at most $\sigma^2$, since the keys
+$w-y$ and $w+y$ are each injective in $y\in W$ within their own table.
+Hence there are at least $m/(4k^4)$ such terms. At most $2m/k^{20}$
+come from remaining points $y$. Pigeonholing over blocks and signs
+gives at least $m/k^{306}$ distinct $y$ in some block $A$ with
+$w-y\in D_-$, or that many with $w+y\in D_+$.
+
+Assign $w$ to one such choice. Group points assigned to the same block
+and sign, taking $P=A$ in the first case and $P=-A$ in the second.
+For a new part $S'$ and any $w\in S'$, $p\in P$, we have at least
+$m/k^{306}$ representations $w-p=(w-y')+(y'-p)$ in
+$D_\pm\times(P-P)$, using $y'=y$ or $-y$. Their first coordinates
+are distinct. Thus $|S'-P|\le64mk^{610}\le mT$.
+The total number of parts is at most $3k^{300}\le T$.
+\end{proof}
+
+\section{One-sided polynomials for several parts}
+
+Fix the partition and anchors from Lemma~\ref{lem:cover}. Write
+\[
+ F_\ell=\sum_{w\in S_\ell}u_w z^w,\qquad
+ \Delta_i=P_i-P_i,\qquad
+ d_{i\ell}=\log\frac{|P_i-P_\ell|}{\sqrt{|P_i||P_\ell|}} .
+\]
+Thus $U=\sum_\ell F_\ell$, $d_{i\ell}\ge0$ and $d_{ii}\le2\log T$.
+We use $2P=P+P$ for a sumset. The two estimates we need are
+\begin{equation}\label{eq:overlap}
+ |S_\ell-P_i|\le mT^2e^{d_{i\ell}},\qquad
+ \max_x|S_\ell\cap(x-\Delta_i)|\le mT^8e^{-d_{i\ell}} .
+\end{equation}
+For finite sets, $|A-C||B|\le|A-B||B-C|$ by fixing one representative
+of each $a-c$ and recording $(a-b,b-c)$ for every $b\in B$.
+Taking $B=P_\ell$ between $S_\ell$ and $P_i$ gives the first bound.
+
+For $P=P_i$, choose a nonempty $A\subseteq P$ minimizing
+$q=|A-P|/|A|\le T^2$. The minimal growth argument of
+Petridis \cite[Proposition 2.1]{Petridis} gives $|A-P+F|\le q|A+F|$
+for every finite $F$. Indeed, add translates $A+t$, $t\in F$, in order.
+If $B$ consists of the $a\in A$ for which $a+t$ is already covered,
+then $B-P+t$ is already covered in the enlarged union. Its increment
+is at most $|A-P|-|B-P|\le q(|A|-|B|)$.
+Taking $F=-P$ gives $|A-2P|\le q^2|A|$, whence
+\[
+ |2P-P|\le |2P-A||A-P|/|A|\le q^3|A|\le mT^6 .
+\]
+Now set $B=S_\ell\cap(x-\Delta_i)$. We have
+$|P_i-B|\le|2P_i-P_i|$ and $|B-P_\ell|\le mT$.
+Using $|P_i-P_\ell|\ge(m/T)e^{d_{i\ell}}$ in the same triangle
+inequality proves the second half of \eqref{eq:overlap}.
+
+Set $\delta=10^5h^2$. For each $i$, the next polynomial suppresses all
+parts within a given radius. Farther than one additional width $\delta$,
+the change it makes to a part is small in $L^2$.
+
+\begin{lemma}\label{lem:filter}
+For $1\le i\le r$ and $\rho\ge\delta$ there is a real polynomial
+$f=1-b$ with $\supp b\subseteq\Delta_i\cap[0,\infty)$ satisfying
+\begin{align}
+ &\bn f_\infty\le1,\quad 0\le b_0\le e^{\rho+\delta/2}/m,\quad
+ \bn b_2\le e^{\rho/2+\delta/4}/\sqrt m,\quad
+ \an b\le T^{1/2}e^{\rho/2+\delta/4},\label{eq:b}\\
+ &d_{i\ell}\le\rho\ \Longrightarrow\ \bn{fF_\ell}_\infty\le me^{-\delta/5},
+ \qquad
+ d_{i\ell}>\rho+\delta\ \Longrightarrow\
+ \bn{bF_\ell}_2\le\sqrt m\,e^{-\delta/5}.\label{eq:near}
+\end{align}
+\end{lemma}
+\begin{proof}
+List $B=-P_i$ in increasing order, put $p=|B|\ge1$ and
+$\lambda=e^{\rho+\delta/2}/m^2$. For each $\ell$ with $d_{i\ell}\le\rho$
+form a matrix with rows $Y_\ell=S_\ell+B$ and columns $B$ by setting
+\[
+ (A_\ell)_{y,a}=[z^{y-a}]F_\ell .
+\]
+Stack these matrices into $A$, keeping the part label on each row.
+Each column has squared norm $\sum_{\ell:\,d_{i\ell}\le\rho}|S_\ell|\le m$.
+
+In the inner product with matrix $K=I+\lambda A^*A$, subtract from each
+coordinate vector $e_a$ its orthogonal projection onto the span of the
+$e_b$ with $b>a$. The residuals $g_a$ are mutually $K$-orthogonal,
+have entry one at $a$ and vanish at all $b<a$. Since $K\ge I$ and
+orthogonal projection leaves a residual of no greater norm,
+$1\le g_a^*Kg_a\le e_a^*Ke_a\le1+\lambda m$.
+Put $c_a=(g_a^*Kg_a)^{-1}$. The matrix $Q$ with columns $c_ag_a$
+is lower triangular and satisfies
+\[
+ Q^*Q+\lambda(AQ)^*(AQ)=\diag(c_a).
+\]
+Here matrix stars denote conjugate transpose. For $|z|=1$ use the row
+$v_D=(z^a)_{a\in D}$ and set $f=v_BQv_B^*/p$.
+All exponents $a-b$ with $Q_{a,b}\ne0$ lie in $\Delta_i\cap[0,\infty)$, and
+$f_0=p^{-1}\sum_a c_a\ge(1+\lambda m)^{-1}$. We have
+\[
+ \bn{Qv_B^*}^2+\lambda\bn{AQv_B^*}^2=p f_0,\qquad
+ |f(z)|^2\le\bn{Qv_B^*}^2/p\le f_0\le1 .
+\]
+The vector norms here are Euclidean. Integration gives
+$\bn{1-f}_2^2\le1-f_0\le\lambda m$. Since $|\Delta_i|\le mT$,
+Cauchy--Schwarz on the coefficients proves \eqref{eq:b}.
+
+For an included part, $v_{Y_\ell}A_\ell=F_\ell(z)v_B$.
+Taking just its block of $AQv_B^*$ gives
+\[
+ |f(z)F_\ell(z)|\le\sqrt{|Y_\ell|/(p\lambda)}
+ \le mT^{3/2}e^{-\delta/4}.
+\]
+For $d_{i\ell}>\rho+\delta$, each coefficient of $bF_\ell$ has at most
+$mT^8 e^{-d_{i\ell}}$ summands by \eqref{eq:overlap}. Applying
+Cauchy--Schwarz at each exponent and summing squares gives
+\[
+ \bn{bF_\ell}_2\le(mT^8e^{-d_{i\ell}})^{1/2}\bn b_2\bn{F_\ell}_2
+ \le\sqrt m\, T^4e^{-\delta/4}.
+\]
+Both bounds imply \eqref{eq:near} since $4\log T\le\delta/20$.
+\end{proof}
+
+\section{Selecting the terms of a common product}
+
+We use $J=4h$ layers and set $D=16h$. Regard each anchor $P_i$ as a
+center and each part $S_\ell$ as a target. For a positive integer
+height $L_i$ define the score of center $i$ at target $\ell$ to be
+$L_i-a_{i\ell}$, where
+\[
+ a_{i\ell}=\max\{1,\lceil d_{i\ell}/\delta\rceil\},\qquad a_{ii}=1.
+\]
+
+\begin{lemma}\label{lem:height}
+One can choose heights $1\le L_i\le J$ so that for every $\ell$,
+\[
+ s_\ell=\max_i(L_i-a_{i\ell})\in\{0,\ldots,J-1\},\qquad
+ \#\{i:L_i-a_{i\ell}\ge s_\ell-1\}\le D .
+\]
+\end{lemma}
+\begin{proof}
+Choose independent heights with $\Pr(L_i\ge t)=2^{1-t}$ for integers
+$t\ge1$. The probability that any exceeds $J$ is at most $T2^{-J}$.
+For fixed $\ell$ and $0\le s<J$ condition only on the exact set
+$\{i:L_i\ge a_{i\ell}+s-1\}$. Its members independently reach
+$L_i\ge a_{i\ell}+s+1$ with conditional probability at least $1/4$
+($1/2$ if the lower threshold is zero). With more than $D$ members,
+the chance that the maximum score equals $s$ is therefore at most
+$(3/4)^D$. The union bound is $T2^{-J}+TJ(3/4)^D=o(1)$.
+The diagonal cost one ensures $s_\ell\ge0$, and heights at most $J$
+ensure $s_\ell<J$.
+\end{proof}
+
+Fix heights from Lemma~\ref{lem:height}. For $0\le s<J$ put
+$I_s=\{i:L_i>s\}$. For each $i\in I_s$ apply
+Lemma~\ref{lem:filter} with $\rho_{is}=(L_i-s)\delta$ to get
+$f_{is}=1-b_{is}$. Associate target $\ell$ to just layer $s_\ell$ and put
+\[
+ N_\ell=\{i\in I_{s_\ell}: L_i-a_{i\ell}\ge s_\ell-1\}.
+\]
+Thus $|N_\ell|\le D$. At $s=s_\ell$ every maximizing center belongs to $N_\ell$ and has
+$d_{i\ell}\le\rho_{is}$. For $i\in I_s\setminus N_\ell$ integrality gives
+$a_{i\ell}\ge L_i-s+2\ge3$, so rounding yields the strict inequality
+\begin{equation}\label{eq:far}
+ d_{i\ell}>(L_i-s+1)\delta=\rho_{is}+\delta .
+\end{equation}
+A center one point below the maximum can lie in the transition interval
+$(\rho_{is},\rho_{is}+\delta]$. This is why we retain it.
+
+For a finite set $N$ let $2^N$ denote its power set. Define
+\begin{equation}\label{eq:product}
+ \cD_s=\{\varnothing\}\cup\bigcup_{\ell:\,s_\ell=s}2^{N_\ell},
+ \qquad
+ \Phi_s=\sum_{B\in\cD_s}(-1)^{|B|}\prod_{i\in B} b_{is},
+ \qquad \Phi=\prod_{s=0}^{J-1}\Phi_s .
+\end{equation}
+The union counts each index set once, even when several targets require
+it. A layer with no targets gives $1$. Fix $\ell$ and put $s=s_\ell$.
+The terms indexed by subsets of $N_\ell$ give the full product of the
+corresponding $f_{is}$. Hence
+\begin{equation}\label{eq:split}
+ \Phi_s=\prod_{i\in N_\ell}f_{is}
+       +\sum_{\substack{B\in\cD_s\\B\not\subseteq N_\ell}}
+        (-1)^{|B|}\prod_{i\in B}b_{is}.
+\end{equation}
+Each term of the sum has a factor covered by \eqref{eq:far}.
+Keeping just the maximizing centers could lose this property. For
+instance, suppose two targets in one layer have respective maximizers
+$\{1\}$ and $\{2\}$ and both have $N_\ell=\{1,2\}$. Keeping only subsets
+of the maximizers omits $b_{1s}b_{2s}$, leaving $1-b_{1s}-b_{2s}$,
+which equals $-1$ when both $b$'s equal one.
+
+\paragraph{Size of the product.}
+The key saving in \eqref{eq:product} is that the logarithm of the number
+of terms per layer is $O(h)$. Taking all subsets of $I_s$ of size at
+most $D$ would give the upper bound $(1+r)^D$ with logarithm $O(h^2)$.
+Here $|\cD_s|\le1+r2^D\le e^{14h}$ and each term has at most $D$
+factors of modulus at most two. Thus $\bn{\Phi_s}_\infty\le e^{26h}$,
+and any product of distinct layers has norm at most $e^{104h^2}$.
+This allows the width $\delta=10^5h^2$.
+
+By \eqref{eq:b}, $\an{b_{is}}\le\exp(h/2+J\delta/2+\delta/4)\le e^{3h\delta}$.
+Submultiplicativity of the coefficient norm yields
+\begin{equation}\label{eq:budget}
+ \an\Phi\le\exp\big(J(14h+3Dh\delta)\big)
+ \le \exp(10^8h^5)<m^{1/4}.
+\end{equation}
+Indeed $10^8h^5/\log n\to10^{-7}$ by \eqref{eq:scale}.
+All frequencies are nonnegative, so constant coefficients multiply.
+Writing $\theta=e^{(J+1)\delta}/m$, we have $|[z^0]b_{is}|\le\theta$.
+Bounding all nonempty choices in the expansion in absolute value gives
+\begin{equation}\label{eq:constant}
+ |[z^0]\Phi-1|\le(1+\theta)^{Jr}-1=o(1),
+\end{equation}
+since $\log(Jr)+(J+1)\delta=O(h^3)=o(\log m)$.
+
+\paragraph{The two error estimates.}
+For each $\ell$, split only layer $s=s_\ell$ by \eqref{eq:split}.
+Write $\Phi F_\ell=A_\ell'+B_\ell'$ according to its two terms.
+For $A_\ell'$ use \eqref{eq:near} on a maximizing center and bound the
+other $f_{is}$ by one. In each summand of $B_\ell'$ use
+\eqref{eq:near} on one outside factor times $F_\ell$, by \eqref{eq:far}.
+The remaining factors in that layer cost at most $2^{D-1}$ per summand.
+Including the other $J-1$ layers therefore gives
+\[
+ \bn{A_\ell'}_\infty\le m e^{104h^2-\delta/5},\qquad
+ \bn{B_\ell'}_2\le\sqrt m\, e^{104h^2-\delta/5},
+\]
+where $(J-1)26h+14h+D\log 2\le104h^2$.
+Sum over $\ell$ and write $g=\Phi U=A'+B'$. Since
+$\log r+104h^2\le\delta/30$, we obtain
+\[
+ \bn{A'}_\infty\le me^{-\delta/6},\qquad
+ \bn{B'}_2\le\sqrt m\,e^{-\delta/6}.
+\]
+The bound $\bn{g}_1\le e^{104h^2}k^7$ uses \eqref{eq:clip} only for
+the complete $U$. Taking the inner product of $g$ with $A'+B'$ and
+putting $x=\bn{g}_2/\sqrt m$ gives
+\[
+ x^2\le\frac{\bn g_1\bn{A'}_\infty+\bn g_2\bn{B'}_2}{m}
+ \le k^7 e^{104h^2-\delta/6}+e^{-\delta/6}x .
+\]
+Since $104h^2+7\log k\le\delta/24$, we have
+$x\le e^{-\delta/16}+e^{-\delta/6}$.
+
+\paragraph{The first coefficient.}
+Let $a=\min W$. By one-sidedness and \eqref{eq:constant},
+$|[z^a]\Phi U|=|u_a|\cdot|[z^0]\Phi|=1+o(1)$. On the circle
+$|U^*|=|U|$, so Cauchy--Schwarz gives
+$\bn{\Phi V}_1\le\sigma\bn{\Phi U}_2\le k^2x$. Using \eqref{eq:clip}
+and \eqref{eq:budget} on the coefficient of $\Phi(U-V)$ now yields
+\[
+ 1+o(1)=|[z^a]\Phi U|
+ \le\bn{\Phi V}_1+\eta\an\Phi
+ \le k^2x+3k^2m^{-3/4}=o(1).
+\]
+This contradiction proves Theorem~\ref{thm}.\hfill$\square$
+
+\paragraph{Origin of the exponent.}
+If each layer has at most $e^L$ terms, the logarithmic loss in the
+supremum norm is at most $J(L+D\log 2)$. Keeping all subsets of size
+at most $D$ gives $L=O(h^2)$, suggesting a width of order $h^3$ and
+a cost $O(J^2D\delta)=O(h^6)$ in the exponent of \eqref{eq:budget}.
+The selection in \eqref{eq:product} gives $L=O(h)$, so a width of
+order $h^2$ suffices. The resulting cost $O(h^5)$ allows $h$ proportional
+to $(\log n)^{1/5}$ in place of $(\log n)^{1/6}$.
+
+\section*{Declaration of AI assistance}
+
+The author used OpenAI Codex agents to assist with mathematical
+reasoning, proof development, computational experiments, Lean
+formalization, reference checks, and the drafting and editing of this
+manuscript. The author takes responsibility for the mathematical
+claims, citations and presentation.
+
+\section*{Scope of formal verification}
+
+Theorem~\ref{thm} is proved on paper. Lean~4.19.0 checked only selected
+finite steps. Over the integers, \texttt{Mask} derives a quadratic
+identity from a Gram matrix certificate and proves the leading coefficient
+rule for lower triangular matrices. \texttt{CollisionMask} bounds the sum of
+squared convolution coefficients given a multiplicity bound.
+\texttt{WinningLayer} verifies the integer product expansion and the score
+inequality behind \eqref{eq:far}. For lists, \texttt{Shadows} proves that
+the rule in \eqref{eq:product} keeps every required subset and retains at
+most $1+r2^D$ terms.
+
+The covering argument, orthogonal projection construction, probabilistic
+choice of heights, circle norm estimates and asymptotic contradiction
+remain unformalized.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
